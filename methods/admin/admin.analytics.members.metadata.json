@@ -1,0 +1,89 @@
+{
+  "group": "admin",
+  "name": "admin.analytics.members.metadata",
+  "deprecated": false,
+  "desc": "Retrieves profile metadata for each member of an organization or workspace. Returns the same profile fields as the member analytics dashboard, sorted by user ID, as the companion of admin.analytics.members.activity.",
+  "args": {
+    "include_deactivated_since": {
+      "required": false,
+      "example": "2026-09-01",
+      "desc": "Also return members deactivated on or after this day, as YYYY-MM-DD in UTC. Without it, only active members are returned."
+    },
+    "team_id": {
+      "required": false,
+      "example": "T1234567890",
+      "desc": "Workspace ID to scope the results to. With an organization-level token, omit it for organization-wide results. A workspace-level token may only pass its own workspace.",
+      "type": "string"
+    },
+    "member_types": {
+      "required": false,
+      "example": "single_channel_guests,multi_channel_guests",
+      "desc": "Comma-separated list of member types to include. Omit to include every member type.",
+      "type": "array"
+    },
+    "query": {
+      "required": false,
+      "example": "jane doe",
+      "desc": "Space-delimited search terms matched against member names, and against email addresses when the organization shows them. When the organization hides email addresses, or hides guest email addresses, the search does not match on email at all, so a hidden address cannot be recovered by searching for it. Only matching members are returned.",
+      "type": "string"
+    },
+    "cursor": {
+      "required": false,
+      "example": "Y3Vyc29yX21hcms6QW9JSUtqWTA=",
+      "desc": "Paginate through collections of data by setting the cursor parameter to a next_cursor attribute returned by a previous request's response_metadata. Default value fetches the first \"page\" of the collection.",
+      "type": "string"
+    },
+    "limit": {
+      "required": false,
+      "example": 100,
+      "desc": "Maximum number of members to return. Max allowed is 500.",
+      "type": "integer"
+    }
+  },
+  "response": {
+    "examples": [
+      "{\n    \"ok\": true,\n    \"members\": [\n        {\n            \"user_id\": \"U0123ABCD\",\n            \"team_id\": \"E0123ABCD\",\n            \"enterprise_id\": \"E0123ABCD\",\n            \"date_created\": 1600000000,\n            \"username\": \"jane.doe\",\n            \"real_name\": \"Jane Doe\",\n            \"display_name\": \"jane\",\n            \"user_title\": \"Staff Engineer\",\n            \"email\": \"jane.doe@example.com\",\n            \"workspaces\": {\n                \"T0123ABCD\": \"Engineering\",\n                \"T0456EFGH\": \"Design\"\n            },\n            \"department\": \"Platform\",\n            \"cost_center\": \"CC-1234\",\n            \"country\": \"US\"\n        }\n    ],\n    \"response_metadata\": {\n        \"next_cursor\": \"Y3Vyc29yX21hcms6QW9JSUtqWTA=\"\n    },\n    \"total_count\": 1250\n}",
+      "{\n    \"ok\": false,\n    \"error\": \"invalid_arguments\"\n}"
+    ]
+  },
+  "errors": {
+    "access_denied": "Access to a resource specified in the request is denied.",
+    "accesslimited": "Access to this method is limited on the current network.",
+    "account_inactive": "Authentication token is for a deleted user or workspace when using a bot token.",
+    "admin_analytics_disabled": "Analytics are temporarily unavailable. Wait and try again.",
+    "deprecated_endpoint": "The endpoint has been deprecated.",
+    "ekm_access_denied": "Administrators have suspended the ability to post a message.",
+    "enterprise_is_restricted": "The method cannot be called from an Enterprise.",
+    "fatal_error": "The server could not complete your operation(s) without encountering a catastrophic error. It's possible some aspect of the operation succeeded before the error was raised.",
+    "feature_not_available": "The team's plan does not include analytics API access.",
+    "incomplete_analytics": "The full set of results could not be retrieved. Wait and try again.",
+    "invalid_arg_name": "The method was passed an argument whose name falls outside the bounds of accepted or expected values. This includes very long names and names with non-alphanumeric characters other than _. If you get this error, it is typically an indication that you have made a very malformed API call.",
+    "invalid_arguments": "Required arguments either were not provided or contain invalid values, including an `include_deactivated_since` that is not a real day or is in the future.",
+    "invalid_array_arg": "The method was passed an array as an argument. Please only input valid strings.",
+    "invalid_charset": "The method was called via a POST request, but the charset specified in the Content-Type header was invalid. Valid charset names are: utf-8 iso-8859-1.",
+    "invalid_cursor": "The `cursor` value is not valid.",
+    "invalid_form_data": "The method was called via a POST request with Content-Type application/x-www-form-urlencoded or multipart/form-data, but the form data was either missing or syntactically invalid.",
+    "invalid_post_type": "The method was called via a POST request, but the specified Content-Type was invalid. Valid types are: application/json application/x-www-form-urlencoded multipart/form-data text/plain.",
+    "is_bot": "This method cannot be called by a legacy bot.",
+    "member_analytics_disabled": "Member analytics are disabled for the team.",
+    "method_deprecated": "The method has been deprecated.",
+    "missing_post_type": "The method was called via a POST request and included a data payload, but the request did not include a Content-Type header.",
+    "missing_scope": "The token used is not granted the specific scope permissions required to complete this request.",
+    "no_permission": "The workspace token used in this request does not have the permissions necessary to complete the request. Make sure your app is a member of the conversation it's attempting to post a message to.",
+    "not_allowed_token_type": "The token type used in this request is not allowed.",
+    "not_an_admin": "The token's user is not an owner or admin, and does not have permission to access the analytics API.",
+    "not_authed": "No authentication token provided.",
+    "org_login_required": "The workspace is undergoing an enterprise migration and will not be available until migration is complete.",
+    "rate_limited": "The organization has made too many calls to this method in a short amount of time. Wait and try again.",
+    "ratelimited": "The request has been ratelimited. Refer to the Retry-After header for when to retry the request.",
+    "request_timeout": "The method was called via a POST request, but the POST data was either missing or truncated.",
+    "service_unavailable": "The service is temporarily unavailable.",
+    "team_added_to_org": "The workspace associated with your request is currently undergoing migration to an Enterprise Organization. Web API and other platform operations will be intermittently unavailable until the transition is complete.",
+    "team_not_on_org": "`team_id` is not a workspace the token can access: it is not part of the token's organization, or the token is workspace-level and `team_id` is another workspace.",
+    "token_expired": "Authentication token has expired.",
+    "token_revoked": "Authentication token is for a deleted user or workspace or the app has been removed when using a user token.",
+    "too_many_search_results": "The search returned too many members. Narrow the `query`.",
+    "two_factor_setup_required": "Two factor setup is required.",
+    "unknown_method": "This method is currently not available."
+  }
+}

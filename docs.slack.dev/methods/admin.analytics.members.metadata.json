@@ -1,0 +1,176 @@
+{
+  "desc": "Retrieves profile metadata for each member of an organization or workspace. Returns the same profile fields as the member analytics dashboard, sorted by user ID, as the companion of `admin.analytics.members.activity`.",
+  "http_method": "GET",
+  "scope": {
+    "user": [
+      "admin.analytics:read"
+    ]
+  },
+  "rate_limits": "t2",
+  "args": {
+    "type": "object",
+    "required": [
+      "token"
+    ],
+    "properties": {
+      "token": {
+        "type": "string",
+        "subtype": "auth",
+        "example": "xxxx-xxxxxxxxx-xxxx",
+        "desc": "Authentication token bearing required scopes. Tokens should be passed as an HTTP Authorization header or alternatively, as a POST parameter."
+      },
+      "include_deactivated_since": {
+        "desc": "Also return members deactivated on or after this day, as `YYYY-MM-DD` in UTC. Without it, only active members are returned.",
+        "schema": "date",
+        "example": "2026-09-01"
+      },
+      "team_id": {
+        "desc": "Workspace ID to scope the results to. With an organization-level token, omit it for organization-wide results. A workspace-level token may only pass its own workspace.",
+        "example": "T1234567890",
+        "type": "string",
+        "subtype": "team",
+        "schema": "workspace_id"
+      },
+      "member_types": {
+        "desc": "Comma-separated list of member types to include. Omit to include every member type.",
+        "type": "array",
+        "maxItems": 9,
+        "items": {
+          "type": "string",
+          "enum": [
+            "regular_members",
+            "single_channel_guests",
+            "multi_channel_guests",
+            "frontline_members",
+            "org_owners",
+            "org_admins",
+            "workspace_owners",
+            "workspace_admins",
+            "invited"
+          ]
+        },
+        "example": "single_channel_guests,multi_channel_guests"
+      },
+      "query": {
+        "desc": "Space-delimited search terms matched against member names, and against email addresses when the organization shows them. When the organization hides email addresses, or hides guest email addresses, the search does not match on email at all, so a hidden address cannot be recovered by searching for it. Only matching members are returned.",
+        "example": "jane doe",
+        "type": "string",
+        "maxLength": 256
+      },
+      "cursor": {
+        "type": "string",
+        "maxLength": 512,
+        "desc": "Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Default value fetches the first \"page\" of the collection.",
+        "example": "Y3Vyc29yX21hcms6QW9JSUtqWTA="
+      },
+      "limit": {
+        "type": "integer",
+        "desc": "Maximum number of members to return. Max allowed is 500.",
+        "minimum": 1,
+        "maximum": 500,
+        "default": 100
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "required": [
+      "members",
+      "total_count"
+    ],
+    "properties": {
+      "members": {
+        "schema": "member_metadata"
+      },
+      "total_count": {
+        "type": "integer",
+        "desc": "Total number of members that match the request, across all pages."
+      },
+      "response_metadata": {
+        "type": "object",
+        "required": [
+          "next_cursor"
+        ],
+        "properties": {
+          "next_cursor": {
+            "type": "string",
+            "desc": "More items exist, use next_cursor as the value of cursor for next call"
+          }
+        }
+      }
+    }
+  },
+  "errors": {
+    "invalid_arguments": {
+      "desc": "Required arguments either were not provided or contain invalid values, including an `include_deactivated_since` that is not a real day or is in the future."
+    },
+    "invalid_cursor": {
+      "desc": "The `cursor` value is not valid."
+    },
+    "not_an_admin": {
+      "desc": "The token's user is not an owner or admin, and does not have permission to access the analytics API."
+    },
+    "feature_not_available": {
+      "desc": "The team's plan does not include analytics API access."
+    },
+    "member_analytics_disabled": {
+      "desc": "Member analytics are disabled for the team."
+    },
+    "team_not_on_org": {
+      "desc": "`team_id` is not a workspace the token can access: it is not part of the token's organization, or the token is workspace-level and `team_id` is another workspace."
+    },
+    "too_many_search_results": {
+      "desc": "The search returned too many members. Narrow the `query`."
+    },
+    "incomplete_analytics": {
+      "desc": "The full set of results could not be retrieved. Wait and try again."
+    },
+    "admin_analytics_disabled": {
+      "desc": "Analytics are temporarily unavailable. Wait and try again."
+    },
+    "rate_limited": {
+      "desc": "The organization has made too many calls to this method in a short amount of time. Wait and try again."
+    }
+  },
+  "examples": {
+    "success": {
+      "url": "/api/admin.analytics.members.metadata?token=YOUR_TOKEN&limit=100",
+      "description": "A page of members, sorted by user ID, with their profile metadata.",
+      "example": {
+        "ok": true,
+        "members": [
+          {
+            "user_id": "U0123ABCD",
+            "team_id": "E0123ABCD",
+            "enterprise_id": "E0123ABCD",
+            "date_created": 1600000000,
+            "username": "jane.doe",
+            "real_name": "Jane Doe",
+            "display_name": "jane",
+            "user_title": "Staff Engineer",
+            "email": "jane.doe@example.com",
+            "workspaces": {
+              "T0123ABCD": "Engineering",
+              "T0456EFGH": "Design"
+            },
+            "department": "Platform",
+            "cost_center": "CC-1234",
+            "country": "US"
+          }
+        ],
+        "response_metadata": {
+          "next_cursor": "Y3Vyc29yX21hcms6QW9JSUtqWTA="
+        },
+        "total_count": 1250
+      }
+    },
+    "error": {
+      "url": "/api/admin.analytics.members.metadata?token=YOUR_TOKEN&include_deactivated_since=2099-01-01",
+      "description": "Typical error response",
+      "example": {
+        "ok": false,
+        "error": "invalid_arguments"
+      }
+    }
+  }
+}
