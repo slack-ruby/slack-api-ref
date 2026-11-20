@@ -32,7 +32,6 @@
     "ekm_access_denied": "Administrators have suspended the ability to post a message.",
     "enterprise_is_restricted": "The method cannot be called from an Enterprise.",
     "fatal_error": "The server could not complete your operation(s) without encountering a catastrophic error. It's possible some aspect of the operation succeeded before the error was raised.",
-    "feature_not_enabled": "The feature is not enabled",
     "internal_error": "Something unexpected happened, try again in a little bit. Sorry for that!",
     "invalid_arg_name": "The method was passed an argument whose name falls outside the bounds of accepted or expected values. This includes very long names and names with non-alphanumeric characters other than _. If you get this error, it is typically an indication that you have made a very malformed API call.",
     "invalid_array_arg": "The method was passed an array as an argument. Please only input valid strings.",
@@ -53,11 +52,14 @@
     "ratelimited": "The request has been ratelimited. Refer to the Retry-After header for when to retry the request.",
     "request_timeout": "The method was called via a POST request, but the POST data was either missing or truncated.",
     "restricted_action": "User does not have permission to perform this action",
+    "restricted_plan_level": "Excluding channels from Slack AI is only available to Enterprise+ customers.",
     "service_unavailable": "The service is temporarily unavailable.",
     "team_added_to_org": "The workspace associated with your request is currently undergoing migration to an Enterprise Organization. Web API and other platform operations will be intermittently unavailable until the transition is complete.",
+    "toggle_check_failed": "Excluding channels from Slack AI is not available for this team.",
     "token_expired": "Authentication token has expired.",
     "token_revoked": "Authentication token is for a deleted user or workspace or the app has been removed when using a user token.",
     "two_factor_setup_required": "Two factor authentication needs to be set up.",
-    "unknown_method": "This method is currently not available."
+    "unknown_method": "This method is currently not available.",
+    "unsupported_environment_variant": "Excluding channels from Slack AI is not available in this environment."
   }
 }
