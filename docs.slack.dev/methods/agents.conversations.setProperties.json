@@ -7,7 +7,7 @@
   },
   "json_input_supported": true,
   "rate_limits": {
-    "apps_tier": "t3"
+    "apps_tier": "t4"
   },
   "args": {
     "type": "object",
@@ -73,33 +73,17 @@
             "type": "string",
             "maxLength": 64
           },
-          "pr_number": {
-            "desc": "Pull request number.",
-            "type": "integer"
-          },
-          "pr_url": {
-            "desc": "URL of the pull request.",
-            "type": "string",
-            "maxLength": 2048
-          },
-          "pr_title": {
-            "desc": "Title of the pull request.",
-            "type": "string",
-            "maxLength": 255
-          },
           "pr_status": {
-            "desc": "The pull request status displayed for the channel as a whole. One of: an empty string while the pull request is a draft (no status is displayed); open, when it is ready for review; blocked, when a reviewer requested changes, checks are failing, or it has merge conflicts; merged, once it is merged; or closed, when it is closed without being merged.",
+            "desc": "The PR status of the channel as a whole, a rollup of all of its pull requests. Your app sets it; Slack never changes it. One of: `open`, when a pull request is ready for review; `draft`, when the open pull requests are drafts; `blocked`, when an open pull request needs the user, for example because a reviewer requested changes, checks are failing, or it has merge conflicts; `merged`, once the work has merged and no pull request is still open; or `closed`, when every pull request was closed without merging. An empty string clears the status. To show a pull request itself, add a `pull_request` view with the `agents.conversations.setView` API method.",
             "type": "string",
-            "maxLength": 32
-          },
-          "ci_url": {
-            "desc": "URL to the CI pipeline run.",
-            "type": "string",
-            "maxLength": 2048
-          },
-          "ci_state": {
-            "desc": "State of the CI pipeline (e.g. pending, success, failure).",
-            "type": "string",
+            "enum": [
+              "open",
+              "draft",
+              "merged",
+              "closed",
+              "blocked",
+              ""
+            ],
             "maxLength": 32
           },
           "file_paths": {
@@ -223,6 +207,15 @@
     },
     "no_properties_provided": {
       "desc": "At least one property field must be provided."
+    },
+    "invalid_pr_status": {
+      "desc": "Value passed for `code_channel.pr_status` was not one of `open`, `draft`, `merged`, `closed`, `blocked`, or an empty string. Nothing in the call was saved."
+    },
+    "invalid_arguments": {
+      "desc": "The call included a field that isn't accepted, such as `code_channel.pr_url`, `pr_number`, `pr_title`, `ci_url`, or `ci_state`. To show a pull request, add a `pull_request` view with the `agents.conversations.setView` API method."
+    },
+    "pr_link_failed": {
+      "desc": "The properties were saved, but Slack couldn't update the channel's links to its pull requests, which route their GitHub activity to the channel. Nothing is rolled back; repeat the same call."
     }
   },
   "examples": {

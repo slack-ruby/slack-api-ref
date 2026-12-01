@@ -1,0 +1,88 @@
+{
+  "desc": "Adds skills to a Slackbot skill set.",
+  "http_method": "POST",
+  "scope": {
+    "bot": [
+      "skills:write"
+    ],
+    "user": [
+      "skills:write"
+    ]
+  },
+  "rate_limits": "t3",
+  "json_input_supported": true,
+  "args": {
+    "type": "object",
+    "required": [
+      "token",
+      "skill_set_id",
+      "skill_ids"
+    ],
+    "properties": {
+      "token": {
+        "desc": "Authentication token bearing required scopes. Tokens should be passed as an HTTP Authorization header or alternatively, as a POST parameter.",
+        "type": "string",
+        "subtype": "auth",
+        "example": "xxxx-xxxxxxxxx-xxxx"
+      },
+      "skill_set_id": {
+        "desc": "Skill set to add the skills to.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+      },
+      "skill_ids": {
+        "desc": "1 to 20 canvas skill IDs. Each distinct ID is processed once, in the order it first appears. Successful items are not rolled back if other items fail.",
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 20,
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {}
+  },
+  "errors": {
+    "skill_set_not_found": {
+      "desc": "The skill set doesn't exist or the caller can't see it."
+    },
+    "restricted_action": {
+      "desc": "The caller can't use skill sets or can't edit this skill set."
+    },
+    "failed_for_some_skills": {
+      "desc": "Some skills failed. `failed_skills` lists each distinct failed skill ID and its error: `skill_not_found`, `method_not_supported_for_skill_type`, `restricted_action`, `skill_set_full`, or `internal_error`. Skills that were added stay in the set."
+    },
+    "internal_error": {
+      "desc": "A lookup or notification failed. Some skills may already have been added; retrying the same request is safe."
+    }
+  },
+  "examples": {
+    "success": {
+      "url": "/api/slackbot.skillSets.items.add?token=YOUR_TOKEN",
+      "description": "Typical success response",
+      "example": {
+        "ok": true
+      }
+    },
+    "error": {
+      "url": "/api/slackbot.skillSets.items.add?token=YOUR_TOKEN",
+      "description": "Typical error response",
+      "example": {
+        "ok": false,
+        "error": "failed_for_some_skills",
+        "failed_skills": [
+          {
+            "skill_id": "F0456EFGH",
+            "error": "skill_set_full"
+          }
+        ]
+      }
+    }
+  }
+}

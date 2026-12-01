@@ -1,0 +1,172 @@
+{
+  "desc": "Creates an empty, private Slackbot skill set and attempts to add it to the caller's library.",
+  "http_method": "POST",
+  "scope": {
+    "bot": [
+      "skills:write"
+    ],
+    "user": [
+      "skills:write"
+    ]
+  },
+  "rate_limits": "t2",
+  "json_input_supported": true,
+  "args": {
+    "type": "object",
+    "required": [
+      "token",
+      "display_name"
+    ],
+    "properties": {
+      "token": {
+        "desc": "Authentication token bearing required scopes. Tokens should be passed as an HTTP Authorization header or alternatively, as a POST parameter.",
+        "type": "string",
+        "subtype": "auth",
+        "example": "xxxx-xxxxxxxxx-xxxx"
+      },
+      "display_name": {
+        "desc": "Human-readable label, 1 to 255 characters. Not unique.",
+        "type": "string"
+      },
+      "description": {
+        "desc": "What the skill set is for. Max 2,000 characters.",
+        "type": "string"
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "required": [
+      "skill_set"
+    ],
+    "properties": {
+      "skill_set": {
+        "type": "object",
+        "required": [
+          "id",
+          "display_name",
+          "description",
+          "access",
+          "is_in_library",
+          "skill_count",
+          "creator_id",
+          "date_created",
+          "date_updated",
+          "permalink"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "desc": "Skill set ID: the file ID of the folder that holds the set."
+          },
+          "display_name": {
+            "type": "string",
+            "desc": "Human-readable label. Not unique."
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "desc": "What the skill set is for."
+          },
+          "access": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "read",
+              "write",
+              "owner"
+            ],
+            "desc": "The caller's effective access to the skill set, as in files.info."
+          },
+          "is_in_library": {
+            "type": "boolean",
+            "desc": "Whether the skill set is in the caller's library. Doesn't imply access to every skill in the set."
+          },
+          "skill_count": {
+            "type": "integer",
+            "desc": "Number of skills stored in the set, including skills the caller can't see."
+          },
+          "creator_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "desc": "User ID of the skill set's creator."
+          },
+          "date_created": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "desc": "Unix timestamp when the skill set was created."
+          },
+          "date_updated": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "desc": "Unix timestamp when the skill set was last updated."
+          },
+          "permalink": {
+            "type": "string",
+            "desc": "Link to the skill set."
+          }
+        },
+        "desc": "A Slackbot skill set as returned by the slackbot.skillSets.* Web API methods. Fields with no value are null."
+      }
+    }
+  },
+  "errors": {
+    "display_name_required": {
+      "desc": "`display_name` is empty or blank."
+    },
+    "display_name_too_long": {
+      "desc": "`display_name` is longer than 255 characters."
+    },
+    "description_too_long": {
+      "desc": "`description` is longer than 2,000 characters."
+    },
+    "skill_set_creation_failed": {
+      "desc": "The skill set couldn't be created, or the caller couldn't be given access to it. The skill set may already exist, so retrying can create a duplicate."
+    },
+    "restricted_action": {
+      "desc": "The caller isn't allowed to create skill sets."
+    },
+    "internal_error": {
+      "desc": "A lookup failed before the skill set was created. Retry the request."
+    }
+  },
+  "examples": {
+    "success": {
+      "url": "/api/slackbot.skillSets.create?token=YOUR_TOKEN",
+      "description": "Typical success response",
+      "example": {
+        "ok": true,
+        "skill_set": {
+          "id": "F0123ABC456",
+          "display_name": "Sales toolkit",
+          "description": "Skills for preparing customer calls and following up on deals.",
+          "access": "owner",
+          "is_in_library": true,
+          "skill_count": 0,
+          "creator_id": "U0123ABCD",
+          "date_created": 1790000000,
+          "date_updated": 1790000000,
+          "permalink": "https://example.slack.com/docs/T0123ABCD/F0123ABC456"
+        }
+      }
+    },
+    "error": {
+      "url": "/api/slackbot.skillSets.create?token=YOUR_TOKEN",
+      "description": "Typical error response",
+      "example": {
+        "ok": false,
+        "error": "display_name_too_long"
+      }
+    }
+  }
+}

@@ -11,12 +11,12 @@
     },
     "view_key": {
       "required": false,
-      "desc": "Agent-assigned key of the view to remove. Provide exactly one of view_key or view_id.",
+      "desc": "Agent-assigned key of the view to remove. For a canvas or list view, pass the canvas or list ID. The Code tab diff has no view_key, so this never removes it. Provide exactly one of view_key or view_id.",
       "type": "string"
     },
     "view_id": {
       "required": false,
-      "desc": "Encoded channel tab ID of the view to remove. Provide exactly one of view_key or view_id.",
+      "desc": "Encoded channel tab ID of the view to remove, as returned by agents.conversations.setView or agents.conversations.listViews. The Code tab diff's ID is always code; a keyed diff's ID is its tab's ID. Provide exactly one of view_key or view_id.",
       "type": "string"
     }
   },
@@ -30,6 +30,7 @@
     "access_denied": "Access to a resource specified in the request is denied.",
     "accesslimited": "Access to this method is limited on the current network.",
     "account_inactive": "Authentication token is for a deleted user or workspace when using a bot token.",
+    "ambiguous_view_key": "More than one view in the channel has this `view_key` (keys are unique only within a view type). Nothing was removed. Pass the view's `view_id` instead.",
     "channel_not_found": "The specified channel does not correspond to a valid channel.",
     "deprecated_endpoint": "The endpoint has been deprecated.",
     "ekm_access_denied": "Administrators have suspended the ability to post a message.",
@@ -50,7 +51,7 @@
     "not_allowed_token_type": "The token type used in this request is not allowed.",
     "not_authed": "No authentication token provided.",
     "not_authorized": "The caller is not an authorized agent bot or member for this channel.",
-    "not_view_owner": "The view was created by a different agent bot; only its owner may remove it.",
+    "not_view_owner": "The view was created by a different agent bot; only its owner may remove it. Any of the channel's agent bots can remove the Code tab diff, a `canvas` or `list` view, or a view with no recorded owner.",
     "org_login_required": "The workspace is undergoing an enterprise migration and will not be available until migration is complete.",
     "ratelimited": "The request has been ratelimited. Refer to the Retry-After header for when to retry the request.",
     "request_timeout": "The method was called via a POST request, but the POST data was either missing or truncated.",

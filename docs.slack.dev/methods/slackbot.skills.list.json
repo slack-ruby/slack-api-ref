@@ -290,9 +290,6 @@
     "invalid_category": {
       "desc": "The category isn't one of the supported skill categories."
     },
-    "feature_not_enabled": {
-      "desc": "The Skills API isn't enabled for this organization."
-    },
     "restricted_action": {
       "desc": "The caller isn't allowed to use skills."
     },

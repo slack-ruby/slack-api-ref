@@ -269,9 +269,6 @@
     "invalid_category": {
       "desc": "The category isn't one of the supported skill categories."
     },
-    "feature_not_enabled": {
-      "desc": "The Skills API isn't enabled for this organization or workspace."
-    },
     "restricted_action": {
       "desc": "The caller must be an org admin or owner with permission to manage skills."
     },
@@ -316,7 +313,7 @@
       "description": "Typical error response",
       "example": {
         "ok": false,
-        "error": "feature_not_enabled"
+        "error": "restricted_action"
       }
     }
   }

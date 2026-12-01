@@ -1,11 +1,8 @@
 {
   "name": "user_connection",
   "desc": "A member's user connection status change requested.",
-  "scopes": [
-    "users:write"
-  ],
+  "scopes": [],
   "APIs": [
-    "Events",
-    "RTM"
+    "Events"
   ]
 }

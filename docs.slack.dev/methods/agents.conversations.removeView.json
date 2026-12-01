@@ -29,13 +29,13 @@
         "required_for_public": true
       },
       "view_key": {
-        "desc": "Agent-assigned key of the view to remove. Provide exactly one of view_key or view_id.",
+        "desc": "Agent-assigned key of the view to remove. For a `canvas` or `list` view, pass the canvas or list ID. The Code tab diff has no `view_key`, so this never removes it. Provide exactly one of view_key or view_id.",
         "type": "string",
         "minLength": 1,
         "maxLength": 256
       },
       "view_id": {
-        "desc": "Encoded channel tab ID of the view to remove. Provide exactly one of view_key or view_id.",
+        "desc": "Encoded channel tab ID of the view to remove, as returned by `agents.conversations.setView` or `agents.conversations.listViews`. The Code tab diff's ID is always `code`; a keyed diff's ID is its tab's ID. Provide exactly one of view_key or view_id.",
         "type": "string"
       }
     }
@@ -72,10 +72,13 @@
       "desc": "No agent view matches the supplied view_key or view_id in this channel."
     },
     "not_view_owner": {
-      "desc": "The view was created by a different agent bot; only its owner may remove it."
+      "desc": "The view was created by a different agent bot; only its owner may remove it. Any of the channel's agent bots can remove the Code tab diff, a `canvas` or `list` view, or a view with no recorded owner."
     },
     "invalid_arguments": {
       "desc": "Exactly one of view_key or view_id must be provided."
+    },
+    "ambiguous_view_key": {
+      "desc": "More than one view in the channel has this `view_key` (keys are unique only within a view type). Nothing was removed. Pass the view's `view_id` instead."
     },
     "view_remove_failed": {
       "desc": "The view's tab or channel properties could not be updated. Safe to retry."

@@ -1,0 +1,8 @@
+{
+  "name": "user_connection_status_requested",
+  "desc": "Slack requests the connection status of a user with your app.",
+  "scopes": [],
+  "APIs": [
+    "Events"
+  ]
+}

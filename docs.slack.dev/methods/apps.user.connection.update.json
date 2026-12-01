@@ -1,11 +1,8 @@
 {
   "desc": "Updates the connection status between a user and an app.",
   "http_method": "POST",
-  "scope": {
-    "user": [
-      "users:write"
-    ]
-  },
+  "scope": {},
+  "json_input_supported": true,
   "rate_limits": "t2",
   "args": {
     "type": "object",
@@ -19,18 +16,13 @@
       "token": {
         "type": "string",
         "subtype": "auth",
-        "allow": [
-          "granular_bot",
-          "oauth"
-        ],
         "desc": "Authentication token bearing required scopes. Tokens should be passed as an HTTP Authorization header or alternatively, as a POST parameter.",
         "example": "xxxx-xxxxxxxxx-xxxx"
       },
       "user_id": {
-        "desc": "The ID of the user for the status update.",
+        "desc": "The ID of the user whose connection status is being updated.",
         "type": "string",
         "example": "U12345678",
-        "logged": true,
         "schema": "user_id"
       },
       "status": {
@@ -65,5 +57,13 @@
       "desc": "The connection status could not be written. Retry the call."
     }
   },
-  "json_input_supported": true
+  "examples": {
+    "success": {
+      "url": "/api/apps.user.connection.update?token=YOUR_TOKEN",
+      "description": "Typical success response",
+      "example": {
+        "ok": true
+      }
+    }
+  }
 }

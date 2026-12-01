@@ -362,9 +362,6 @@
     "restricted_action": {
       "desc": "The caller isn't allowed to author skills."
     },
-    "feature_not_enabled": {
-      "desc": "The Skills API isn't enabled for this organization."
-    },
     "canvas_disabled_user_team": {
       "desc": "Canvases are disabled for the caller's team."
     },

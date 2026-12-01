@@ -12,17 +12,21 @@
     "type": {
       "required": false,
       "example": "html",
-      "desc": "The kind of view to create or update. Defaults to html. Determines which other arguments are required: html and diff require content, block_kit requires blocks, and canvas requires canvas_id."
+      "desc": "The kind of view to create or update: html, diff, block_kit, canvas, list, or pull_request. Defaults to html. Determines which other arguments are required: html requires exactly one of content or file_id, diff requires content, block_kit requires blocks, canvas requires canvas_id, list requires list_id, and pull_request requires pr_url and view_key."
     },
     "view_key": {
       "required": false,
-      "desc": "Agent-assigned stable identity for the view (e.g. the source file path on the agent's machine). Used as the upsert key: calls with the same view_key update the same view. Required for html, block_kit, and canvas views; ignored for diff (a diff view is a per-channel singleton).",
+      "desc": "Agent-assigned stable identity for the view (for example, the source file path on the agent's machine, or owner/repo#number for a pull request). Used as the upsert key: calls with the same view_key and type update the same view. Required for html, block_kit, and pull_request views. Optional for diff: omit it to write the channel's Code tab diff, or pass one to create or update a keyed diff with its own tab. Ignored for canvas and list (the canvas or list identifies the view).",
       "type": "string"
     },
     "content": {
       "required": false,
-      "desc": "View content. For html, a full self-contained HTML document; for diff, raw unified diff text. Capped at 1,000,000 bytes; larger content returns content_too_large. The cap is enforced by the handler (not schema maxLength) so the documented error code actually surfaces instead of a generic argument-validation failure. Required when type is html or diff.",
+      "desc": "View content. For html, a full self-contained HTML document; for diff, raw unified diff text. Capped at 1,000,000 bytes; larger content returns content_too_large. The cap is enforced by the handler (not schema maxLength) so the documented error code actually surfaces instead of a generic argument-validation failure. Required when type is diff. For html, pass exactly one of content or file_id.",
       "type": "string"
+    },
+    "file_id": {
+      "required": false,
+      "desc": "For html views: ID of an HTML file your bot uploaded, attached as the view instead of content. Subject to the same 1,000,000 byte cap as content, and can't be combined with csp. Your app owns the file: to change the view, upload a new file and call again with the same view_key. Ignored for other view types."
     },
     "blocks": {
       "required": false,
@@ -31,6 +35,15 @@
     "canvas_id": {
       "required": false,
       "desc": "Encoded ID of the canvas to attach as the view. Required when type is canvas; ignored otherwise."
+    },
+    "list_id": {
+      "required": false,
+      "desc": "Encoded ID of the Slack List to attach as the view. Required when type is list; ignored otherwise. The list must be one the calling agent created or one already shared in the channel. If the list already has a tab in the channel, that tab is reused and keeps its access level."
+    },
+    "pr_url": {
+      "required": false,
+      "desc": "For pull_request views: URL of the pull request to show, such as https://github.com/borant/billing/pull/42. Must be a pull request on github.com. Slack stores it in canonical form. Required when type is pull_request; ignored otherwise.",
+      "type": "string"
     },
     "access_level": {
       "required": false,
@@ -44,22 +57,22 @@
     },
     "base_branch": {
       "required": false,
-      "desc": "For diff views: base branch name for display purposes.",
+      "desc": "For diff views: base branch name for display purposes. With no view_key, it is the channel's base branch; with a view_key, it is stored on that diff only. If omitted, a keyed diff keeps its stored branch, or shows the channel's. An empty string clears a keyed diff's stored branch, so it shows the channel's.",
       "type": "string"
     },
     "head_branch": {
       "required": false,
-      "desc": "For diff views: head branch name for display purposes.",
+      "desc": "For diff views: head branch name for display purposes. With no view_key, it is the channel's head branch; with a view_key, it is stored on that diff only. If omitted, a keyed diff keeps its stored branch, or shows the channel's. An empty string clears a keyed diff's stored branch, so it shows the channel's.",
       "type": "string"
     },
     "name": {
       "required": false,
-      "desc": "Display label for the view tab. Preferred over the legacy label argument (name wins if both are supplied). Defaults to the last path segment of view_key, stripped of any .html or .htm extension.",
+      "desc": "Display label for the view tab. Preferred over the legacy label argument (name wins if both are supplied). For html, block_kit, and pull_request views, defaults to the last path segment of view_key, stripped of any .html or .htm extension; a keyed diff defaults to Diff. For canvas and list views there is no default: without a name, the tab shows the canvas or list's own title. Ignored for the Code tab diff (a diff with no view_key).",
       "type": "string"
     },
     "label": {
       "required": false,
-      "desc": "Deprecated alias for name. Display label for the view tab. Defaults to the last path segment of view_key, stripped of any .html or .htm extension.",
+      "desc": "Deprecated alias for name. Display label for the view tab. Defaults to the last path segment of view_key, stripped of any .html or .htm extension; a keyed diff defaults to Diff.",
       "type": "string"
     },
     "csp": {
@@ -79,41 +92,61 @@
     "accesslimited": "Access to this method is limited on the current network.",
     "account_inactive": "Authentication token is for a deleted user or workspace when using a bot token.",
     "canvas_not_found": "The specified `canvas_id` does not correspond to a canvas you can access.",
+    "canvas_tab_creation_failed": "The canvas could not be added as a channel tab, for example because the channel already has the maximum number of tabs (15).",
     "channel_not_found": "The specified channel does not correspond to a valid channel.",
-    "content_too_large": "The view content exceeds the maximum allowed size (1 MB).",
+    "content_file_id_conflict": "Both `content` and `file_id` were supplied for an `html` view. Pass exactly one of them.",
+    "content_too_large": "The view content, from `content` or the bytes of the `file_id` file, exceeds the maximum allowed size (1 MB).",
+    "csp_file_id_conflict": "`csp` was supplied with `file_id`. A view attached by reference renders with the default Content-Security-Policy.",
     "deprecated_endpoint": "The endpoint has been deprecated.",
     "ekm_access_denied": "Administrators have suspended the ability to post a message.",
     "enterprise_is_restricted": "The method cannot be called from an Enterprise.",
     "fatal_error": "The server could not complete your operation(s) without encountering a catastrophic error. It's possible some aspect of the operation succeeded before the error was raised.",
+    "file_already_attached": "The `file_id` file is already attached to a view or tab in this channel under another `view_key`. Upload a separate file for each view.",
+    "file_content_fetch_failed": "The `file_id` file's contents couldn't be read. Retry the call; it's safe to repeat.",
+    "file_editing_disabled": "The org has disabled file editing, so `html`, `diff`, and `block_kit` views can't be created or updated. `canvas` and `list` views are unaffected.",
+    "file_empty": "The `file_id` file has no contents. Upload a non-empty HTML document.",
+    "file_not_found": "The `file_id` does not correspond to a live file on this team that the calling bot uploaded, or the file is quarantined (tombstoned or restricted).",
+    "file_not_ready": "The `file_id` file's upload is still processing, or is held for DLP review on an org that scans every upload. Retry the call shortly; it's safe to repeat. A file that DLP blocks keeps returning this error, so cap your retries.",
+    "file_sharing_blocked": "The `file_id` file can't be shared to this channel, for example because of the file's sharing restrictions or the channel's Slack Connect file policy.",
+    "free_team_canvas_tab_already_exists": "The channel is in a workspace on a free plan and already has a canvas tab (at most 1 is allowed).",
     "invalid_arg_name": "The method was passed an argument whose name falls outside the bounds of accepted or expected values. This includes very long names and names with non-alphanumeric characters other than _. If you get this error, it is typically an indication that you have made a very malformed API call.",
     "invalid_array_arg": "The method was passed an array as an argument. Please only input valid strings.",
     "invalid_blocks": "The supplied `blocks` failed Block Kit validation.",
     "invalid_charset": "The method was called via a POST request, but the charset specified in the Content-Type header was invalid. Valid charset names are: utf-8 iso-8859-1.",
     "invalid_csp_domain": "One or more declared CSP domains failed validation (must be `https://` origins, no private, reserved, or internal hosts).",
+    "invalid_file_encoding": "The `file_id` file's contents are not valid UTF-8.",
+    "invalid_file_type": "The `file_id` file is not an HTML file the calling bot uploaded, or is another view's backing file. Upload the document with an `.html` filename or a `text/html` type.",
     "invalid_form_data": "The method was called via a POST request with Content-Type application/x-www-form-urlencoded or multipart/form-data, but the form data was either missing or syntactically invalid.",
     "invalid_post_type": "The method was called via a POST request, but the specified Content-Type was invalid. Valid types are: application/json application/x-www-form-urlencoded multipart/form-data text/plain.",
-    "invalid_view_type": "The supplied `type` is not a recognized view type.",
+    "invalid_pr_url": "The supplied `pr_url` is not a pull request URL.",
+    "invalid_view_type": "The supplied `type` is not a recognized view type, or `pull_request` views aren't available in the workspace yet.",
     "is_bot": "This method cannot be called by a legacy bot.",
+    "list_not_found": "The specified `list_id` does not correspond to a Slack List you can access, or the list is not one this agent created or one already shared in the channel.",
     "method_deprecated": "The method has been deprecated.",
     "missing_post_type": "The method was called via a POST request and included a data payload, but the request did not include a Content-Type header.",
-    "missing_required_arg": "A required argument for the supplied view type is missing (`content` for `html` or `diff`, `blocks` for `block_kit`, `canvas_id` for `canvas`).",
+    "missing_required_arg": "A required argument for the supplied view type is missing (`content` or `file_id` for `html`, `content` for `diff`, `blocks` for `block_kit`, `canvas_id` for `canvas`, `list_id` for `list`, `pr_url` or `view_key` for `pull_request`). Blank `content` also returns this error when it would create a keyed diff.",
     "missing_scope": "The token used is not granted the specific scope permissions required to complete this request.",
     "no_permission": "The workspace token used in this request does not have the permissions necessary to complete the request. Make sure your app is a member of the conversation it's attempting to post a message to.",
     "not_agent_channel": "The specified channel is not a code channel.",
     "not_allowed_token_type": "The token type used in this request is not allowed.",
     "not_authed": "No authentication token provided.",
     "not_authorized": "The caller is not an authorized agent bot or member for this channel.",
-    "not_view_owner": "The view already exists and was created by a different agent bot; only its owner may update it.",
+    "not_view_owner": "The view already exists and was created by a different agent bot; only its owner may update it. A keyed diff has an owner too. Any of the channel's agent bots can update the Code tab diff (a `diff` with no `view_key`).",
     "org_login_required": "The workspace is undergoing an enterprise migration and will not be available until migration is complete.",
+    "pr_link_failed": "The view was saved, but Slack couldn't update the channel's link to the pull request, which routes its GitHub activity to the channel. Nothing is rolled back; repeat the same call. A repeated call that writes nothing still updates the link, so it can also return this error.",
+    "properties_update_failed": "The `diff` couldn't be saved because other writes to the channel kept conflicting with it. Safe to retry.",
     "ratelimited": "The request has been ratelimited. Refer to the Retry-After header for when to retry the request.",
     "request_timeout": "The method was called via a POST request, but the POST data was either missing or truncated.",
     "service_unavailable": "The service is temporarily unavailable.",
     "team_added_to_org": "The workspace associated with your request is currently undergoing migration to an Enterprise Organization. Web API and other platform operations will be intermittently unavailable until the transition is complete.",
     "token_expired": "Authentication token has expired.",
     "token_revoked": "Authentication token is for a deleted user or workspace or the app has been removed when using a user token.",
-    "too_many_views": "The channel already has the maximum number of views (5), or already has a `diff` view (at most 1 is allowed).",
+    "too_many_pull_request_views": "The channel already has the maximum number of `pull_request` views (10). Remove one with the `agents.conversations.removeView` API method before adding another.",
+    "too_many_views": "The channel already has the maximum number of views other than `pull_request` views (10), counting the Code tab diff and keyed diffs, or is in a workspace on a free plan and already has an `html` view (at most 1 is allowed).",
     "two_factor_setup_required": "Two factor setup is required.",
     "unknown_method": "This method is currently not available.",
-    "view_creation_failed": "The view could not be created as a channel tab."
+    "unsupported_pr_host": "The supplied `pr_url` is not on a supported host. Only `github.com` pull requests are supported.",
+    "view_creation_failed": "The view could not be created as a channel tab, for example because the channel already has the maximum number of tabs (15). The tabs of `html`, `block_kit`, `list`, and keyed diff views count toward that limit, along with tabs people add.",
+    "view_source_conflict": "The `view_key` names a view created the other way: `content` was passed for a view attached by `file_id`, or `file_id` for a view created with `content`. Remove the view first, or use another `view_key`."
   }
 }

@@ -39,9 +39,6 @@
     "properties": {}
   },
   "errors": {
-    "feature_not_enabled": {
-      "desc": "The Skills API is not enabled for this organization or workspace."
-    },
     "restricted_action": {
       "desc": "The caller must be an org admin or owner with permission to manage skills, and must be able to edit and share any canvas that needs org-wide access."
     },

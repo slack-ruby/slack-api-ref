@@ -1,0 +1,75 @@
+{
+  "group": "apps",
+  "name": "apps.user.connection.requestAuth",
+  "deprecated": false,
+  "desc": "Opens or updates a standardized authentication modal for the calling app. Pass trigger_id to open a modal, or user_id to update the one already open for that user.",
+  "args": {
+    "trigger_id": {
+      "required": false,
+      "desc": "The trigger_id from the user_connection event. Opens a new modal. When primary_provider has an auth_url, Slack may open it for the user immediately instead.",
+      "type": "string"
+    },
+    "user_id": {
+      "required": false,
+      "example": "U12345678",
+      "desc": "The user whose auth modal to update. Required when trigger_id is omitted, and ignored when it is present.",
+      "type": "string"
+    },
+    "primary_provider": {
+      "required": true,
+      "desc": "The connection to render. Its icon_url defaults to the app's own avatar when omitted.",
+      "type": "object"
+    }
+  },
+  "response": {
+    "examples": [
+      "{\n    \"ok\": true\n}"
+    ]
+  },
+  "errors": {
+    "access_denied": "Access to a resource specified in the request is denied.",
+    "accesslimited": "Access to this method is limited on the current network.",
+    "account_inactive": "Authentication token is for a deleted user or workspace when using a bot token.",
+    "app_not_found": "The app was not found.",
+    "auth_url_host_not_registered": "The provider's `auth_url` is on a host the app has not registered. Add the host to `features.user_connections.auth_hosts` in the app manifest; a registered host also covers its subdomains.",
+    "deprecated_endpoint": "The endpoint has been deprecated.",
+    "disconnect_url_host_not_registered": "The provider's `disconnect_url` is on a host the app has not registered. Add the host to `features.user_connections.auth_hosts` in the app manifest; a registered host also covers its subdomains.",
+    "ekm_access_denied": "Administrators have suspended the ability to post a message.",
+    "enterprise_is_restricted": "The method cannot be called from an Enterprise.",
+    "expired_trigger_id": "The **Connect** click behind this `trigger_id` is too old: about 3 seconds after the click, the user is told the app didn't respond. Answer the `user_connection` event within 3 seconds.",
+    "fatal_error": "The server could not complete your operation(s) without encountering a catastrophic error. It's possible some aspect of the operation succeeded before the error was raised.",
+    "feature_not_enabled": "The standardized authentication modal is not available for this team, or for the user the modal would be shown to.",
+    "invalid_accessory_url": "An accessory overflow option has a URL with a disallowed scheme. Use HTTP or HTTPs.",
+    "invalid_arg_name": "The method was passed an argument whose name falls outside the bounds of accepted or expected values. This includes very long names and names with non-alphanumeric characters other than _. If you get this error, it is typically an indication that you have made a very malformed API call.",
+    "invalid_arguments": "An argument failed validation. Every provider must set `is_connected` explicitly: Slack records that state against the user, so it cannot be defaulted.",
+    "invalid_array_arg": "The method was passed an array as an argument. Please only input valid strings.",
+    "invalid_auth": "The token is invalid or the app could not be authenticated.",
+    "invalid_auth_url": "The provider's `auth_url` is not a plain HTTPs URL on a valid domain. Credentials embedded in the authority (for example https://user:pass@example.com) are rejected, because they move the real destination host away from the one the URL appears to name. IP literals and control characters are also rejected. The one exception is `localhost` or `127.0.0.1` from an app that isn't distributed or listed in the Slack Marketplace, shown to one of the app's collaborators. The same URL shown to anyone else gets this error.",
+    "invalid_charset": "The method was called via a POST request, but the charset specified in the Content-Type header was invalid. Valid charset names are: utf-8 iso-8859-1.",
+    "invalid_disconnect_url": "The provider's `disconnect_url` is not a plain HTTPs URL on a valid domain. Screened identically to `auth_url`: credentials embedded in the authority, IP literals and control characters are all rejected, because the Disconnect renders in Slack chrome under the app's name. The same localhost exception applies.",
+    "invalid_form_data": "The method was called via a POST request with Content-Type application/x-www-form-urlencoded or multipart/form-data, but the form data was either missing or syntactically invalid.",
+    "invalid_post_type": "The method was called via a POST request, but the specified Content-Type was invalid. Valid types are: application/json application/x-www-form-urlencoded multipart/form-data text/plain.",
+    "invalid_trigger": "The `trigger_id` is expired or invalid.",
+    "invalid_view": "The auth modal for this user exists but could not be updated. A user with no modal open returns ok with the auth_modal_not_found warning instead.",
+    "is_bot": "This method cannot be called by a legacy bot.",
+    "method_deprecated": "The method has been deprecated.",
+    "missing_post_type": "The method was called via a POST request and included a data payload, but the request did not include a Content-Type header.",
+    "missing_scope": "The token used is not granted the specific scope permissions required to complete this request.",
+    "missing_target": "Neither trigger_id nor user_id was provided.",
+    "no_permission": "The workspace token used in this request does not have the permissions necessary to complete the request. Make sure your app is a member of the conversation it's attempting to post a message to.",
+    "not_allowed_token_type": "The token type used in this request is not allowed.",
+    "not_authed": "No authentication token provided.",
+    "org_login_required": "The workspace is undergoing an enterprise migration and will not be available until migration is complete.",
+    "ratelimited": "The request has been ratelimited. Refer to the Retry-After header for when to retry the request.",
+    "request_timeout": "The method was called via a POST request, but the POST data was either missing or truncated.",
+    "service_unavailable": "The service is temporarily unavailable.",
+    "team_added_to_org": "The workspace associated with your request is currently undergoing migration to an Enterprise Organization. Web API and other platform operations will be intermittently unavailable until the transition is complete.",
+    "token_expired": "Authentication token has expired.",
+    "token_revoked": "Authentication token is for a deleted user or workspace or the app has been removed when using a user token.",
+    "two_factor_setup_required": "Two factor setup is required.",
+    "unknown_method": "This method is currently not available.",
+    "user_connections_not_enabled": "The app has not declared the `features.user_connections` capability in its manifest, so it cannot present the standardized connect modal.",
+    "user_not_found": "Value passed for `user_id` was invalid, or the user is not reachable by this token.",
+    "view_open_failed": "The modal view could not be opened. The `trigger_id` was valid but the view creation failed."
+  }
+}

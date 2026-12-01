@@ -331,9 +331,6 @@
     "restricted_action": {
       "desc": "The caller isn't allowed to change this skill."
     },
-    "feature_not_enabled": {
-      "desc": "The Skills API isn't enabled for this organization."
-    },
     "canvas_editing_locked": {
       "desc": "Another edit to the skill is in progress. Retry the request."
     },

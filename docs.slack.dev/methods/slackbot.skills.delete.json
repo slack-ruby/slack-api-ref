@@ -46,9 +46,6 @@
     "restricted_action": {
       "desc": "The caller isn't allowed to delete this skill."
     },
-    "feature_not_enabled": {
-      "desc": "The Skills API isn't enabled for this organization."
-    },
     "canvas_deleting_disabled": {
       "desc": "Deleting canvases is disabled for the caller's team."
     },

@@ -1,0 +1,201 @@
+{
+  "desc": "Opens or updates a standardized authentication modal for the calling app. Pass `trigger_id` to open a modal, or `user_id` to update the one already open for that user.",
+  "scope": {},
+  "json_input_supported": true,
+  "rate_limits": "t2",
+  "args": {
+    "type": "object",
+    "required": [
+      "token",
+      "primary_provider"
+    ],
+    "properties": {
+      "token": {
+        "type": "string",
+        "subtype": "auth",
+        "desc": "Authentication token bearing required scopes. Tokens should be passed as an HTTP Authorization header or alternatively, as a POST parameter.",
+        "example": "xxxx-xxxxxxxxx-xxxx"
+      },
+      "trigger_id": {
+        "type": "string",
+        "subtype": "app_trigger_id",
+        "desc": "The `trigger_id` from the `user_connection` event. Opens a new modal. When `primary_provider` has an `auth_url`, Slack may open it for the user immediately instead.",
+        "minLength": 1
+      },
+      "user_id": {
+        "type": "string",
+        "desc": "The user whose auth modal to update. Required when `trigger_id` is omitted, and ignored when it is present.",
+        "example": "U12345678",
+        "schema": "user_id"
+      },
+      "primary_provider": {
+        "type": "object",
+        "coerce": true,
+        "required": [
+          "value",
+          "name",
+          "is_connected"
+        ],
+        "desc": "The connection to render. Its `icon_url` defaults to the app's own avatar when omitted.",
+        "properties": {
+          "value": {
+            "type": "string",
+            "description": "Unique identifier for this provider within the app. Sent as the value of the Connect button and the standalone Disconnect button in interaction payloads, which identifies the provider. Their `action_ids` are always `auth_provider_connect` and `auth_provider_disconnect`. A Disconnect folded into the `accessory` overflow arrives on that overflow's `action_id` instead; see `accessory`.",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "name": {
+            "allOf": [
+              {
+                "schema": "text_max_75"
+              },
+              {
+                "schema": "plain_text"
+              }
+            ],
+            "description": "Human-readable name of the provider."
+          },
+          "description": {
+            "allOf": [
+              {
+                "schema": "text_max_150"
+              },
+              {
+                "schema": "plain_text"
+              }
+            ],
+            "description": "Brief description of what this connection enables."
+          },
+          "icon_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https:\\/\\/",
+            "minLength": 1,
+            "maxLength": 3000,
+            "description": "URL for the provider icon image. Must be HTTPs format. Falls back to the app's avatar when absent or when the image fails to load."
+          },
+          "auth_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?:\\/\\/",
+            "minLength": 1,
+            "maxLength": 3000,
+            "description": "OAuth redirect URL opened when the user clicks **Connect**. Must be HTTPs format on a registered auth host. While you develop, an app that isn't distributed or listed in the Slack Marketplace can also use `http` or `https` `localhost` or `127.0.0.1`, with an optional port, shown only to the app's collaborators."
+          },
+          "disconnect_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?:\\/\\/",
+            "minLength": 1,
+            "maxLength": 3000,
+            "description": "URL opened when the user clicks **Disconnect**. Must be HTTPs format on a registered auth host. While you develop, an app that isn't distributed or listed in the Slack Marketplace can also use `http` or `https` `localhost` or `127.0.0.1`, with an optional port, shown only to the app's collaborators."
+          },
+          "is_connected": {
+            "type": "boolean",
+            "description": "Whether this provider is currently connected or disconnected. Slack records this state for the user, so an omitted value would be indistinguishable from an explicit `false` and silently mark the user disconnected."
+          },
+          "connected_identity": {
+            "allOf": [
+              {
+                "schema": "text_max_75"
+              },
+              {
+                "schema": "plain_text"
+              }
+            ],
+            "description": "Display name of the connected account, shown when `is_connected` is `true`."
+          },
+          "connected_context": {
+            "allOf": [
+              {
+                "schema": "text_max_75"
+              },
+              {
+                "schema": "plain_text"
+              }
+            ],
+            "description": "Additional context about the connection (e.g., org or workspace name)."
+          },
+          "accessory": {
+            "schema": "overflow",
+            "description": "Overflow menu shown when connected (e.g., Switch accounts). Slack adds Disconnect as its first option; picking it arrives on this overflow's `action_id` with a `selected_option.value` of `auth_provider_disconnect` and no provider value. Options of your own that use that value are dropped."
+          }
+        }
+      }
+    }
+  },
+  "output": null,
+  "errors": {
+    "invalid_arguments": {
+      "desc": "An argument failed validation. Every provider must set `is_connected` explicitly: Slack records that state against the user, so it cannot be defaulted."
+    },
+    "invalid_auth": {
+      "desc": "The token is invalid or the app could not be authenticated."
+    },
+    "invalid_trigger": {
+      "desc": "The `trigger_id` is expired or invalid."
+    },
+    "expired_trigger_id": {
+      "desc": "The **Connect** click behind this `trigger_id` is too old: about 3 seconds after the click, the user is told the app didn't respond. Answer the `user_connection` event within 3 seconds."
+    },
+    "invalid_view": {
+      "desc": "The auth modal for this user exists but could not be updated. A user with no modal open returns ok with the auth_modal_not_found warning instead."
+    },
+    "missing_target": {
+      "desc": "Neither trigger_id nor user_id was provided."
+    },
+    "user_not_found": {
+      "desc": "Value passed for `user_id` was invalid, or the user is not reachable by this token."
+    },
+    "invalid_accessory_url": {
+      "desc": "An accessory overflow option has a URL with a disallowed scheme. Use HTTP or HTTPs."
+    },
+    "invalid_auth_url": {
+      "desc": "The provider's `auth_url` is not a plain HTTPs URL on a valid domain. Credentials embedded in the authority (for example https://user:pass@example.com) are rejected, because they move the real destination host away from the one the URL appears to name. IP literals and control characters are also rejected. The one exception is `localhost` or `127.0.0.1` from an app that isn't distributed or listed in the Slack Marketplace, shown to one of the app's collaborators. The same URL shown to anyone else gets this error."
+    },
+    "auth_url_host_not_registered": {
+      "desc": "The provider's `auth_url` is on a host the app has not registered. Add the host to `features.user_connections.auth_hosts` in the app manifest; a registered host also covers its subdomains."
+    },
+    "invalid_disconnect_url": {
+      "desc": "The provider's `disconnect_url` is not a plain HTTPs URL on a valid domain. Screened identically to `auth_url`: credentials embedded in the authority, IP literals and control characters are all rejected, because the Disconnect renders in Slack chrome under the app's name. The same localhost exception applies."
+    },
+    "disconnect_url_host_not_registered": {
+      "desc": "The provider's `disconnect_url` is on a host the app has not registered. Add the host to `features.user_connections.auth_hosts` in the app manifest; a registered host also covers its subdomains."
+    },
+    "app_not_found": {
+      "desc": "The app was not found."
+    },
+    "feature_not_enabled": {
+      "desc": "The standardized authentication modal is not available for this team, or for the user the modal would be shown to."
+    },
+    "user_connections_not_enabled": {
+      "desc": "The app has not declared the `features.user_connections` capability in its manifest, so it cannot present the standardized connect modal."
+    },
+    "view_open_failed": {
+      "desc": "The modal view could not be opened. The `trigger_id` was valid but the view creation failed."
+    }
+  },
+  "warnings": {
+    "connection_status_out_of_date": {
+      "desc": "The `is_connected` value reported for the primary provider disagreed with Slack's record of this user's connection. Slack updated its record to match. Call `apps.user.connection.update` when a connection changes to keep them in sync."
+    },
+    "auth_modal_not_found": {
+      "desc": "This app had no auth modal open for the given user, most likely because they dismissed it, so nothing was updated. The reported connection status was still recorded; see `connection_status_recorded` or `connection_status_unchanged`."
+    },
+    "connection_status_recorded": {
+      "desc": "No modal was updated, but Slack's record of this user's connection was changed to match the reported `is_connected` value."
+    },
+    "connection_status_unchanged": {
+      "desc": "No modal was updated, and Slack's record of this user's connection already matched the reported `is_connected` value, so nothing was written."
+    }
+  },
+  "examples": {
+    "success": {
+      "url": "/api/apps.user.connection.requestAuth?token=YOUR_TOKEN",
+      "description": "Typical success response",
+      "example": {
+        "ok": true
+      }
+    }
+  }
+}

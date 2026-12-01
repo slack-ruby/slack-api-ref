@@ -1,0 +1,194 @@
+{
+  "desc": "Lists Slackbot skill sets from the caller's point of view. The skills in each set are not included.",
+  "http_method": "POST",
+  "scope": {
+    "bot": [
+      "skills:read"
+    ],
+    "user": [
+      "skills:read"
+    ]
+  },
+  "rate_limits": "t3",
+  "json_input_supported": true,
+  "args": {
+    "type": "object",
+    "required": [
+      "token"
+    ],
+    "properties": {
+      "token": {
+        "desc": "Authentication token bearing required scopes. Tokens should be passed as an HTTP Authorization header or alternatively, as a POST parameter.",
+        "type": "string",
+        "subtype": "auth",
+        "example": "xxxx-xxxxxxxxx-xxxx"
+      },
+      "filter": {
+        "desc": "`library`: skill sets in the caller's library. `owned`: skill sets the caller created. `editable`: skill sets the caller can edit. `accessible`: skill sets the caller can view.",
+        "type": "string",
+        "enum": [
+          "library",
+          "owned",
+          "editable",
+          "accessible"
+        ],
+        "default": "library"
+      },
+      "cursor": {
+        "desc": "Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Must be used with the same `filter`.",
+        "type": "string",
+        "maxLength": 2048
+      },
+      "limit": {
+        "desc": "The maximum number of skill sets to return. Fewer may be returned even when more remain.",
+        "type": "integer",
+        "default": 100,
+        "minimum": 1,
+        "maximum": 200
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "required": [
+      "skill_sets"
+    ],
+    "properties": {
+      "skill_sets": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "display_name",
+            "description",
+            "access",
+            "is_in_library",
+            "skill_count",
+            "creator_id",
+            "date_created",
+            "date_updated",
+            "permalink"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "desc": "Skill set ID: the file ID of the folder that holds the set."
+            },
+            "display_name": {
+              "type": "string",
+              "desc": "Human-readable label. Not unique."
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "desc": "What the skill set is for."
+            },
+            "access": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "read",
+                "write",
+                "owner"
+              ],
+              "desc": "The caller's effective access to the skill set, as in files.info."
+            },
+            "is_in_library": {
+              "type": "boolean",
+              "desc": "Whether the skill set is in the caller's library. Doesn't imply access to every skill in the set."
+            },
+            "skill_count": {
+              "type": "integer",
+              "desc": "Number of skills stored in the set, including skills the caller can't see."
+            },
+            "creator_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "desc": "User ID of the skill set's creator."
+            },
+            "date_created": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "desc": "Unix timestamp when the skill set was created."
+            },
+            "date_updated": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "desc": "Unix timestamp when the skill set was last updated."
+            },
+            "permalink": {
+              "type": "string",
+              "desc": "Link to the skill set."
+            }
+          },
+          "desc": "A Slackbot skill set as returned by the slackbot.skillSets.* Web API methods. Fields with no value are null."
+        }
+      },
+      "response_metadata": {
+        "type": "object",
+        "properties": {
+          "next_cursor": {
+            "type": "string",
+            "desc": "Cursor for the next page. Empty on the last page."
+          }
+        }
+      }
+    }
+  },
+  "errors": {
+    "invalid_cursor": {
+      "desc": "The cursor is malformed, or was issued to a different caller, workspace, or filter."
+    },
+    "restricted_action": {
+      "desc": "The caller isn't allowed to use skill sets."
+    },
+    "internal_error": {
+      "desc": "A lookup failed. Retry the request with the same cursor."
+    }
+  },
+  "examples": {
+    "success": {
+      "url": "/api/slackbot.skillSets.list?token=YOUR_TOKEN",
+      "description": "Typical success response",
+      "example": {
+        "ok": true,
+        "skill_sets": [
+          {
+            "id": "F0789IJKL",
+            "display_name": "Sales toolkit",
+            "description": "Skills for preparing customer calls and following up on deals.",
+            "access": "write",
+            "is_in_library": true,
+            "skill_count": 2,
+            "creator_id": "U0123ABCD",
+            "date_created": 1790000000,
+            "date_updated": 1790100000,
+            "permalink": "https://example.slack.com/docs/T0123ABCD/F0789IJKL"
+          }
+        ],
+        "response_metadata": {
+          "next_cursor": "dGVhbTpDMDYxRkE1UEI="
+        }
+      }
+    },
+    "error": {
+      "url": "/api/slackbot.skillSets.list?token=YOUR_TOKEN",
+      "description": "Typical error response",
+      "example": {
+        "ok": false,
+        "error": "invalid_cursor"
+      }
+    }
+  }
+}

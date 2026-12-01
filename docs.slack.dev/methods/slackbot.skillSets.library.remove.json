@@ -1,0 +1,64 @@
+{
+  "desc": "Removes a Slackbot skill set from the caller's library.",
+  "http_method": "POST",
+  "scope": {
+    "bot": [
+      "skills:write"
+    ],
+    "user": [
+      "skills:write"
+    ]
+  },
+  "rate_limits": "t3",
+  "json_input_supported": true,
+  "args": {
+    "type": "object",
+    "required": [
+      "token",
+      "skill_set_id"
+    ],
+    "properties": {
+      "token": {
+        "desc": "Authentication token bearing required scopes. Tokens should be passed as an HTTP Authorization header or alternatively, as a POST parameter.",
+        "type": "string",
+        "subtype": "auth",
+        "example": "xxxx-xxxxxxxxx-xxxx"
+      },
+      "skill_set_id": {
+        "desc": "Skill set to remove from the caller's library.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+      }
+    }
+  },
+  "output": null,
+  "errors": {
+    "skill_set_not_found": {
+      "desc": "The skill set doesn't exist or the caller can't see it."
+    },
+    "restricted_action": {
+      "desc": "The caller can't use skill sets."
+    },
+    "internal_error": {
+      "desc": "The library couldn't be updated. Retry the request."
+    }
+  },
+  "examples": {
+    "success": {
+      "url": "/api/slackbot.skillSets.library.remove?token=YOUR_TOKEN",
+      "description": "Typical success response",
+      "example": {
+        "ok": true
+      }
+    },
+    "error": {
+      "url": "/api/slackbot.skillSets.library.remove?token=YOUR_TOKEN",
+      "description": "Typical error response",
+      "example": {
+        "ok": false,
+        "error": "skill_set_not_found"
+      }
+    }
+  }
+}

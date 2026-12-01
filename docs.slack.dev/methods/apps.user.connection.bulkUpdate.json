@@ -1,0 +1,118 @@
+{
+  "desc": "Updates the connection status between an app and many users in one call, for backfilling an existing user base.",
+  "scope": {},
+  "json_input_supported": true,
+  "rate_limits": "t2",
+  "args": {
+    "type": "object",
+    "required": [
+      "token"
+    ],
+    "properties": {
+      "token": {
+        "type": "string",
+        "subtype": "auth",
+        "desc": "Authentication token bearing required scopes. Tokens should be passed as an HTTP Authorization header or alternatively, as a POST parameter.",
+        "example": "xxxx-xxxxxxxxx-xxxx"
+      },
+      "connected_user_ids": {
+        "desc": "IDs of users connected to the app. One of `connected_user_ids` or `disconnected_user_ids` is required; combined they may not exceed 1000.",
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 1000,
+        "items": {
+          "schema": "user_id"
+        }
+      },
+      "disconnected_user_ids": {
+        "desc": "IDs of users not connected to the app. One of `connected_user_ids` or `disconnected_user_ids` is required; combined they may not exceed 1000.",
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 1000,
+        "items": {
+          "schema": "user_id"
+        }
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "changed_user_ids",
+      "failures"
+    ],
+    "properties": {
+      "changed_user_ids": {
+        "desc": "Users whose stored status changed. Users already at the requested status are omitted.",
+        "type": "array",
+        "maxItems": 1000,
+        "items": {
+          "schema": "user_id"
+        }
+      },
+      "failures": {
+        "desc": "Users whose update did not fully succeed. A user can also appear in `changed_user_ids`, when their status was written but a later step was not. A user in neither this array nor `changed_user_ids` was already at the requested status.",
+        "type": "array",
+        "maxItems": 1000,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "user_id",
+            "error"
+          ],
+          "properties": {
+            "user_id": {
+              "schema": "user_id"
+            },
+            "error": {
+              "desc": "Why this user's update did not fully succeed. `user_not_found` also covers undecodable IDs and users outside the token's organization. `duplicate_user_id` means the user appeared in both arrays, so no status was written for them. `clients_not_notified` means the status was written but the user's clients could not be told, so they may still show the previous status. Treat unrecognized values as a generic failure.",
+              "type": "string",
+              "enum": [
+                "user_not_found",
+                "duplicate_user_id",
+                "clients_not_notified"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": {
+    "app_not_found": {
+      "desc": "The app was not found."
+    },
+    "internal_error": {
+      "desc": "The connection statuses could not be written. No user was notified, so retry the whole call."
+    },
+    "invalid_auth": {
+      "desc": "The token doesn't have access to this endpoint."
+    },
+    "no_user_ids": {
+      "desc": "Neither `connected_user_ids` nor `disconnected_user_ids` was provided. At least one is required."
+    },
+    "too_many_users": {
+      "desc": "`connected_user_ids` and `disconnected_user_ids` exceed 1000 users combined. Split the sync into smaller batches."
+    }
+  },
+  "examples": {
+    "success": {
+      "url": "/api/apps.user.connection.bulkUpdate?token=YOUR_TOKEN",
+      "description": "Typical success response",
+      "example": {
+        "ok": true,
+        "changed_user_ids": [
+          "U01ABCDEF"
+        ],
+        "failures": [
+          {
+            "user_id": "U09ZZZZZZ",
+            "error": "user_not_found"
+          }
+        ]
+      }
+    }
+  }
+}

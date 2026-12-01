@@ -37,9 +37,6 @@
     "skill_not_found": {
       "desc": "The skill doesn't exist or the caller can't see it."
     },
-    "feature_not_enabled": {
-      "desc": "The Skills API isn't enabled for this organization."
-    },
     "restricted_action": {
       "desc": "The caller cannot use skills or cannot use this skill in their library."
     },

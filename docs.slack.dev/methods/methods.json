@@ -1169,6 +1169,20 @@
     ]
   },
   {
+    "name": "apps.user.connection.bulkUpdate",
+    "description": "Updates the connection status between an app and many users in one call, for backfilling an existing user base.",
+    "family": [
+      "apps"
+    ]
+  },
+  {
+    "name": "apps.user.connection.requestAuth",
+    "description": "Opens or updates a standardized authentication modal for the calling app. Pass `trigger_id` to open a modal, or `user_id` to update the one already open for that user.",
+    "family": [
+      "apps"
+    ]
+  },
+  {
     "name": "apps.user.connection.update",
     "description": "Updates the connection status between a user and an app.",
     "family": [
@@ -2193,6 +2207,69 @@
   {
     "name": "slackbot.skills.update",
     "description": "Changes a Slackbot skill's instructions or metadata. Only the inputs you send are changed; a call that changes nothing succeeds without writing.",
+    "family": [
+      "slackbot"
+    ]
+  },
+  {
+    "name": "slackbot.skillSets.create",
+    "description": "Creates an empty, private Slackbot skill set and attempts to add it to the caller's library.",
+    "family": [
+      "slackbot"
+    ]
+  },
+  {
+    "name": "slackbot.skillSets.delete",
+    "description": "Deletes a Slackbot skill set. The skills in it, and their library entries, are kept.",
+    "family": [
+      "slackbot"
+    ]
+  },
+  {
+    "name": "slackbot.skillSets.info",
+    "description": "Returns one Slackbot skill set and the skills in it, in display order.",
+    "family": [
+      "slackbot"
+    ]
+  },
+  {
+    "name": "slackbot.skillSets.items.add",
+    "description": "Adds skills to a Slackbot skill set.",
+    "family": [
+      "slackbot"
+    ]
+  },
+  {
+    "name": "slackbot.skillSets.items.remove",
+    "description": "Removes skills from a Slackbot skill set.",
+    "family": [
+      "slackbot"
+    ]
+  },
+  {
+    "name": "slackbot.skillSets.library.add",
+    "description": "Adds a Slackbot skill set to the caller's library.",
+    "family": [
+      "slackbot"
+    ]
+  },
+  {
+    "name": "slackbot.skillSets.library.remove",
+    "description": "Removes a Slackbot skill set from the caller's library.",
+    "family": [
+      "slackbot"
+    ]
+  },
+  {
+    "name": "slackbot.skillSets.list",
+    "description": "Lists Slackbot skill sets from the caller's point of view. The skills in each set are not included.",
+    "family": [
+      "slackbot"
+    ]
+  },
+  {
+    "name": "slackbot.skillSets.update",
+    "description": "Changes a Slackbot skill set's display name or description.",
     "family": [
       "slackbot"
     ]

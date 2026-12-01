@@ -30,19 +30,23 @@
       },
       "type": {
         "schema": "view_type",
-        "desc": "The kind of view to create or update. Defaults to `html`. Determines which other arguments are required: `html` and `diff` require `content`, `block_kit` requires `blocks`, and `canvas` requires `canvas_id`.",
+        "desc": "The kind of view to create or update: `html`, `diff`, `block_kit`, `canvas`, `list`, or `pull_request`. Defaults to `html`. Determines which other arguments are required: `html` requires exactly one of `content` or `file_id`, `diff` requires `content`, `block_kit` requires `blocks`, `canvas` requires `canvas_id`, `list` requires `list_id`, and `pull_request` requires `pr_url` and `view_key`.",
         "default": "html"
       },
       "view_key": {
-        "desc": "Agent-assigned stable identity for the view (e.g. the source file path on the agent's machine). Used as the upsert key: calls with the same `view_key` update the same view. Required for `html`, `block_kit`, and `canvas` views; ignored for `diff` (a `diff` view is a per-channel singleton).",
+        "desc": "Agent-assigned stable identity for the view (for example, the source file path on the agent's machine, or `owner/repo#number` for a pull request). Used as the upsert key: calls with the same `view_key` and `type` update the same view. Required for `html`, `block_kit`, and `pull_request` views. Optional for `diff`: omit it to write the channel's Code tab diff, or pass one to create or update a keyed diff with its own tab. Ignored for `canvas` and `list` (the canvas or list identifies the view).",
         "type": "string",
         "minLength": 1,
         "maxLength": 256
       },
       "content": {
-        "desc": "View content. For `html`, a full self-contained HTML document; for `diff`, raw unified diff text. Capped at 1,000,000 bytes; larger content returns `content_too_large`. The cap is enforced by the handler (not schema `maxLength`) so the documented error code actually surfaces instead of a generic argument-validation failure. Required when `type` is `html` or `diff`.",
+        "desc": "View content. For `html`, a full self-contained HTML document; for `diff`, raw unified diff text. Capped at 1,000,000 bytes; larger content returns `content_too_large`. The cap is enforced by the handler (not schema `maxLength`) so the documented error code actually surfaces instead of a generic argument-validation failure. Required when `type` is `diff`. For `html`, pass exactly one of `content` or `file_id`.",
         "type": "string",
         "minLength": 1
+      },
+      "file_id": {
+        "schema": "file_id",
+        "desc": "For `html` views: ID of an HTML file your bot uploaded, attached as the view instead of `content`. Subject to the same 1,000,000 byte cap as `content`, and can't be combined with `csp`. Your app owns the file: to change the view, upload a new file and call again with the same `view_key`. Ignored for other view types."
       },
       "blocks": {
         "schema": "blocks",
@@ -52,6 +56,16 @@
         "schema": "file_id",
         "subtype": "canvas",
         "desc": "Encoded ID of the canvas to attach as the view. Required when `type` is `canvas`; ignored otherwise."
+      },
+      "list_id": {
+        "schema": "file_id",
+        "subtype": "list",
+        "desc": "Encoded ID of the Slack List to attach as the view. Required when `type` is `list`; ignored otherwise. The list must be one the calling agent created or one already shared in the channel. If the list already has a tab in the channel, that tab is reused and keeps its access level."
+      },
+      "pr_url": {
+        "desc": "For `pull_request` views: URL of the pull request to show, such as `https://github.com/borant/billing/pull/42`. Must be a pull request on `github.com`. Slack stores it in canonical form. Required when `type` is `pull_request`; ignored otherwise.",
+        "type": "string",
+        "maxLength": 2048
       },
       "access_level": {
         "desc": "For `canvas` views: access level granted to the channel for the canvas tab. Defaults to `write`. Use `comment` to grant channel members comment access (read and comment, no editing) so the agent remains the sole author of the canvas text.",
@@ -68,22 +82,22 @@
         "maxLength": 128
       },
       "base_branch": {
-        "desc": "For `diff` views: base branch name for display purposes.",
+        "desc": "For `diff` views: base branch name for display purposes. With no `view_key`, it is the channel's base branch; with a `view_key`, it is stored on that diff only. If omitted, a keyed diff keeps its stored branch, or shows the channel's. An empty string clears a keyed diff's stored branch, so it shows the channel's.",
         "type": "string",
         "maxLength": 255
       },
       "head_branch": {
-        "desc": "For `diff` views: head branch name for display purposes.",
+        "desc": "For `diff` views: head branch name for display purposes. With no `view_key`, it is the channel's head branch; with a `view_key`, it is stored on that diff only. If omitted, a keyed diff keeps its stored branch, or shows the channel's. An empty string clears a keyed diff's stored branch, so it shows the channel's.",
         "type": "string",
         "maxLength": 255
       },
       "name": {
-        "desc": "Display label for the view tab. Preferred over the legacy `label` argument (`name` wins if both are supplied). Defaults to the last path segment of `view_key`, stripped of any `.html` or `.htm` extension.",
+        "desc": "Display label for the view tab. Preferred over the legacy `label` argument (`name` wins if both are supplied). For `html`, `block_kit`, and `pull_request` views, defaults to the last path segment of `view_key`, stripped of any `.html` or `.htm` extension; a keyed diff defaults to `Diff`. For `canvas` and `list` views there is no default: without a `name`, the tab shows the canvas or list's own title. Ignored for the Code tab diff (a `diff` with no `view_key`).",
         "type": "string",
         "maxLength": 256
       },
       "label": {
-        "desc": "Deprecated alias for `name`. Display label for the view tab. Defaults to the last path segment of `view_key`, stripped of any `.html` or `.htm` extension.",
+        "desc": "Deprecated alias for `name`. Display label for the view tab. Defaults to the last path segment of `view_key`, stripped of any `.html` or `.htm` extension; a keyed diff defaults to `Diff`.",
         "type": "string",
         "maxLength": 256
       },
@@ -121,11 +135,15 @@
       },
       "view_id": {
         "type": "string",
-        "desc": "The encoded channel tab ID of the view."
+        "desc": "The encoded channel tab ID of the view. For the Code tab diff (a `diff` with no `view_key`) this is always `code`; a keyed diff gets its own tab ID. For `pull_request` views it is the tab's ID, or `pr-` followed by 16 hexadecimal characters."
       },
       "file_id": {
         "type": "string",
-        "desc": "The encoded ID of the backing file for the view. For `html` and `block_kit` views this is the agent-owned content file; for `diff` views it is the diff snippet file; for `canvas` views it is the canvas's file ID (same value as `canvas_id`)."
+        "desc": "The encoded ID of the backing file for the view. For `html` and `block_kit` views this is the agent-owned content file (for an `html` view attached by `file_id`, that file); for `diff` views it is the diff snippet file; for `canvas` views it is the canvas's file ID (same value as `canvas_id`); for `list` views it is the list's file ID (same value as `list_id`). For `pull_request` views, which have no backing file, it is an empty string."
+      },
+      "pr_url": {
+        "type": "string",
+        "desc": "For `pull_request` views, the stored pull request URL in canonical form. Absent for other view types."
       },
       "content_version": {
         "type": "integer",
@@ -138,7 +156,16 @@
       "canvas_id": {
         "type": "string",
         "desc": "For `canvas` views, the encoded ID of the attached canvas. Absent for other view types."
+      },
+      "list_id": {
+        "type": "string",
+        "desc": "For `list` views, the encoded ID of the attached Slack List. Absent for other view types."
       }
+    }
+  },
+  "warnings": {
+    "github_not_connected": {
+      "desc": "The `pull_request` view was saved, but the Slack Code GitHub App isn't installed and approved for the pull request's repository yet, so the tab can't load the pull request. Until it is, you can also send the changes as a `diff` view so people can review them."
     }
   },
   "errors": {
@@ -152,19 +179,64 @@
       "desc": "The caller is not an authorized agent bot or member for this channel."
     },
     "content_too_large": {
-      "desc": "The view content exceeds the maximum allowed size (1 MB)."
+      "desc": "The view content, from `content` or the bytes of the `file_id` file, exceeds the maximum allowed size (1 MB)."
     },
     "too_many_views": {
-      "desc": "The channel already has the maximum number of views (5), or already has a `diff` view (at most 1 is allowed)."
+      "desc": "The channel already has the maximum number of views other than `pull_request` views (10), counting the Code tab diff and keyed diffs, or is in a workspace on a free plan and already has an `html` view (at most 1 is allowed)."
+    },
+    "too_many_pull_request_views": {
+      "desc": "The channel already has the maximum number of `pull_request` views (10). Remove one with the `agents.conversations.removeView` API method before adding another."
+    },
+    "invalid_pr_url": {
+      "desc": "The supplied `pr_url` is not a pull request URL."
+    },
+    "unsupported_pr_host": {
+      "desc": "The supplied `pr_url` is not on a supported host. Only `github.com` pull requests are supported."
+    },
+    "pr_link_failed": {
+      "desc": "The view was saved, but Slack couldn't update the channel's link to the pull request, which routes its GitHub activity to the channel. Nothing is rolled back; repeat the same call. A repeated call that writes nothing still updates the link, so it can also return this error."
     },
     "invalid_csp_domain": {
       "desc": "One or more declared CSP domains failed validation (must be `https://` origins, no private, reserved, or internal hosts)."
     },
     "invalid_view_type": {
-      "desc": "The supplied `type` is not a recognized view type."
+      "desc": "The supplied `type` is not a recognized view type, or `pull_request` views aren't available in the workspace yet."
     },
     "missing_required_arg": {
-      "desc": "A required argument for the supplied view type is missing (`content` for `html` or `diff`, `blocks` for `block_kit`, `canvas_id` for `canvas`)."
+      "desc": "A required argument for the supplied view type is missing (`content` or `file_id` for `html`, `content` for `diff`, `blocks` for `block_kit`, `canvas_id` for `canvas`, `list_id` for `list`, `pr_url` or `view_key` for `pull_request`). Blank `content` also returns this error when it would create a keyed diff."
+    },
+    "content_file_id_conflict": {
+      "desc": "Both `content` and `file_id` were supplied for an `html` view. Pass exactly one of them."
+    },
+    "file_not_found": {
+      "desc": "The `file_id` does not correspond to a live file on this team that the calling bot uploaded, or the file is quarantined (tombstoned or restricted)."
+    },
+    "file_not_ready": {
+      "desc": "The `file_id` file's upload is still processing, or is held for DLP review on an org that scans every upload. Retry the call shortly; it's safe to repeat. A file that DLP blocks keeps returning this error, so cap your retries."
+    },
+    "file_sharing_blocked": {
+      "desc": "The `file_id` file can't be shared to this channel, for example because of the file's sharing restrictions or the channel's Slack Connect file policy."
+    },
+    "invalid_file_type": {
+      "desc": "The `file_id` file is not an HTML file the calling bot uploaded, or is another view's backing file. Upload the document with an `.html` filename or a `text/html` type."
+    },
+    "file_already_attached": {
+      "desc": "The `file_id` file is already attached to a view or tab in this channel under another `view_key`. Upload a separate file for each view."
+    },
+    "view_source_conflict": {
+      "desc": "The `view_key` names a view created the other way: `content` was passed for a view attached by `file_id`, or `file_id` for a view created with `content`. Remove the view first, or use another `view_key`."
+    },
+    "csp_file_id_conflict": {
+      "desc": "`csp` was supplied with `file_id`. A view attached by reference renders with the default Content-Security-Policy."
+    },
+    "invalid_file_encoding": {
+      "desc": "The `file_id` file's contents are not valid UTF-8."
+    },
+    "file_empty": {
+      "desc": "The `file_id` file has no contents. Upload a non-empty HTML document."
+    },
+    "file_content_fetch_failed": {
+      "desc": "The `file_id` file's contents couldn't be read. Retry the call; it's safe to repeat."
     },
     "invalid_blocks": {
       "desc": "The supplied `blocks` failed Block Kit validation."
@@ -172,11 +244,26 @@
     "canvas_not_found": {
       "desc": "The specified `canvas_id` does not correspond to a canvas you can access."
     },
+    "list_not_found": {
+      "desc": "The specified `list_id` does not correspond to a Slack List you can access, or the list is not one this agent created or one already shared in the channel."
+    },
+    "file_editing_disabled": {
+      "desc": "The org has disabled file editing, so `html`, `diff`, and `block_kit` views can't be created or updated. `canvas` and `list` views are unaffected."
+    },
     "not_view_owner": {
-      "desc": "The view already exists and was created by a different agent bot; only its owner may update it."
+      "desc": "The view already exists and was created by a different agent bot; only its owner may update it. A keyed diff has an owner too. Any of the channel's agent bots can update the Code tab diff (a `diff` with no `view_key`)."
     },
     "view_creation_failed": {
-      "desc": "The view could not be created as a channel tab."
+      "desc": "The view could not be created as a channel tab, for example because the channel already has the maximum number of tabs (15). The tabs of `html`, `block_kit`, `list`, and keyed diff views count toward that limit, along with tabs people add."
+    },
+    "properties_update_failed": {
+      "desc": "The `diff` couldn't be saved because other writes to the channel kept conflicting with it. Safe to retry."
+    },
+    "canvas_tab_creation_failed": {
+      "desc": "The canvas could not be added as a channel tab, for example because the channel already has the maximum number of tabs (15)."
+    },
+    "free_team_canvas_tab_already_exists": {
+      "desc": "The channel is in a workspace on a free plan and already has a canvas tab (at most 1 is allowed)."
     }
   },
   "examples": {

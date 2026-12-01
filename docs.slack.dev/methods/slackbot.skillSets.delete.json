@@ -1,0 +1,70 @@
+{
+  "desc": "Deletes a Slackbot skill set. The skills in it, and their library entries, are kept.",
+  "http_method": "POST",
+  "scope": {
+    "bot": [
+      "skills:write"
+    ],
+    "user": [
+      "skills:write"
+    ]
+  },
+  "rate_limits": "t2",
+  "json_input_supported": true,
+  "args": {
+    "type": "object",
+    "required": [
+      "token",
+      "skill_set_id"
+    ],
+    "properties": {
+      "token": {
+        "desc": "Authentication token bearing required scopes. Tokens should be passed as an HTTP Authorization header or alternatively, as a POST parameter.",
+        "type": "string",
+        "subtype": "auth",
+        "example": "xxxx-xxxxxxxxx-xxxx"
+      },
+      "skill_set_id": {
+        "desc": "Skill set to delete.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {}
+  },
+  "errors": {
+    "skill_set_not_found": {
+      "desc": "The skill set doesn't exist or the caller can't see it."
+    },
+    "restricted_action": {
+      "desc": "The caller can't use skill sets or isn't allowed to delete this skill set."
+    },
+    "skill_set_delete_failed": {
+      "desc": "Deleting the skill set or cleaning up its references failed. The skill set may already be deleted, so retrying can return `skill_set_not_found`."
+    },
+    "internal_error": {
+      "desc": "A lookup or write failed. Retry the request."
+    }
+  },
+  "examples": {
+    "success": {
+      "url": "/api/slackbot.skillSets.delete?token=YOUR_TOKEN",
+      "description": "Typical success response",
+      "example": {
+        "ok": true
+      }
+    },
+    "error": {
+      "url": "/api/slackbot.skillSets.delete?token=YOUR_TOKEN",
+      "description": "Typical error response",
+      "example": {
+        "ok": false,
+        "error": "skill_set_not_found"
+      }
+    }
+  }
+}
