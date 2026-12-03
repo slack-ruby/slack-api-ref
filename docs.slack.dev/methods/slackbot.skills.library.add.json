@@ -29,6 +29,11 @@
         "type": "string",
         "minLength": 1,
         "maxLength": 255
+      },
+      "app_id": {
+        "desc": "Encoded ID of an agent app. Turns the skill on for that agent only, leaving the caller's own library unchanged. A token issued to an app can only pass that app's own ID. Seamless user tokens can't pass `app_id`.",
+        "type": "string",
+        "subtype": "app"
       }
     }
   },
@@ -42,6 +47,24 @@
     },
     "internal_error": {
       "desc": "The library could not be updated. Retry the request."
+    },
+    "feature_not_enabled": {
+      "desc": "The Skills API isn't enabled for this organization, or `app_id` was passed and agent skills aren't enabled for the caller."
+    },
+    "app_not_found": {
+      "desc": "The `app_id` app doesn't exist, was deleted, or isn't installed where the caller can use it."
+    },
+    "app_not_agent": {
+      "desc": "The `app_id` app isn't an agent app."
+    },
+    "app_id_mismatch": {
+      "desc": "The token belongs to a different app than `app_id`. An app can only read or change its own agent skills."
+    },
+    "agent_skill_limit_reached": {
+      "desc": "The caller already turned on the maximum number of skills (100) for the `app_id` agent."
+    },
+    "skill_enabled_for_other_agent": {
+      "desc": "The skill is already turned on for another agent, and a skill can be on for only one agent at a time, with Slackbot counting as one. The top-level `enabled_for` array lists the agents it's on for: `slackbot`, or an agent's encoded app ID. A token issued to an app sees agents other than itself as `other_agent`. Turn the skill off for that agent first. Only checked while agent skills are enabled for the caller."
     }
   },
   "examples": {

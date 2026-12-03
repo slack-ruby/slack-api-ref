@@ -7,7 +7,7 @@
     ]
   },
   "json_input_supported": true,
-  "rate_limits": "t3",
+  "rate_limits": "t5",
   "args": {
     "type": "object",
     "required": [

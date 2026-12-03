@@ -153,6 +153,9 @@
     },
     "app_edit_disabled": {
       "desc": "The app is managed in Salesforce, so access to its functions can't be changed here."
+    },
+    "user_is_restricted": {
+      "desc": "Guests can't call this method with an app's user token. Use the guest's own session token or the Slack CLI instead."
     }
   },
   "examples": {

@@ -63,6 +63,7 @@
     "org_login_required": "The workspace is undergoing an enterprise migration and will not be available until migration is complete.",
     "ratelimited": "Too many calls in succession to create endpoint during a short period of time.",
     "request_timeout": "The method was called via a POST request, but the POST data was either missing or truncated.",
+    "restricted_action": "Guests can't call this method with a manager app's user token. Use the guest's own session token or the Slack CLI instead.",
     "service_unavailable": "The service is temporarily unavailable.",
     "socket_mode_not_enabled": "Socket mode is not enabled in manifest.",
     "team_added_to_org": "The workspace associated with your request is currently undergoing migration to an Enterprise Organization. Web API and other platform operations will be intermittently unavailable until the transition is complete.",

@@ -37,6 +37,11 @@
       "required": false,
       "desc": "Apps the skill needs, capped at the caller's MCP server limit. Declaring an app doesn't grant access to it.",
       "type": "array"
+    },
+    "custom_category_id": {
+      "required": false,
+      "desc": "An existing custom category ID from the caller's organization. Requires custom categories to be enabled for the caller. Cannot be combined with category.",
+      "type": "string"
     }
   },
   "response": {
@@ -49,12 +54,14 @@
     "access_denied": "Access to a resource specified in the request is denied.",
     "accesslimited": "Access to this method is limited on the current network.",
     "account_inactive": "Authentication token is for a deleted user or workspace when using a bot token.",
+    "ai_excluded_file": "Slackbot can't use the canvas: it is excluded from Slack AI, or its sensitivity label doesn't allow Slackbot.",
     "already_a_skill": "The canvas is already a skill. Use `slackbot.skills.update` to change it.",
     "canvas_creation_failed": "The skill's canvas couldn't be created.",
     "canvas_disabled_user_team": "Canvases are disabled for the caller's team.",
     "canvas_editing_locked": "Another edit to the canvas is in progress. Retry the request.",
     "canvas_not_found": "The canvas doesn't exist or the caller can't see it.",
     "category_inactive": "`category` is a built-in category the org's admins turned off. Pick an active category or omit `category`.",
+    "custom_category_not_found": "The custom category doesn't exist in the caller's organization, custom categories aren't enabled for the caller, or the canvas belongs to another organization.",
     "deprecated_endpoint": "The endpoint has been deprecated.",
     "description_too_long": "`description` is longer than 400 characters.",
     "display_name_too_long": "`display_name` is longer than 255 characters.",
@@ -62,11 +69,12 @@
     "enterprise_is_restricted": "The method cannot be called from an Enterprise.",
     "example_prompt_too_long": "`example_prompt` is longer than 200 characters.",
     "fatal_error": "The server could not complete your operation(s) without encountering a catastrophic error. It's possible some aspect of the operation succeeded before the error was raised.",
+    "feature_not_enabled": "The Skills API isn't enabled for this organization.",
     "free_teams_cannot_create_standalone_canvases": "Free teams can't create standalone canvases.",
     "instructions_too_large": "`instructions` is larger than 500,000 bytes.",
     "internal_error": "The skill couldn't be saved. Retry the request.",
     "invalid_arg_name": "The method was passed an argument whose name falls outside the bounds of accepted or expected values. This includes very long names and names with non-alphanumeric characters other than _. If you get this error, it is typically an indication that you have made a very malformed API call.",
-    "invalid_arguments": "The arguments are invalid, for example both or neither of `instructions` and `canvas_id` were sent.",
+    "invalid_arguments": "The arguments are invalid, for example both or neither of `instructions` and `canvas_id` were sent, or both `category` and `custom_category_id` were sent.",
     "invalid_array_arg": "The method was passed an array as an argument. Please only input valid strings.",
     "invalid_category": "`category` isn't one of the skill categories.",
     "invalid_charset": "The method was called via a POST request, but the charset specified in the Content-Type header was invalid. Valid charset names are: utf-8 iso-8859-1.",

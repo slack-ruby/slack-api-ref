@@ -46,7 +46,7 @@
   },
   "errors": {
     "channel_not_found": {
-      "desc": "The value passed for `channel` was invalid."
+      "desc": "The value passed for `channel` was invalid. It is also returned when the channel belongs to a workspace other than the token's workspace and isn't shared with it."
     },
     "channel_type_not_supported": {
       "desc": "The value passed for `channel` was a DM, MPDM, private, or the 'general' channel."
@@ -71,6 +71,12 @@
     },
     "restricted_action": {
       "desc": "A workspace preference prevents the authenticated user from creating private channels."
+    },
+    "conversion_already_started": {
+      "desc": "The channel is already being converted, or members are being added to it. Try again shortly."
+    },
+    "target_team_not_on_org": {
+      "desc": "The specified target_team is not part of the organization."
     }
   },
   "examples": {

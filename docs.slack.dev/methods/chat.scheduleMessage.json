@@ -97,14 +97,7 @@
       "metadata": {
         "desc": "JSON object with event_type and event_payload fields, presented as a URL-encoded string. Metadata you post to Slack is accessible to any app or user who is a member of that workspace.",
         "example": "{\"event_type\": \"task_created\", \"event_payload\": { \"id\": \"11223\", \"title\": \"Redesign Homepage\"}}",
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "null"
-          }
-        ]
+        "type": "string"
       }
     }
   },
@@ -154,8 +147,7 @@
       "desc": "value passed for `post_time` was invalid."
     },
     "markdown_text_conflict": {
-      "desc": "Markdown text cannot be used in conjunction with `blocks` or `text` argument.",
-      "hidden": true
+      "desc": "Markdown text cannot be used in conjunction with `blocks` or `text` argument."
     },
     "message_limit_exceeded": {
       "desc": "Members on this team are sending too many messages. For more details, see https://slack.com/help/articles/115002422943-Usage-limits-for-free-workspaces"
@@ -210,6 +202,12 @@
     },
     "posting_to_channel_denied": {
       "desc": "Files and images, including attachments with `image_url` or `thumb_url` and `image` blocks (such as GIFs), can't be posted to this channel. Remove them and try again."
+    },
+    "messages_tab_disabled": {
+      "desc": "Messages tab for the app is disabled."
+    },
+    "msg_blocks_too_long": {
+      "desc": "Blocks submitted with this message are too long."
     }
   },
   "warnings": {

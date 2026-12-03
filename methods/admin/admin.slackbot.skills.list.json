@@ -6,7 +6,7 @@
   "args": {
     "category": {
       "required": false,
-      "desc": "Only return skills in this category.",
+      "desc": "Only return skills in this built-in category. Cannot be combined with custom_category_id.",
       "type": "enum"
     },
     "cursor": {
@@ -48,6 +48,11 @@
       "example": "asc",
       "desc": "Sort direction; file ID breaks ties.",
       "type": "enum"
+    },
+    "custom_category_id": {
+      "required": false,
+      "desc": "Only return skills in this custom category from the caller's organization. Requires custom categories to be enabled for the caller. Cannot be combined with category.",
+      "type": "string"
     }
   },
   "response": {
@@ -60,12 +65,15 @@
     "access_denied": "Access to a resource specified in the request is denied.",
     "accesslimited": "Access to this method is limited on the current network.",
     "account_inactive": "Authentication token is for a deleted user or workspace when using a bot token.",
+    "custom_category_not_found": "The custom category doesn't exist in the caller's organization, or custom categories aren't enabled for the caller.",
     "deprecated_endpoint": "The endpoint has been deprecated.",
     "ekm_access_denied": "Administrators have suspended the ability to post a message.",
     "enterprise_is_restricted": "The method cannot be called from an Enterprise.",
     "fatal_error": "The server could not complete your operation(s) without encountering a catastrophic error. It's possible some aspect of the operation succeeded before the error was raised.",
+    "feature_not_enabled": "The Skills API isn't enabled for this organization or workspace.",
     "internal_error": "A lookup failed, so the page couldn't be built completely. Retry the request with the same cursor.",
     "invalid_arg_name": "The method was passed an argument whose name falls outside the bounds of accepted or expected values. This includes very long names and names with non-alphanumeric characters other than _. If you get this error, it is typically an indication that you have made a very malformed API call.",
+    "invalid_arguments": "The arguments are invalid, for example both `category` and `custom_category_id` were sent.",
     "invalid_array_arg": "The method was passed an array as an argument. Please only input valid strings.",
     "invalid_category": "The category isn't one of the supported skill categories.",
     "invalid_charset": "The method was called via a POST request, but the charset specified in the Content-Type header was invalid. Valid charset names are: utf-8 iso-8859-1.",

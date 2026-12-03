@@ -49,14 +49,7 @@
       "blocks": {
         "desc": "A JSON-based array of structured blocks, presented as a URL-encoded string.",
         "example": "[{\"type\": \"section\", \"text\": {\"type\": \"plain_text\", \"text\": \"Hello world\"}}]",
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "null"
-          }
-        ]
+        "type": "string"
       },
       "channel": {
         "desc": "An encoded ID or channel name that represents a channel, private group, or IM channel to send the message to. See [below](#channels) for more details.",
@@ -71,26 +64,12 @@
       "icon_emoji": {
         "desc": "Emoji to use as the icon for this message. Overrides `icon_url`.",
         "example": ":chart_with_upwards_trend:",
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "null"
-          }
-        ]
+        "type": "string"
       },
       "icon_url": {
         "desc": "URL to an image to use as the icon for this message.",
         "example": "http://lorempixel.com/48/48",
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "null"
-          }
-        ]
+        "type": "string"
       },
       "link_names": {
         "desc": "Find and link user groups. No longer supports linking individual users; use syntax shown in [Mentioning Users](/messaging/formatting-message-text#mentioning-users) instead.",
@@ -105,14 +84,7 @@
       "metadata": {
         "desc": "JSON object with event_type and event_payload fields, presented as a URL-encoded string. You can also provide Work Object entity metadata using this parameter. Metadata you post to Slack is accessible to any app or user who is a member of that workspace.",
         "example": "{\"event_type\": \"task_created\", \"event_payload\": { \"id\": \"11223\", \"title\": \"Redesign Homepage\"}}",
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "null"
-          }
-        ]
+        "type": "string"
       },
       "mrkdwn": {
         "default": "true",
@@ -123,14 +95,7 @@
       "parse": {
         "desc": "Change how messages are treated. See [below](#formatting).",
         "example": "full",
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "null"
-          }
-        ]
+        "type": "string"
       },
       "reply_broadcast": {
         "desc": "Used in conjunction with `thread_ts` and indicates whether reply should be made visible to everyone in the channel or conversation. Defaults to `false`.",
@@ -140,25 +105,11 @@
       "text": {
         "desc": "How this field works and whether it is required depends on other fields you use in your API call. [See below](#text_usage) for more detail.",
         "example": "Hello world",
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "null"
-          }
-        ]
+        "type": "string"
       },
       "thread_ts": {
         "desc": "Provide another message's `ts` value to make this message a reply. Avoid using a reply's `ts` value; use its parent instead.",
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "null"
-          }
-        ]
+        "type": "string"
       },
       "unfurl_links": {
         "desc": "Pass true to enable unfurling of primarily text-based content.",
@@ -173,14 +124,7 @@
       "username": {
         "desc": "Set your bot's user name.",
         "example": "My Bot",
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "null"
-          }
-        ]
+        "type": "string"
       },
       "unfurl_app_links": {
         "desc": "Pass true to unfurl links from installed apps, or false to prevent app links from unfurling. When omitted, app links follow the `unfurl_links` setting.",

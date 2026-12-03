@@ -97,7 +97,7 @@
   },
   "warnings": {
     "failed_adding_canvas_to_tab": {
-      "desc": "The canvas was created but not added as a channel tab. The reason is in response_metadata.messages."
+      "desc": "The canvas was created but not added as a channel tab, so it is not in any channel. The reason, such as `too_many_tabs`, is in response_metadata.messages."
     }
   }
 }

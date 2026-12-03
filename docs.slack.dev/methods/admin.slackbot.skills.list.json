@@ -36,7 +36,7 @@
           "team_management",
           "other"
         ],
-        "desc": "Only return skills in this category."
+        "desc": "Only return skills in this built-in category. Cannot be combined with `custom_category_id`."
       },
       "cursor": {
         "desc": "Continuation from the previous page. Keep all filters and sorting unchanged. Pages can be empty while a continuation remains; continue until next_cursor is empty. Changes during traversal may move results; pagination is not a snapshot.",
@@ -97,6 +97,12 @@
         ],
         "default": "asc",
         "desc": "Sort direction; file ID breaks ties."
+      },
+      "custom_category_id": {
+        "desc": "Only return skills in this custom category from the caller's organization. Requires custom categories to be enabled for the caller. Cannot be combined with `category`.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
       }
     }
   },
@@ -274,6 +280,15 @@
     },
     "internal_error": {
       "desc": "A lookup failed, so the page couldn't be built completely. Retry the request with the same cursor."
+    },
+    "invalid_arguments": {
+      "desc": "The arguments are invalid, for example both `category` and `custom_category_id` were sent."
+    },
+    "custom_category_not_found": {
+      "desc": "The custom category doesn't exist in the caller's organization, or custom categories aren't enabled for the caller."
+    },
+    "feature_not_enabled": {
+      "desc": "The Skills API isn't enabled for this organization or workspace."
     }
   },
   "examples": {

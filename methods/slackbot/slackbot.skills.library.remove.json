@@ -8,6 +8,11 @@
       "required": true,
       "desc": "Skill to turn off for the caller.",
       "type": "string"
+    },
+    "app_id": {
+      "required": false,
+      "desc": "Encoded ID of an agent app. Turns the skill off for that agent only, leaving the caller's own library unchanged. A token issued to an app can only pass that app's own ID. Seamless user tokens can't pass app_id.",
+      "type": "string"
     }
   },
   "response": {
@@ -20,10 +25,14 @@
     "access_denied": "Access to a resource specified in the request is denied.",
     "accesslimited": "Access to this method is limited on the current network.",
     "account_inactive": "Authentication token is for a deleted user or workspace when using a bot token.",
+    "app_id_mismatch": "The token belongs to a different app than `app_id`. An app can only read or change its own agent skills.",
+    "app_not_agent": "The `app_id` app isn't an agent app.",
+    "app_not_found": "The `app_id` app doesn't exist, was deleted, or isn't installed where the caller can use it.",
     "deprecated_endpoint": "The endpoint has been deprecated.",
     "ekm_access_denied": "Administrators have suspended the ability to post a message.",
     "enterprise_is_restricted": "The method cannot be called from an Enterprise.",
     "fatal_error": "The server could not complete your operation(s) without encountering a catastrophic error. It's possible some aspect of the operation succeeded before the error was raised.",
+    "feature_not_enabled": "The Skills API isn't enabled for this organization, or `app_id` was passed and agent skills aren't enabled for the caller.",
     "internal_error": "The library could not be updated. Retry the request.",
     "invalid_arg_name": "The method was passed an argument whose name falls outside the bounds of accepted or expected values. This includes very long names and names with non-alphanumeric characters other than _. If you get this error, it is typically an indication that you have made a very malformed API call.",
     "invalid_array_arg": "The method was passed an array as an argument. Please only input valid strings.",

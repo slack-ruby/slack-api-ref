@@ -68,6 +68,7 @@
     "token_revoked": "Authentication token is for a deleted user or workspace or the app has been removed when using a user token.",
     "two_factor_setup_required": "Two factor setup is required.",
     "unknown_method": "This method does not exist.",
+    "user_is_restricted": "Guests can't call this method with an app's user token. Use the guest's own session token or the Slack CLI instead.",
     "user_not_found": "One or more of the named entities was not found."
   }
 }

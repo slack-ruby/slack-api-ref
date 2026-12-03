@@ -99,6 +99,12 @@
             }
           }
         }
+      },
+      "custom_category_id": {
+        "desc": "An existing custom category ID from the caller's organization. Replaces the current category. Requires custom categories to be enabled for the caller. Cannot be combined with `category`; omit both fields to leave the category unchanged.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
       }
     }
   },
@@ -363,6 +369,15 @@
     },
     "internal_error": {
       "desc": "The skill's metadata couldn't be saved. Retry the request."
+    },
+    "invalid_arguments": {
+      "desc": "The arguments are invalid, for example both `category` and `custom_category_id` were sent."
+    },
+    "custom_category_not_found": {
+      "desc": "The custom category doesn't exist in the caller's organization, custom categories aren't enabled for the caller, or the skill belongs to another organization."
+    },
+    "feature_not_enabled": {
+      "desc": "The Skills API isn't enabled for this organization."
     }
   },
   "examples": {

@@ -33,6 +33,12 @@
       "example": "true",
       "desc": "Set to true to also return the parent list object, including its title, column schema, and total row count. Defaults to false to keep the response small.",
       "type": "boolean"
+    },
+    "view_id": {
+      "required": false,
+      "example": "View0123ABCD",
+      "desc": "ID of a view on the list, from list_metadata.views. Returns only the items that view shows, in its order: its filters, sorts and completed-items setting apply, and subtasks are left out, as they are from a view's count. Page with cursor as usual; a cursor from one view does not work for another or without view_id. Can't be combined with archived. Pages are positions in the view when each is read, so items that change between pages can be skipped or repeated.",
+      "type": "string"
     }
   },
   "response": {
@@ -76,6 +82,9 @@
     "token_revoked": "Authentication token is for a deleted user or workspace or the app has been removed when using a user token.",
     "two_factor_setup_required": "Two factor setup is required.",
     "unknown_method": "This method is currently not available.",
-    "user_not_found": "The user cannot be found."
+    "user_not_found": "The user cannot be found.",
+    "view_archived_not_supported": "`view_id` can't be combined with `archived`.",
+    "view_id_not_enabled": "Reading a view with `view_id` is not available to this user.",
+    "view_not_found": "The view was not found on this list."
   }
 }

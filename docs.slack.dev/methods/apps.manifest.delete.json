@@ -49,6 +49,9 @@
     },
     "app_not_owned_by_manager_app": {
       "desc": "The specified app is not managed by the calling manager app. A manager app can only delete apps that it originally created via apps.manifest.create."
+    },
+    "restricted_action": {
+      "desc": "Guests can't call this method with a manager app's user token. Use the guest's own session token or the Slack CLI instead."
     }
   },
   "examples": {

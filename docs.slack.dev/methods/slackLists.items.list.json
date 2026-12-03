@@ -54,6 +54,11 @@
         "type": "boolean",
         "default": false,
         "example": "true"
+      },
+      "view_id": {
+        "desc": "ID of a view on the list, from `list_metadata.views`. Returns only the items that view shows, in its order: its filters, sorts and completed-items setting apply, and subtasks are left out, as they are from a view's count. Page with `cursor` as usual; a cursor from one view does not work for another or without `view_id`. Can't be combined with `archived`. Pages are positions in the view when each is read, so items that change between pages can be skipped or repeated.",
+        "type": "string",
+        "example": "View0123ABCD"
       }
     }
   },
@@ -74,7 +79,7 @@
         "schema": "response_metadata_new"
       },
       "list": {
-        "desc": "The parent list. Only returned when `include_list` is `true`. `list_limits` carries `row_count` and no other key: the number of items matching this request's `archived` value, counting Slack-suggested items that `items` itself does not return, so it can exceed the number of items you can page through. Sharing and access fields (`channels`, `groups`, `ims`, `access`) are omitted; call `files.info` if you need those or the full set of list limits.",
+        "desc": "The parent list. Only returned when `include_list` is `true`. `list_limits` carries `row_count` and no other key: the number of items matching this request's `archived` value, counting Slack-suggested items that `items` itself does not return, so it can exceed the number of items you can page through. With `view_id`, it is the number of items the view shows. Sharing and access fields (`channels`, `groups`, `ims`, `access`) are omitted; call `files.info` if you need those or the full set of list limits.",
         "schema": ""
       }
     }
@@ -94,6 +99,15 @@
     },
     "archive_not_supported": {
       "desc": "Archiving is not supported."
+    },
+    "view_not_found": {
+      "desc": "The view was not found on this list."
+    },
+    "view_archived_not_supported": {
+      "desc": "`view_id` can't be combined with `archived`."
+    },
+    "view_id_not_enabled": {
+      "desc": "Reading a view with `view_id` is not available to this user."
     }
   },
   "examples": {

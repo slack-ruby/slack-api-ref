@@ -118,6 +118,9 @@
     },
     "invalid_vote_value": {
       "desc": "Invalid vote value is supplied."
+    },
+    "restricted_action": {
+      "desc": "An admin restricted the caller from editing lists. Returned only for a list the caller can see."
     }
   },
   "examples": {

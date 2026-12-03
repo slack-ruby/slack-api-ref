@@ -67,6 +67,9 @@
     },
     "permission_denied": {
       "desc": "The user does not have permission to perform this action (for example, frontline members cannot delete List items)."
+    },
+    "restricted_action": {
+      "desc": "An admin restricted the caller from editing lists. Returned only for a list the caller can see."
     }
   },
   "examples": {

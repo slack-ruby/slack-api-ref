@@ -66,6 +66,7 @@
     "permission_denied": "The user does not have permission to perform this action.",
     "ratelimited": "The request has been ratelimited. Refer to the Retry-After header for when to retry the request.",
     "request_timeout": "The method was called via a POST request, but the POST data was either missing or truncated.",
+    "restricted_action": "An admin restricted the caller from editing lists. Returned only for a list the caller can see.",
     "row_id_not_provided": "The `row_id` or `row_id_to_create` field must be provided.",
     "row_not_found": "The row was not found.",
     "service_unavailable": "The service is temporarily unavailable.",

@@ -97,6 +97,12 @@
             }
           }
         }
+      },
+      "custom_category_id": {
+        "desc": "An existing custom category ID from the caller's organization. Requires custom categories to be enabled for the caller. Cannot be combined with `category`.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
       }
     }
   },
@@ -316,12 +322,17 @@
           }
         },
         "desc": "A Slackbot skill as returned by the slackbot.skills.* Web API methods. Fields with no value are null."
+      },
+      "enabled_for_app_id": {
+        "type": "string",
+        "subtype": "app",
+        "desc": "Encoded ID of the agent app the token was issued to, present when the new skill was also turned on for that agent, as `slackbot.skills.library.add` with `app_id` does. Absent otherwise."
       }
     }
   },
   "errors": {
     "invalid_arguments": {
-      "desc": "The arguments are invalid, for example both or neither of `instructions` and `canvas_id` were sent."
+      "desc": "The arguments are invalid, for example both or neither of `instructions` and `canvas_id` were sent, or both `category` and `custom_category_id` were sent."
     },
     "canvas_not_found": {
       "desc": "The canvas doesn't exist or the caller can't see it."
@@ -376,6 +387,15 @@
     },
     "internal_error": {
       "desc": "The skill couldn't be saved. Retry the request."
+    },
+    "ai_excluded_file": {
+      "desc": "Slackbot can't use the canvas: it is excluded from Slack AI, or its sensitivity label doesn't allow Slackbot."
+    },
+    "custom_category_not_found": {
+      "desc": "The custom category doesn't exist in the caller's organization, custom categories aren't enabled for the caller, or the canvas belongs to another organization."
+    },
+    "feature_not_enabled": {
+      "desc": "The Skills API isn't enabled for this organization."
     }
   },
   "examples": {
@@ -421,6 +441,17 @@
         "ok": false,
         "error": "already_a_skill"
       }
+    }
+  },
+  "warnings": {
+    "agent_skill_limit_reached": {
+      "desc": "The skill was created, but not turned on for the token's agent: the caller already turned on the maximum number of skills (100) for it."
+    },
+    "skill_enabled_for_other_agent": {
+      "desc": "The skill was created, but not turned on for the token's agent, because the caller already has it on for another agent and a skill can be on for only one agent at a time."
+    },
+    "agent_skill_not_enabled": {
+      "desc": "The skill was created, but turning it on for the token's agent failed. Retry with `slackbot.skills.library.add` and `app_id`."
     }
   }
 }

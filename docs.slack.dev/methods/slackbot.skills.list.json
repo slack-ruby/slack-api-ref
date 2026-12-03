@@ -34,7 +34,7 @@
         "default": "library"
       },
       "category": {
-        "desc": "Only return skills in this category.",
+        "desc": "Only return skills in this built-in category. Cannot be combined with `custom_category_id`.",
         "type": "string",
         "maxLength": 64
       },
@@ -49,6 +49,17 @@
         "default": 100,
         "minimum": 1,
         "maximum": 200
+      },
+      "custom_category_id": {
+        "desc": "Only return skills in this custom category from the caller's organization. Requires custom categories to be enabled for the caller. Cannot be combined with `category`.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "app_id": {
+        "desc": "Encoded ID of an agent app. Returns only the skills the caller turned on for that agent, instead of the caller's own library. `filter` must be `library` (the default). A token issued to an app can only pass that app's own ID. Seamless user tokens can't pass `app_id`.",
+        "type": "string",
+        "subtype": "app"
       }
     }
   },
@@ -280,6 +291,11 @@
             "desc": "Cursor for the next page. Empty on the last page."
           }
         }
+      },
+      "app_id": {
+        "type": "string",
+        "subtype": "app",
+        "desc": "The encoded `app_id` the request passed, echoed when `skills` holds only that agent's skills. Absent when `app_id` wasn't passed. Callers that pass `app_id` should treat a response without it as not filtered by agent."
       }
     }
   },
@@ -295,6 +311,27 @@
     },
     "internal_error": {
       "desc": "A lookup failed, so the page couldn't be built completely. Retry the request with the same cursor."
+    },
+    "invalid_arguments": {
+      "desc": "The arguments are invalid, for example both `category` and `custom_category_id` were sent."
+    },
+    "custom_category_not_found": {
+      "desc": "The custom category doesn't exist in the caller's organization, or custom categories aren't enabled for the caller."
+    },
+    "feature_not_enabled": {
+      "desc": "The Skills API isn't enabled for this organization, or `app_id` was passed and agent skills aren't enabled for the caller."
+    },
+    "invalid_filter": {
+      "desc": "`app_id` was passed with a `filter` other than `library`."
+    },
+    "app_not_found": {
+      "desc": "The `app_id` app doesn't exist, was deleted, or isn't installed where the caller can use it."
+    },
+    "app_not_agent": {
+      "desc": "The `app_id` app isn't an agent app."
+    },
+    "app_id_mismatch": {
+      "desc": "The token belongs to a different app than `app_id`. An app can only read or change its own agent skills."
     }
   },
   "examples": {

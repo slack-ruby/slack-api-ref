@@ -103,6 +103,27 @@
         "items": {
           "schema": "ts"
         }
+      },
+      "response_metadata": {
+        "type": "object",
+        "desc": "`next_cursor` is set when there are more replies to page through.",
+        "properties": {
+          "next_cursor": {
+            "type": "string"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
       }
     }
   },

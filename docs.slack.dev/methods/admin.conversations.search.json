@@ -34,7 +34,8 @@
         "items": {
           "type": "string"
         },
-        "example": "['T00000000','T00000001']"
+        "example": "['T00000000','T00000001']",
+        "is_resource": false
       },
       "query": {
         "desc": "Name of the channel to query by.",
@@ -148,6 +149,9 @@
     },
     "target_team_not_on_org": {
       "desc": "The specified target_team is not part of the organization."
+    },
+    "two_factor_setup_required": {
+      "desc": "Two factor authentication needs to be set up."
     }
   },
   "examples": {

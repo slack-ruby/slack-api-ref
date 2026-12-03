@@ -58,19 +58,23 @@
       }
     }
   },
-  "output": null,
+  "output": {
+    "type": "object",
+    "required": [
+      "ok"
+    ],
+    "properties": {
+      "ok": {
+        "type": "boolean"
+      }
+    }
+  },
   "errors": {
     "app_management_app_not_installed_on_org": {
       "desc": "The app management app must be installed on the org."
     },
-    "app_not_eligible_for_auto_install": {
-      "desc": "The app does not have the required scope to be eligible for auto-install rule creation."
-    },
     "app_restricted_org_wide": {
       "desc": "The app is already restricted org wide."
-    },
-    "auto_install_rule_creation_failed": {
-      "desc": "The app was approved successfully, but the auto-install AAA rule could not be created. Please create the rule manually."
     },
     "custom_integration_not_allowed_at_enterprise": {
       "desc": "Returned when the install request is for custom integration app."
@@ -89,9 +93,6 @@
     },
     "invalid_scopes": {
       "desc": "Some of the provided scopes do not exist."
-    },
-    "not_allowed_to_create_automation_rule": {
-      "desc": "The actor does not have permission to create AAA automation rules. The app was approved but the auto-install rule was not created."
     },
     "not_an_admin": {
       "desc": "This method is only accessible by org owners and admins."
@@ -116,6 +117,11 @@
     },
     "invalid_approved_acl": {
       "desc": "The `approved_acl` passed is invalid, or can't be applied to this request. The app was not approved."
+    }
+  },
+  "warnings": {
+    "auto_install_rule_not_created": {
+      "desc": "The app was approved, but the automation rule that auto-installs its child apps wasn't created, because the actor can't manage automation rules or the rule couldn't be saved. Create the rule from automated app approval rules."
     }
   }
 }

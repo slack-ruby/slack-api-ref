@@ -74,6 +74,9 @@
     },
     "app_edit_disabled": {
       "desc": "The app cannot be edited."
+    },
+    "restricted_action": {
+      "desc": "The calling user can't use this method (for example, a guest)."
     }
   },
   "examples": {
