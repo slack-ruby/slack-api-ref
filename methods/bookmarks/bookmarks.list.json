@@ -8,11 +8,16 @@
       "required": false,
       "desc": "Channel to list bookmarks in. Required for public channels.",
       "type": "string"
+    },
+    "include_folders": {
+      "required": false,
+      "desc": "Set to true to include folders in the results.",
+      "type": "boolean"
     }
   },
   "response": {
     "examples": [
-      "{\n    \"ok\": true,\n    \"bookmarks\": [\n        {\n            \"id\": \"Bk123ABC4DEF\",\n            \"channel_id\": \"C1RQ000\",\n            \"title\": \"bookmark-1\",\n            \"link\": \"https://google.com\",\n            \"emoji\": \":clap:\",\n            \"icon_url\": \"https://www.google.com/favicon.ico\",\n            \"type\": \"link\",\n            \"entity_id\": null,\n            \"date_created\": 1644956055,\n            \"date_updated\": 0,\n            \"rank\": \"g\",\n            \"last_updated_by_user_id\": \"U0123A1B1C1\",\n            \"last_updated_by_team_id\": \"T012AB34CDE\",\n            \"shortcut_id\": null,\n            \"app_id\": null\n        }\n    ]\n}",
+      "{\n    \"ok\": true,\n    \"bookmarks\": [\n        {\n            \"id\": \"Bk123ABC4DEG\",\n            \"parent_id\": \"Bk123ABC4DEF\",\n            \"channel_id\": \"C1RQ000\",\n            \"title\": \"Incident runbook\",\n            \"link\": \"https://example.com/runbooks/incidents\",\n            \"emoji\": null,\n            \"icon_url\": \"https://example.com/favicon.ico\",\n            \"type\": \"link\",\n            \"entity_id\": null,\n            \"rank\": \"U\",\n            \"date_created\": 1644956624,\n            \"date_updated\": 0,\n            \"last_updated_by_user_id\": \"U0123A1B1C1\",\n            \"last_updated_by_team_id\": \"T012AB34CDE\",\n            \"shortcut_id\": \"\",\n            \"app_id\": \"\",\n            \"app_action_id\": \"\"\n        },\n        {\n            \"id\": \"Bk123ABC4DEF\",\n            \"parent_id\": null,\n            \"channel_id\": \"C1RQ000\",\n            \"title\": \"Runbooks\",\n            \"link\": \"\",\n            \"emoji\": null,\n            \"icon_url\": null,\n            \"type\": \"local_folder\",\n            \"entity_id\": null,\n            \"rank\": \"U\",\n            \"date_created\": 1644956055,\n            \"date_updated\": 0,\n            \"last_updated_by_user_id\": \"U0123A1B1C1\",\n            \"last_updated_by_team_id\": \"T012AB34CDE\",\n            \"shortcut_id\": \"\",\n            \"app_id\": \"\",\n            \"app_action_id\": \"\"\n        }\n    ]\n}",
       "{\n    \"ok\": false,\n    \"error\": \"invalid_auth\"\n}"
     ]
   },

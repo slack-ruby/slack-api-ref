@@ -21,7 +21,7 @@
     },
     "type": {
       "required": true,
-      "desc": "Type of the bookmark i.e link.",
+      "desc": "Type of the bookmark: link, or local_folder to create a folder.",
       "type": "string"
     },
     "emoji": {
@@ -41,13 +41,13 @@
     },
     "parent_id": {
       "required": false,
-      "desc": "Id of this bookmark's parent.",
+      "desc": "ID of the folder to add this link to. Must be a local_folder bookmark.",
       "type": "string"
     }
   },
   "response": {
     "examples": [
-      "{\n    \"ok\": true,\n    \"bookmark\": {\n        \"id\": \"Bk033XFJ9BTJ\",\n        \"channel_id\": \"C1RQ000\",\n        \"title\": \"bookmark-1\",\n        \"link\": \"https://google.com\",\n        \"emoji\": \":clap:\",\n        \"icon_url\": \"https://www.google.com/favicon.ico\",\n        \"type\": \"link\",\n        \"entity_id\": null,\n        \"date_created\": 1644956055,\n        \"date_updated\": 0,\n        \"rank\": \"g\",\n        \"last_updated_by_user_id\": \"U0334B6G6G5\",\n        \"last_updated_by_team_id\": \"T018DF03GHY\",\n        \"shortcut_id\": null,\n        \"app_id\": null\n    }\n}",
+      "{\n    \"ok\": true,\n    \"bookmark\": {\n        \"id\": \"Bk033XFJ9BTJ\",\n        \"parent_id\": null,\n        \"channel_id\": \"C1RQ000\",\n        \"title\": \"Runbooks\",\n        \"link\": \"\",\n        \"emoji\": null,\n        \"icon_url\": null,\n        \"type\": \"local_folder\",\n        \"entity_id\": null,\n        \"rank\": \"g\",\n        \"date_created\": 1644956055,\n        \"date_updated\": 0,\n        \"last_updated_by_user_id\": \"U0334B6G6G5\",\n        \"last_updated_by_team_id\": \"T018DF03GHY\",\n        \"shortcut_id\": \"\",\n        \"app_id\": \"\",\n        \"app_action_id\": \"\"\n    }\n}",
       "{\n    \"ok\": false,\n    \"error\": \"invalid_auth\"\n}"
     ]
   },
@@ -100,7 +100,7 @@
     "token_revoked": "Authentication token is for a deleted user or workspace or the app has been removed when using a user token.",
     "too_many_bookmarks": "Bookmark limit reached for channel.",
     "too_many_requests": "Too many concurrent requests. Please retry.",
-    "too_many_tabs": "tab limit reached for channel.",
+    "too_many_tabs": "The channel has reached its limit of 15 tabs. Each folder takes one tab.",
     "two_factor_setup_required": "Two factor setup is required.",
     "unknown_method": "This method is currently not available."
   }

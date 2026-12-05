@@ -43,7 +43,7 @@
         "maxLength": 2048
       },
       "type": {
-        "desc": "Type of the bookmark i.e link.",
+        "desc": "Type of the bookmark: `link`, or `local_folder` to create a folder.",
         "type": "string"
       },
       "emoji": {
@@ -64,7 +64,7 @@
       },
       "parent_id": {
         "type": "string",
-        "desc": "Id of this bookmark's parent"
+        "desc": "ID of the folder to add this link to. Must be a `local_folder` bookmark."
       }
     }
   },
@@ -148,7 +148,7 @@
       "desc": "Bookmark limit reached for channel."
     },
     "too_many_tabs": {
-      "desc": "tab limit reached for channel."
+      "desc": "The channel has reached its limit of 15 tabs. Each folder takes one tab."
     },
     "too_many_requests": {
       "desc": "Too many concurrent requests. Please retry."
@@ -164,31 +164,33 @@
   },
   "examples": {
     "success": {
-      "url": "/api/bookmarks.list?channel_id=C1RQ000",
-      "description": "Typical success response",
+      "url": "/api/bookmarks.add?channel_id=C1RQ000&title=Runbooks&type=local_folder",
+      "description": "Typical success response when creating a folder",
       "example": {
         "ok": true,
         "bookmark": {
           "id": "Bk033XFJ9BTJ",
+          "parent_id": null,
           "channel_id": "C1RQ000",
-          "title": "bookmark-1",
-          "link": "https://google.com",
-          "emoji": ":clap:",
-          "icon_url": "https://www.google.com/favicon.ico",
-          "type": "link",
+          "title": "Runbooks",
+          "link": "",
+          "emoji": null,
+          "icon_url": null,
+          "type": "local_folder",
           "entity_id": null,
+          "rank": "g",
           "date_created": 1644956055,
           "date_updated": 0,
-          "rank": "g",
           "last_updated_by_user_id": "U0334B6G6G5",
           "last_updated_by_team_id": "T018DF03GHY",
-          "shortcut_id": null,
-          "app_id": null
+          "shortcut_id": "",
+          "app_id": "",
+          "app_action_id": ""
         }
       }
     },
     "error": {
-      "url": "/api/bookmarks.list?channel_id=C1RQ000",
+      "url": "/api/bookmarks.add?channel_id=C1RQ000",
       "description": "Typical error response",
       "example": {
         "ok": false,

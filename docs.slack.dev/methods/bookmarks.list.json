@@ -29,6 +29,11 @@
         "type": "string",
         "subtype": "channel",
         "required_for_public": true
+      },
+      "include_folders": {
+        "desc": "Set to `true` to include folders in the results.",
+        "type": "boolean",
+        "default": false
       }
     }
   },
@@ -56,33 +61,54 @@
   },
   "examples": {
     "success": {
-      "url": "/api/bookmarks.list?channel_id=C1RQ7000",
-      "description": "Typical success response",
+      "url": "/api/bookmarks.list?channel_id=C1RQ000&include_folders=true",
+      "description": "Typical success response with a folder and a link inside it",
       "example": {
         "ok": true,
         "bookmarks": [
           {
-            "id": "Bk123ABC4DEF",
+            "id": "Bk123ABC4DEG",
+            "parent_id": "Bk123ABC4DEF",
             "channel_id": "C1RQ000",
-            "title": "bookmark-1",
-            "link": "https://google.com",
-            "emoji": ":clap:",
-            "icon_url": "https://www.google.com/favicon.ico",
+            "title": "Incident runbook",
+            "link": "https://example.com/runbooks/incidents",
+            "emoji": null,
+            "icon_url": "https://example.com/favicon.ico",
             "type": "link",
             "entity_id": null,
-            "date_created": 1644956055,
+            "rank": "U",
+            "date_created": 1644956624,
             "date_updated": 0,
-            "rank": "g",
             "last_updated_by_user_id": "U0123A1B1C1",
             "last_updated_by_team_id": "T012AB34CDE",
-            "shortcut_id": null,
-            "app_id": null
+            "shortcut_id": "",
+            "app_id": "",
+            "app_action_id": ""
+          },
+          {
+            "id": "Bk123ABC4DEF",
+            "parent_id": null,
+            "channel_id": "C1RQ000",
+            "title": "Runbooks",
+            "link": "",
+            "emoji": null,
+            "icon_url": null,
+            "type": "local_folder",
+            "entity_id": null,
+            "rank": "U",
+            "date_created": 1644956055,
+            "date_updated": 0,
+            "last_updated_by_user_id": "U0123A1B1C1",
+            "last_updated_by_team_id": "T012AB34CDE",
+            "shortcut_id": "",
+            "app_id": "",
+            "app_action_id": ""
           }
         ]
       }
     },
     "error": {
-      "url": "/api/bookmarks.list?channel_id=C1RQ7000",
+      "url": "/api/bookmarks.list?channel_id=C1RQ000",
       "description": "Typical error response",
       "example": {
         "ok": false,

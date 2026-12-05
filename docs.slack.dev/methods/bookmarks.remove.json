@@ -63,6 +63,9 @@
     },
     "restricted_action": {
       "desc": "Members from an external organization cannot remove workflow bookmarks from this channel."
+    },
+    "folder_not_empty": {
+      "desc": "The folder contains items other than links, so this token can't remove it. A Slack file permalink added as a `link` is stored as a file, so a folder can look empty in `bookmarks.list` and still return this error."
     }
   },
   "examples": {

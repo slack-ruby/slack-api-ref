@@ -55,7 +55,7 @@
   },
   "response": {
     "examples": [
-      "{\n    \"ok\": true,\n    \"access_token\": \"xoxp-123456789...\",\n    \"token_type\": \"user\",\n    \"id_token\": \"eyJhbGciOiJSUzI1Ni...\",\n    \"authed_user\": {\n        \"id\": \"U12345\",\n        \"scope\": \"openid,email,profile\"\n    },\n    \"team\": {\n        \"id\": \"T012345\"\n    }\n}",
+      "{\n    \"ok\": true,\n    \"access_token\": \"xoxp-123456789...\",\n    \"token_type\": \"Bearer\",\n    \"scope\": \"users:read\",\n    \"user_id\": \"U12345\",\n    \"app_id\": \"A12345\",\n    \"team\": {\n        \"id\": \"T012345\",\n        \"name\": \"Example Workspace\"\n    },\n    \"enterprise\": null,\n    \"is_enterprise_install\": false\n}",
       "{\n    \"ok\": false,\n    \"error\": \"invalid_code\"\n}"
     ]
   },

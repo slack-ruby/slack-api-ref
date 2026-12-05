@@ -71,7 +71,7 @@
         "type": "string",
         "desc": "The type of access token.",
         "enum": [
-          "user"
+          "Bearer"
         ]
       },
       "scope": {
@@ -376,15 +376,16 @@
       "example": {
         "ok": true,
         "access_token": "xoxp-123456789...",
-        "token_type": "user",
-        "id_token": "eyJhbGciOiJSUzI1Ni...",
-        "authed_user": {
-          "id": "U12345",
-          "scope": "openid,email,profile"
-        },
+        "token_type": "Bearer",
+        "scope": "users:read",
+        "user_id": "U12345",
+        "app_id": "A12345",
         "team": {
-          "id": "T012345"
-        }
+          "id": "T012345",
+          "name": "Example Workspace"
+        },
+        "enterprise": null,
+        "is_enterprise_install": false
       }
     },
     "error": {
