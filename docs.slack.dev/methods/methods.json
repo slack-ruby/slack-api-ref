@@ -2359,6 +2359,27 @@
     ]
   },
   {
+    "name": "todos.create",
+    "description": "Creates a to-do for the calling user, either a free-text to-do or one sourced from a Slack message.",
+    "family": [
+      "todos"
+    ]
+  },
+  {
+    "name": "todos.list",
+    "description": "Returns the user's to-dos, including messages and files they've saved to act on, manually created to-dos, and Salesforce task to-dos.",
+    "family": [
+      "todos"
+    ]
+  },
+  {
+    "name": "todos.update",
+    "description": "Updates one of the user's to-dos: mark it complete, reschedule it, snooze it, or retitle a manual to-do. A Salesforce task to-do can only be snoozed or woken with this method.",
+    "family": [
+      "todos"
+    ]
+  },
+  {
     "name": "tooling.tokens.rotate",
     "description": "Exchanges a refresh token for a new app configuration token.",
     "family": [

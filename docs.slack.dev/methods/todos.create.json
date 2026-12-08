@@ -1,0 +1,153 @@
+{
+  "desc": "Creates a to-do for the calling user, either a free-text to-do or one sourced from a Slack message.",
+  "http_method": "POST",
+  "scope": {
+    "user": [
+      "todos:write"
+    ]
+  },
+  "user_scope_only": true,
+  "rate_limits": "t2",
+  "json_input_supported": true,
+  "args": {
+    "type": "object",
+    "required": [
+      "token"
+    ],
+    "properties": {
+      "token": {
+        "desc": "Authentication token bearing required scopes. Tokens should be passed as an HTTP Authorization header or alternatively, as a POST parameter.",
+        "type": "string",
+        "subtype": "auth",
+        "example": "xxxx-xxxxxxxxx-xxxx"
+      },
+      "title": {
+        "desc": "Plain-text title for the to-do, between 1 and 500 characters. Required for a free-text to-do. Optional for a message-sourced to-do (`channel_id` + `message_ts`), whose title is the source message's preview text; a `title` passed with one is ignored.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "date_due": {
+        "desc": "When the to-do is due, as a Unix timestamp in seconds. Omit to create a to-do with no due date. Timestamps below 2 are reserved internally and are rejected, and so are timestamps above 4294967295 (a timestamp in milliseconds, usually).",
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 4294967295
+      },
+      "channel_id": {
+        "desc": "Channel of the source message. Provide together with message_ts to create a message-sourced to-do; omit both for a free-text to-do.",
+        "schema": "channel",
+        "subtype": "channel"
+      },
+      "message_ts": {
+        "desc": "Timestamp of the source message. Provide together with `channel_id`; passing only one of the two returns `invalid_arguments`.",
+        "type": "string",
+        "subtype": "timestamp",
+        "example": "1752969600.000200"
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "required": [
+      "todo"
+    ],
+    "properties": {
+      "todo": {
+        "desc": "The newly created to-do",
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "status",
+          "date_created",
+          "source_type"
+        ],
+        "properties": {
+          "id": {
+            "desc": "Unique to-do ID",
+            "type": "string"
+          },
+          "title": {
+            "desc": "Plain-text title. For message-sourced to-dos this is the saved message's preview text. Always empty for Salesforce task to-dos: their title is the Task's Subject, which is stored in Salesforce, not on the to-do.",
+            "type": "string"
+          },
+          "status": {
+            "desc": "Status of the to-do",
+            "type": "string",
+            "enum": [
+              "pending",
+              "completed",
+              "snoozed"
+            ]
+          },
+          "date_created": {
+            "desc": "When the to-do was created (Unix seconds)",
+            "type": "integer"
+          },
+          "date_due": {
+            "desc": "Due date (Unix seconds), if the user set one",
+            "type": "integer"
+          },
+          "date_completed": {
+            "desc": "When the to-do was completed (Unix seconds). Only for completed items.",
+            "type": "integer"
+          },
+          "date_snoozed_until": {
+            "desc": "When a snoozed item resurfaces (Unix seconds). Only for snoozed items.",
+            "type": "integer"
+          },
+          "source_type": {
+            "desc": "Where the to-do came from",
+            "type": "string",
+            "enum": [
+              "message",
+              "file",
+              "manual",
+              "salesforce_task"
+            ]
+          },
+          "channel_id": {
+            "desc": "Source message channel. Only for message-sourced to-dos.",
+            "schema": "channel"
+          },
+          "message_ts": {
+            "desc": "Source message timestamp. Only for message-sourced to-dos.",
+            "type": "string",
+            "schema": "ts"
+          },
+          "permalink": {
+            "desc": "Deep link to the source item, or to the record in Slack for a Salesforce task to-do. Omitted for manual to-dos.",
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "errors": {
+    "feature_not_enabled": {
+      "desc": "The todos.create feature is not available for this workspace"
+    },
+    "invalid_arguments": {
+      "desc": "An argument failed validation: `title` was empty or longer than 500 characters, `date_due` was below 2 or above 4294967295, `channel_id` or `message_ts` was malformed, or only one of `channel_id` and `message_ts` was passed."
+    },
+    "title_required": {
+      "desc": "`title` is required unless a to-do is connected to a specific message. Pass `title`, or pass `channel_id` and `message_ts` to save a message."
+    },
+    "channel_not_found": {
+      "desc": "Value passed for `channel_id` was invalid, or the user cannot see that channel."
+    },
+    "team_access_not_granted": {
+      "desc": "Value passed for `channel_id` does not exist, or the app is not granted in any workspace that channel belongs to."
+    },
+    "message_not_found": {
+      "desc": "No message exists at `message_ts` in `channel_id`."
+    },
+    "already_saved": {
+      "desc": "The user already has a to-do for that message."
+    },
+    "internal_error": {
+      "desc": "The to-do could not be created."
+    }
+  },
+  "examples": {}
+}

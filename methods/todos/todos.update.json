@@ -1,0 +1,75 @@
+{
+  "group": "todos",
+  "name": "todos.update",
+  "deprecated": false,
+  "desc": "Updates one of the user's to-dos: mark it complete, reschedule it, snooze it, or retitle a manual to-do. A Salesforce task to-do can only be snoozed or woken with this method.",
+  "args": {
+    "todo_id": {
+      "required": true,
+      "example": "bWVzc2FnZTpDMDEyMzQ1Njc4OToxNzUyODk5OTk5LjAwMDEwMDo",
+      "desc": "The to-do to update, as returned in the id field of an todos.list entry.",
+      "type": "string"
+    },
+    "status": {
+      "required": false,
+      "desc": "New status for the to-do. snoozed also requires date_snoozed_until. pending un-completes a completed to-do and wakes a snoozed one. Omit to leave the status unchanged.",
+      "type": "enum"
+    },
+    "title": {
+      "required": false,
+      "desc": "New plain-text title, up to 500 characters. Only a manual to-do (source_type of manual) carries a title of its own; a message- or file-sourced to-do takes its title from the source message or file, so passing title for one returns title_not_editable. Omit to leave the title unchanged.",
+      "type": "string"
+    },
+    "date_due": {
+      "required": false,
+      "desc": "New due date as a Unix timestamp in seconds. Pass 0 to clear the due date: the to-do stays a to-do and keeps appearing in todos.list, just without a date_due (stored as date_due equal to date_created). Omit to leave the due date unchanged.",
+      "type": "integer"
+    },
+    "date_snoozed_until": {
+      "required": false,
+      "desc": "Unix timestamp in seconds for when a snoozed to-do resurfaces. Required when status is snoozed. On its own, without a status, it re-snoozes an already snoozed to-do to a new time. Ignored when status is pending (which wakes the to-do) or completed.",
+      "type": "integer"
+    }
+  },
+  "response": {
+    "examples": []
+  },
+  "errors": {
+    "access_denied": "Access to a resource specified in the request is denied.",
+    "accesslimited": "Access to this method is limited on the current network.",
+    "account_inactive": "Authentication token is for a deleted user or workspace when using a bot token.",
+    "date_snoozed_until_required": "`status` was set to `snoozed` without a `date_snoozed_until` to wake the to-do at.",
+    "deprecated_endpoint": "The endpoint has been deprecated.",
+    "ekm_access_denied": "Administrators have suspended the ability to post a message.",
+    "enterprise_is_restricted": "The method cannot be called from an Enterprise.",
+    "fatal_error": "The server could not complete your operation(s) without encountering a catastrophic error. It's possible some aspect of the operation succeeded before the error was raised.",
+    "feature_not_enabled": "The todos.update feature is not available for this workspace",
+    "invalid_arg_name": "The method was passed an argument whose name falls outside the bounds of accepted or expected values. This includes very long names and names with non-alphanumeric characters other than _. If you get this error, it is typically an indication that you have made a very malformed API call.",
+    "invalid_arguments": "An argument failed validation (bad enum value, a `title` longer than 500 characters, a timestamp outside the range 0 to 4294967295; timestamps are in seconds, not milliseconds).",
+    "invalid_array_arg": "The method was passed an array as an argument. Please only input valid strings.",
+    "invalid_charset": "The method was called via a POST request, but the charset specified in the Content-Type header was invalid. Valid charset names are: utf-8 iso-8859-1.",
+    "invalid_form_data": "The method was called via a POST request with Content-Type application/x-www-form-urlencoded or multipart/form-data, but the form data was either missing or syntactically invalid.",
+    "invalid_post_type": "The method was called via a POST request, but the specified Content-Type was invalid. Valid types are: application/json application/x-www-form-urlencoded multipart/form-data text/plain.",
+    "invalid_todo_id": "Value passed for `todo_id` is not a well-formed to-do id. Pass an `id` returned by `todos.list`.",
+    "is_bot": "This method cannot be called by a legacy bot.",
+    "method_deprecated": "The method has been deprecated.",
+    "missing_post_type": "The method was called via a POST request and included a data payload, but the request did not include a Content-Type header.",
+    "missing_scope": "The token used is not granted the specific scope permissions required to complete this request.",
+    "no_fields_to_update": "None of `status`, `title`, `date_due`, or `date_snoozed_until` was provided, so there is nothing to update.",
+    "no_permission": "The workspace token used in this request does not have the permissions necessary to complete the request. Make sure your app is a member of the conversation it's attempting to post a message to.",
+    "not_allowed_token_type": "The token type used in this request is not allowed.",
+    "not_authed": "No authentication token provided.",
+    "org_login_required": "The workspace is undergoing an enterprise migration and will not be available until migration is complete.",
+    "ratelimited": "The request has been ratelimited. Refer to the Retry-After header for when to retry the request.",
+    "request_timeout": "The method was called via a POST request, but the POST data was either missing or truncated.",
+    "salesforce_task_not_editable": "The to-do is a Salesforce task to-do (`source_type` of `salesforce_task`), and the call would complete or reopen it, change its due date, or retitle it. Its completion and due date are written back to the Task in Salesforce and its title is the Task's Subject, so only `date_snoozed_until`, `status` of `snoozed`, and `status` of `pending` on a to-do that isn't completed are accepted for it. Make other changes in Slack's To-dos or in Salesforce.",
+    "service_unavailable": "The service is temporarily unavailable.",
+    "team_added_to_org": "The workspace associated with your request is currently undergoing migration to an Enterprise Organization. Web API and other platform operations will be intermittently unavailable until the transition is complete.",
+    "title_not_editable": "`title` was passed for a to-do whose title comes from its source. Only a manual to-do (`source_type` of `manual`) can be retitled; for a message- or file-sourced to-do, edit the source message or rename the file instead.",
+    "todo_not_found": "No to-do with that `todo_id` belongs to the authenticated user. It may have been deleted, or its source message or file may no longer be visible.",
+    "token_expired": "Authentication token has expired.",
+    "token_revoked": "Authentication token is for a deleted user or workspace or the app has been removed when using a user token.",
+    "two_factor_setup_required": "Two factor setup is required.",
+    "unknown_method": "This method is currently not available."
+  }
+}

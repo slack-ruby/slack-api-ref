@@ -1,0 +1,164 @@
+{
+  "desc": "Updates one of the user's to-dos: mark it complete, reschedule it, snooze it, or retitle a manual to-do. A Salesforce task to-do can only be snoozed or woken with this method.",
+  "http_method": "POST",
+  "scope": {
+    "user": [
+      "todos:write"
+    ]
+  },
+  "user_scope_only": true,
+  "rate_limits": "t3",
+  "json_input_supported": true,
+  "args": {
+    "type": "object",
+    "required": [
+      "token",
+      "todo_id"
+    ],
+    "properties": {
+      "token": {
+        "desc": "Authentication token bearing required scopes. Tokens should be passed as an HTTP Authorization header or alternatively, as a POST parameter.",
+        "type": "string",
+        "subtype": "auth",
+        "example": "xxxx-xxxxxxxxx-xxxx"
+      },
+      "todo_id": {
+        "desc": "The to-do to update, as returned in the `id` field of an `todos.list` entry.",
+        "type": "string",
+        "minLength": 1,
+        "example": "bWVzc2FnZTpDMDEyMzQ1Njc4OToxNzUyODk5OTk5LjAwMDEwMDo"
+      },
+      "status": {
+        "desc": "New status for the to-do. `snoozed` also requires `date_snoozed_until`. `pending` un-completes a completed to-do and wakes a snoozed one. Omit to leave the status unchanged.",
+        "type": "string",
+        "enum": [
+          "pending",
+          "completed",
+          "snoozed"
+        ]
+      },
+      "title": {
+        "desc": "New plain-text title, up to 500 characters. Only a manual to-do (`source_type` of `manual`) carries a title of its own; a message- or file-sourced to-do takes its title from the source message or file, so passing `title` for one returns `title_not_editable`. Omit to leave the title unchanged.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "date_due": {
+        "desc": "New due date as a Unix timestamp in seconds. Pass `0` to clear the due date: the to-do stays a to-do and keeps appearing in `todos.list`, just without a `date_due` (stored as `date_due` equal to `date_created`). Omit to leave the due date unchanged.",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4294967295
+      },
+      "date_snoozed_until": {
+        "desc": "Unix timestamp in seconds for when a snoozed to-do resurfaces. Required when `status` is `snoozed`. On its own, without a `status`, it re-snoozes an already snoozed to-do to a new time. Ignored when `status` is `pending` (which wakes the to-do) or `completed`.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 4294967295
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "required": [
+      "todo"
+    ],
+    "properties": {
+      "todo": {
+        "desc": "The to-do as it stands after the update",
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "status",
+          "date_created",
+          "source_type"
+        ],
+        "properties": {
+          "id": {
+            "desc": "Unique to-do ID",
+            "type": "string"
+          },
+          "title": {
+            "desc": "Plain-text title. For message-sourced to-dos this is the saved message's preview text. Always empty for Salesforce task to-dos: their title is the Task's Subject, which is stored in Salesforce, not on the to-do.",
+            "type": "string"
+          },
+          "status": {
+            "desc": "Status of the to-do",
+            "type": "string",
+            "enum": [
+              "pending",
+              "completed",
+              "snoozed"
+            ]
+          },
+          "date_created": {
+            "desc": "When the to-do was created (Unix seconds)",
+            "type": "integer"
+          },
+          "date_due": {
+            "desc": "Due date (Unix seconds), if the user set one",
+            "type": "integer"
+          },
+          "date_completed": {
+            "desc": "When the to-do was completed (Unix seconds). Only for completed items.",
+            "type": "integer"
+          },
+          "date_snoozed_until": {
+            "desc": "When a snoozed item resurfaces (Unix seconds). Only for snoozed items.",
+            "type": "integer"
+          },
+          "source_type": {
+            "desc": "Where the to-do came from",
+            "type": "string",
+            "enum": [
+              "message",
+              "file",
+              "manual",
+              "salesforce_task"
+            ]
+          },
+          "channel_id": {
+            "desc": "Source message channel. Only for message-sourced to-dos.",
+            "schema": "channel"
+          },
+          "message_ts": {
+            "desc": "Source message timestamp. Only for message-sourced to-dos.",
+            "type": "string",
+            "schema": "ts"
+          },
+          "permalink": {
+            "desc": "Deep link to the source item, or to the record in Slack for a Salesforce task to-do. Omitted for manual to-dos.",
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "errors": {
+    "feature_not_enabled": {
+      "desc": "The todos.update feature is not available for this workspace"
+    },
+    "invalid_todo_id": {
+      "desc": "Value passed for `todo_id` is not a well-formed to-do id. Pass an `id` returned by `todos.list`."
+    },
+    "todo_not_found": {
+      "desc": "No to-do with that `todo_id` belongs to the authenticated user. It may have been deleted, or its source message or file may no longer be visible."
+    },
+    "no_fields_to_update": {
+      "desc": "None of `status`, `title`, `date_due`, or `date_snoozed_until` was provided, so there is nothing to update."
+    },
+    "date_snoozed_until_required": {
+      "desc": "`status` was set to `snoozed` without a `date_snoozed_until` to wake the to-do at."
+    },
+    "salesforce_task_not_editable": {
+      "desc": "The to-do is a Salesforce task to-do (`source_type` of `salesforce_task`), and the call would complete or reopen it, change its due date, or retitle it. Its completion and due date are written back to the Task in Salesforce and its title is the Task's Subject, so only `date_snoozed_until`, `status` of `snoozed`, and `status` of `pending` on a to-do that isn't completed are accepted for it. Make other changes in Slack's To-dos or in Salesforce."
+    },
+    "title_not_editable": {
+      "desc": "`title` was passed for a to-do whose title comes from its source. Only a manual to-do (`source_type` of `manual`) can be retitled; for a message- or file-sourced to-do, edit the source message or rename the file instead."
+    },
+    "invalid_arguments": {
+      "desc": "An argument failed validation (bad enum value, a `title` longer than 500 characters, a timestamp outside the range 0 to 4294967295; timestamps are in seconds, not milliseconds)."
+    }
+  },
+  "examples": {}
+}

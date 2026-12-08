@@ -1,0 +1,168 @@
+{
+  "desc": "Returns the user's to-dos, including messages and files they've saved to act on, manually created to-dos, and Salesforce task to-dos.",
+  "http_method": "POST",
+  "scope": {
+    "user": [
+      "todos:read"
+    ]
+  },
+  "user_scope_only": true,
+  "rate_limits": "t3",
+  "json_input_supported": true,
+  "args": {
+    "type": "object",
+    "required": [
+      "token"
+    ],
+    "properties": {
+      "token": {
+        "desc": "Authentication token bearing required scopes. Tokens should be passed as an HTTP Authorization header or alternatively, as a POST parameter.",
+        "type": "string",
+        "subtype": "auth",
+        "example": "xxxx-xxxxxxxxx-xxxx"
+      },
+      "status": {
+        "desc": "Filter to-dos by status. Defaults to pending.",
+        "type": "string",
+        "default": "pending",
+        "enum": [
+          "pending",
+          "completed",
+          "snoozed",
+          "all"
+        ]
+      },
+      "sort_by": {
+        "desc": "Sort order for to-dos. One of `date_due`, `date_created`. Defaults to date_due.",
+        "type": "string",
+        "default": "date_due",
+        "enum": [
+          "date_due",
+          "date_created"
+        ]
+      },
+      "sort_direction": {
+        "desc": "Sort direction. `asc` or `desc`. Defaults to asc.",
+        "type": "string",
+        "default": "asc",
+        "enum": [
+          "asc",
+          "desc"
+        ]
+      },
+      "limit": {
+        "desc": "Number of to-dos per page, between 1 and 50. Defaults to 20.",
+        "type": "integer",
+        "default": 20,
+        "minimum": 1,
+        "maximum": 50
+      },
+      "cursor": {
+        "desc": "Paginate through collections of data by setting the cursor parameter to a next_cursor attribute returned by a previous request.",
+        "type": "string",
+        "example": "dXNlcjpVMDYxTkZUVDI="
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "required": [
+      "todos"
+    ],
+    "properties": {
+      "todos": {
+        "type": "array",
+        "desc": "The user's to-dos",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "status",
+            "date_created",
+            "source_type"
+          ],
+          "properties": {
+            "id": {
+              "desc": "Unique to-do ID",
+              "type": "string"
+            },
+            "title": {
+              "desc": "Plain-text title. For message-sourced to-dos this is the saved message's preview text. Always empty for Salesforce task to-dos: their title is the Task's Subject, which is stored in Salesforce, not on the to-do.",
+              "type": "string"
+            },
+            "status": {
+              "desc": "Status of the to-do",
+              "type": "string",
+              "enum": [
+                "pending",
+                "completed",
+                "snoozed"
+              ]
+            },
+            "date_created": {
+              "desc": "When the to-do was created (Unix seconds)",
+              "type": "integer"
+            },
+            "date_due": {
+              "desc": "Due date (Unix seconds), if the user set one",
+              "type": "integer"
+            },
+            "date_completed": {
+              "desc": "When the to-do was completed (Unix seconds). Only for completed items.",
+              "type": "integer"
+            },
+            "date_snoozed_until": {
+              "desc": "When a snoozed item resurfaces (Unix seconds). Only for snoozed items.",
+              "type": "integer"
+            },
+            "source_type": {
+              "desc": "Where the to-do came from",
+              "type": "string",
+              "enum": [
+                "message",
+                "file",
+                "manual",
+                "salesforce_task"
+              ]
+            },
+            "channel_id": {
+              "desc": "Source message channel. Only for message-sourced to-dos.",
+              "schema": "channel"
+            },
+            "message_ts": {
+              "desc": "Source message timestamp. Only for message-sourced to-dos.",
+              "type": "string",
+              "schema": "ts"
+            },
+            "permalink": {
+              "desc": "Deep link to the source item, or to the record in Slack for a Salesforce task to-do. Omitted for manual to-dos.",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "response_metadata": {
+        "type": "object",
+        "properties": {
+          "next_cursor": {
+            "type": "string",
+            "desc": "Cursor to use for the next page of results"
+          }
+        }
+      }
+    }
+  },
+  "errors": {
+    "feature_not_enabled": {
+      "desc": "The todos.list feature is not available for this workspace"
+    },
+    "invalid_cursor": {
+      "desc": "Value passed for `cursor` was not valid or is no longer valid."
+    },
+    "invalid_arguments": {
+      "desc": "An argument failed validation (bad enum value, out-of-range `limit`)."
+    }
+  },
+  "examples": {}
+}
