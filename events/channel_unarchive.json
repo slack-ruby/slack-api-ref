@@ -1,0 +1,11 @@
+{
+  "name": "channel_unarchive",
+  "desc": "A channel was unarchived.",
+  "scopes": [
+    "channels:read"
+  ],
+  "APIs": [
+    "Events",
+    "RTM"
+  ]
+}

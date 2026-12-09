@@ -1,0 +1,11 @@
+{
+  "name": "group_unarchive",
+  "desc": "A private channel was unarchived.",
+  "scopes": [
+    "groups:read"
+  ],
+  "APIs": [
+    "Events",
+    "RTM"
+  ]
+}

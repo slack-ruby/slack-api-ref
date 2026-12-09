@@ -1,5 +1,13 @@
 [
   {
+    "name": "accounts_changed",
+    "description": "The list of accounts a user is signed into has changed",
+    "scopes": [],
+    "APIs": [
+      "RTM"
+    ]
+  },
+  {
     "name": "agent_session_stopped",
     "description": "A user clicked the stop button on an agent session",
     "scopes": [
@@ -20,29 +28,10 @@
     ]
   },
   {
-    "name": "accounts_changed",
-    "description": "The list of accounts a user is signed into has changed",
-    "scopes": [],
-    "APIs": [
-      "RTM"
-    ]
-  },
-  {
     "name": "app_context_changed",
     "description": "The context changed while an app was visible",
     "scopes": [
       "assistant:write"
-    ],
-    "APIs": [
-      "Events"
-    ]
-  },
-  {
-    "name": "app_mention",
-    "description": "Subscribe to only the message events that mention your app or bot",
-    "app_event": true,
-    "scopes": [
-      "app_mentions.read"
     ],
     "APIs": [
       "Events"
@@ -73,6 +62,17 @@
     "description": "User has installed an app",
     "app_event": true,
     "scopes": [],
+    "APIs": [
+      "Events"
+    ]
+  },
+  {
+    "name": "app_mention",
+    "description": "Subscribe to only the message events that mention your app or bot",
+    "app_event": true,
+    "scopes": [
+      "app_mentions.read"
+    ],
     "APIs": [
       "Events"
     ]
@@ -160,6 +160,17 @@
     ]
   },
   {
+    "name": "channel_archive",
+    "description": "A channel was archived",
+    "scopes": [
+      "channels:read"
+    ],
+    "APIs": [
+      "Events",
+      "RTM"
+    ]
+  },
+  {
     "name": "channel_created",
     "description": "A channel was created",
     "bot_user_contexts": [
@@ -233,20 +244,6 @@
     ]
   },
   {
-    "name": "channel_posting_permissions",
-    "scopes": [
-      "channels:history",
-      "groups:history",
-      "im:history",
-      "mpim:history"
-    ],
-    "description": "The posting permissions for a channel changed",
-    "APIs": [
-      "Events",
-      "RTM"
-    ]
-  },
-  {
     "name": "channel_rename",
     "description": "A channel was renamed",
     "scopes": [
@@ -266,6 +263,17 @@
     ],
     "APIs": [
       "Events"
+    ]
+  },
+  {
+    "name": "channel_unarchive",
+    "description": "A channel was unarchived",
+    "scopes": [
+      "channels:read"
+    ],
+    "APIs": [
+      "Events",
+      "RTM"
     ]
   },
   {
@@ -375,39 +383,6 @@
     ]
   },
   {
-    "name": "file_comment_added",
-    "description": "A file comment was added",
-    "scopes": [
-      "files:read"
-    ],
-    "APIs": [
-      "Events",
-      "RTM"
-    ]
-  },
-  {
-    "name": "file_comment_deleted",
-    "description": "A file comment was deleted",
-    "scopes": [
-      "files:read"
-    ],
-    "APIs": [
-      "Events",
-      "RTM"
-    ]
-  },
-  {
-    "name": "file_comment_edited",
-    "description": "A file comment was edited",
-    "scopes": [
-      "files:read"
-    ],
-    "APIs": [
-      "Events",
-      "RTM"
-    ]
-  },
-  {
     "name": "file_created",
     "description": "A file was created",
     "scopes": [
@@ -497,6 +472,17 @@
     ]
   },
   {
+    "name": "group_archive",
+    "description": "A private channel was archived",
+    "scopes": [
+      "groups:read"
+    ],
+    "APIs": [
+      "Events",
+      "RTM"
+    ]
+  },
+  {
     "name": "group_close",
     "description": "You closed a private channel",
     "scopes": [
@@ -570,6 +556,17 @@
   {
     "name": "group_rename",
     "description": "A private channel was renamed",
+    "scopes": [
+      "groups:read"
+    ],
+    "APIs": [
+      "Events",
+      "RTM"
+    ]
+  },
+  {
+    "name": "group_unarchive",
+    "description": "A private channel was unarchived",
     "scopes": [
       "groups:read"
     ],
@@ -780,7 +777,7 @@
         ]
       },
       {
-        "name": "channel_posting_permission",
+        "name": "channel_posting_permissions",
         "scopes": [
           "channels:history",
           "groups:history",
@@ -842,15 +839,6 @@
           "mpim:history"
         ],
         "description": "Message content redacted due to Enterprise Key Management (EKM)",
-        "APIs": [
-          "Events",
-          "RTM"
-        ]
-      },
-      {
-        "name": "file_comment",
-        "scopes": [],
-        "description": "A comment was added to a file",
         "APIs": [
           "Events",
           "RTM"
@@ -1079,6 +1067,36 @@
     ]
   },
   {
+    "name": "message_metadata_deleted",
+    "description": "Message metadata was deleted",
+    "scopes": [
+      "metadata.message:read"
+    ],
+    "APIs": [
+      "Events"
+    ]
+  },
+  {
+    "name": "message_metadata_posted",
+    "description": "Message metadata was posted",
+    "scopes": [
+      "metadata.message:read"
+    ],
+    "APIs": [
+      "Events"
+    ]
+  },
+  {
+    "name": "message_metadata_updated",
+    "description": "Message metadata was updated",
+    "scopes": [
+      "metadata.message:read"
+    ],
+    "APIs": [
+      "Events"
+    ]
+  },
+  {
     "name": "message.app_home",
     "description": "A user sent a message to your Slack app",
     "app_permissions_event": true,
@@ -1133,36 +1151,6 @@
     "scopes": [
       "channels:history",
       "groups:history"
-    ],
-    "APIs": [
-      "Events"
-    ]
-  },
-  {
-    "name": "message_metadata_deleted",
-    "description": "Message metadata was deleted",
-    "scopes": [
-      "metadata.message:read"
-    ],
-    "APIs": [
-      "Events"
-    ]
-  },
-  {
-    "name": "message_metadata_posted",
-    "description": "Message metadata was posted",
-    "scopes": [
-      "metadata.message:read"
-    ],
-    "APIs": [
-      "Events"
-    ]
-  },
-  {
-    "name": "message_metadata_updated",
-    "description": "Message metadata was updated",
-    "scopes": [
-      "metadata.message:read"
     ],
     "APIs": [
       "Events"
