@@ -66,6 +66,9 @@
     "channel_cannot_be_unshared": {
       "desc": "Channel cannot be unshared from this workspace."
     },
+    "channel_conversion_in_progress": {
+      "desc": "The channel has a conversion in progress, so its workspaces can't be changed yet. Try again later, and contact Slack support if the error persists."
+    },
     "channel_not_found": {
       "desc": "The channel wasn't found or isn't shared to this workspace."
     },

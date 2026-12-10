@@ -1,0 +1,257 @@
+{
+  "desc": "List the feedback people gave Slackbot in this org, newest first. Only the last 30 days are kept.",
+  "http_method": "POST",
+  "scope": {
+    "user": [
+      "slackbot.metrics:read"
+    ]
+  },
+  "rate_limits": "t2",
+  "args": {
+    "type": "object",
+    "required": [
+      "token",
+      "since",
+      "until"
+    ],
+    "properties": {
+      "token": {
+        "desc": "Authentication token bearing required scopes. Tokens should be passed as an HTTP Authorization header or alternatively, as a POST parameter.",
+        "type": "string",
+        "subtype": "auth",
+        "example": "xxxx-xxxxxxxxx-xxxx"
+      },
+      "since": {
+        "desc": "Start of the window in unix seconds, included. Must be within the last 30 days on the first page. Later pages with a `cursor` keep the same `since`.",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9999999999
+      },
+      "until": {
+        "desc": "End of the window in unix seconds, included.",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9999999999
+      },
+      "limit": {
+        "desc": "Maximum number of feedback items to return. Must be between 1 and 200 both inclusive.",
+        "type": "integer",
+        "default": 100,
+        "minimum": 1,
+        "maximum": 200
+      },
+      "cursor": {
+        "desc": "Set `cursor` to `next_cursor` returned by the previous call to get the next page.",
+        "type": "string"
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "required": [
+      "feedback"
+    ],
+    "properties": {
+      "feedback": {
+        "type": "array",
+        "desc": "Feedback items, newest first.",
+        "items": {
+          "type": "object",
+          "required": [
+            "rating",
+            "date_created",
+            "team_id",
+            "user_id",
+            "user_comments",
+            "unique_id",
+            "conversation_id",
+            "messages_status",
+            "messages",
+            "feedback_selections"
+          ],
+          "properties": {
+            "rating": {
+              "type": "string",
+              "enum": [
+                "positive",
+                "negative",
+                "no_rating"
+              ],
+              "desc": "The rating the user gave. `no_rating` only appears on older feedback. Survey responses are not included."
+            },
+            "date_created": {
+              "type": "integer",
+              "desc": "When the feedback was given, in unix seconds."
+            },
+            "team_id": {
+              "schema": "workspace_id",
+              "desc": "Workspace the user gave feedback from."
+            },
+            "user_id": {
+              "schema": "user_id",
+              "desc": "User who gave the feedback."
+            },
+            "user_comments": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "desc": "What the user wrote in the feedback form, or null when they wrote nothing."
+            },
+            "unique_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "desc": "ID of the request that produced the rated turn, or null when it was not recorded."
+            },
+            "conversation_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "desc": "ID of the Slackbot conversation the rated turn is in, the same as `conversation_id` on Slackbot's traces (for example `1712345500000000`), or null when it was not recorded."
+            },
+            "messages_status": {
+              "type": "string",
+              "enum": [
+                "shared",
+                "not_shared",
+                "unavailable"
+              ],
+              "desc": "Whether `messages` has the conversation. `not_shared` means the user did not agree to share it. `unavailable` means it was shared but could not be read."
+            },
+            "messages": {
+              "desc": "The conversation up to and including the turn the user rated, oldest first: each turn is what they asked, then Slackbot's reply. A question is left out when Slackbot started that turn rather than the user. The rated turn is always included, but earlier turns can be missing: only the first 100 messages of a thread are read, so in a longer conversation the turns between those and the rated turn are left out. Null unless `messages_status` is `shared`.",
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "role",
+                      "text"
+                    ],
+                    "properties": {
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "user",
+                          "assistant"
+                        ],
+                        "desc": "`user` for the question, `assistant` for Slackbot's reply."
+                      },
+                      "text": {
+                        "type": "string",
+                        "desc": "Text of the message."
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "feedback_selections": {
+              "type": "array",
+              "desc": "Reasons the user picked. Positive feedback says what Slackbot helped with; negative feedback says what went wrong.",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "found_information",
+                  "drafted_content",
+                  "scheduled_meetings",
+                  "brainstormed_ideas",
+                  "managed_tasks",
+                  "inaccurate_information",
+                  "wrong_dates_or_times",
+                  "wrong_person_credited",
+                  "missed_known_information",
+                  "irrelevant_sources_or_actions",
+                  "broken_links",
+                  "action_failed",
+                  "slow",
+                  "tone_or_formatting",
+                  "inappropriate_content",
+                  "other"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "response_metadata": {
+        "schema": "response_metadata_new"
+      }
+    }
+  },
+  "errors": {
+    "feature_not_enabled": {
+      "desc": "This method is not enabled for this org."
+    },
+    "restricted_action": {
+      "desc": "The caller is not an org owner."
+    },
+    "not_allowed_by_admin": {
+      "desc": "An org admin has not turned on API access to Slackbot feedback and traces in Slackbot settings."
+    },
+    "invalid_time_range": {
+      "desc": "`since` is after `until`."
+    },
+    "time_range_out_of_retention": {
+      "desc": "`since` is older than 30 days. Feedback older than 30 days is deleted."
+    },
+    "invalid_cursor": {
+      "desc": "Value passed for `cursor` was not valid."
+    },
+    "internal_error": {
+      "desc": "Something unexpected happened, try again in a little bit."
+    }
+  },
+  "examples": {
+    "success": {
+      "url": "/api/slackbot.feedback.list?token=YOUR_TOKEN&since=1791158400&until=1791244800",
+      "description": "Typical success response",
+      "example": {
+        "ok": true,
+        "feedback": [
+          {
+            "rating": "negative",
+            "date_created": 1791221500,
+            "team_id": "T0123ABCD",
+            "user_id": "U0123ABCD",
+            "user_comments": "It used last quarter's numbers.",
+            "unique_id": "aQ3x7Kp2mZ9vB4nL8cR1tY6w",
+            "conversation_id": "1791221475379849",
+            "messages_status": "shared",
+            "messages": [
+              {
+                "role": "user",
+                "text": "What were our Q3 sales numbers?"
+              },
+              {
+                "role": "assistant",
+                "text": "Q3 sales were $4.2M, up 8% from Q2."
+              }
+            ],
+            "feedback_selections": [
+              "inaccurate_information"
+            ]
+          }
+        ],
+        "response_metadata": {
+          "next_cursor": "dGVhbTpDMDYxRkE1UEI="
+        }
+      }
+    },
+    "error": {
+      "url": "/api/slackbot.feedback.list?token=YOUR_TOKEN&since=1791158400&until=1791244800",
+      "description": "Typical error response",
+      "example": {
+        "ok": false,
+        "error": "not_allowed_by_admin"
+      }
+    }
+  }
+}

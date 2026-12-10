@@ -38,6 +38,7 @@
     "cannot_add_legacy_disconnected_channel_to_workspaces": "Cannot add legacy disconnected channel to workspaces",
     "cannot_move_local_channel": "This API cannot be used to move a local channel from one workspace to another.",
     "channel_cannot_be_unshared": "Channel cannot be unshared from this workspace.",
+    "channel_conversion_in_progress": "The channel has a conversion in progress, so its workspaces can't be changed yet. Try again later, and contact Slack support if the error persists.",
     "channel_not_found": "The channel wasn't found or isn't shared to this workspace.",
     "channel_type_not_supported": "The requested `channel_id` is not a supported type of channel.",
     "could_not_set_teams_for_channel": "The requested `channel_id` has not been shared with the target workspace.",
