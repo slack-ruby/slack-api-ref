@@ -4,6 +4,12 @@
   "scope": {
     "configuration": [
       "app_configurations:write"
+    ],
+    "user": [
+      "app_configurations:write"
+    ],
+    "bot": [
+      "app_configurations:write"
     ]
   },
   "json_input_supported": true,
@@ -18,7 +24,7 @@
       "token": {
         "type": "string",
         "subtype": "auth",
-        "desc": "An [app configuration access token](/authentication/tokens#config). When called with a manager app token and an app_id, this method can only validate against apps that were created by that manager app.",
+        "desc": "An [app configuration access token](/authentication/tokens#config). When called with a manager app token and an app_id, this method can only validate against apps the manager app manages.",
         "example": "xxxx-xxxxxxxxx-xxxx"
       },
       "manifest": {
@@ -93,7 +99,7 @@
       "desc": "User described by the used token does not have proper permissions to take this action."
     },
     "app_not_owned_by_manager_app": {
-      "desc": "The specified app is not managed by the calling manager app. A manager app can only validate apps that it originally created via apps.manifest.create."
+      "desc": "The specified app is not managed by the calling manager app. A manager app can only validate apps it manages, whether it created them with apps.manifest.create or adopted them with apps.connectManager."
     },
     "app_edit_disabled": {
       "desc": "The app cannot be edited."

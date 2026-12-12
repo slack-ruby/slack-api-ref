@@ -1,5 +1,19 @@
 [
   {
+    "name": "admin.analytics.channels.activity",
+    "description": "Retrieves activity metrics for each channel of an organization or workspace for one day. Returns the same metrics as the channel analytics dashboard, sorted by channel ID.",
+    "family": [
+      "admin"
+    ]
+  },
+  {
+    "name": "admin.analytics.channels.metadata",
+    "description": "Retrieves metadata for each channel of an organization or workspace: name, topic, purpose, sharing, and member counts as of the latest day with analytics data. Sorted by channel ID, with optional search by name.",
+    "family": [
+      "admin"
+    ]
+  },
+  {
     "name": "admin.analytics.getFile",
     "description": "Retrieve analytics data for a given date, presented as a compressed JSON file",
     "family": [
@@ -1036,8 +1050,36 @@
     ]
   },
   {
+    "name": "apps.collaborators.add",
+    "description": "Add a collaborator to a managed app",
+    "family": [
+      "apps"
+    ]
+  },
+  {
+    "name": "apps.collaborators.list",
+    "description": "List collaborators for a managed app",
+    "family": [
+      "apps"
+    ]
+  },
+  {
+    "name": "apps.collaborators.remove",
+    "description": "Remove a collaborator from a managed app",
+    "family": [
+      "apps"
+    ]
+  },
+  {
     "name": "apps.connections.open",
     "description": "Generate a temporary Socket Mode WebSocket URL that your app can connect to in order to receive events and interactive payloads over.",
+    "family": [
+      "apps"
+    ]
+  },
+  {
+    "name": "apps.connectManager",
+    "description": "Connect an existing app to the calling manager app so the manager app can configure it. The calling user must be an owner of the app being connected.",
     "family": [
       "apps"
     ]
@@ -1106,6 +1148,13 @@
     ]
   },
   {
+    "name": "apps.disconnectManager",
+    "description": "Disconnect the manager app from a managed app so it is no longer managed. The managed app's developer regains full control.",
+    "family": [
+      "apps"
+    ]
+  },
+  {
     "name": "apps.event.authorizations.list",
     "description": "Get a list of authorizations for the given event context. Each authorization represents an app installation that the event is visible to.",
     "family": [
@@ -1121,7 +1170,21 @@
   },
   {
     "name": "apps.managed.permissions.set",
-    "description": "Set who can interact with a managed app. Lets the builder who created a managed app on a partner platform configure the app's permissions, using a user token or bot token from the manager app. Permissions can only be set before the app is installed: if the app is already installed, this method makes no change and returns the app's current permissions.",
+    "description": "Set who can interact with a managed app. Lets a manager app configure the permissions of an app it manages, using its user token or bot token. Permissions can only be set before the app is installed: if the app is already installed, this method makes no change and returns the app's current permissions.",
+    "family": [
+      "apps"
+    ]
+  },
+  {
+    "name": "apps.managed.teamAccess.revoke",
+    "description": "Revoke a managed app's access to workspaces in an org. The app stays installed on the org, and only the workspace grants named in `team_ids` are removed.",
+    "family": [
+      "apps"
+    ]
+  },
+  {
+    "name": "apps.managedInstall",
+    "description": "Install a managed app on behalf of a manager app",
     "family": [
       "apps"
     ]
@@ -1135,21 +1198,21 @@
   },
   {
     "name": "apps.manifest.delete",
-    "description": "Permanently deletes an app created through app manifests. When called with a manager app token, this method can only delete apps that were created by that manager app.",
+    "description": "Permanently deletes an app created through app manifests. When called with a manager app token, this method can only delete apps the manager app manages.",
     "family": [
       "apps"
     ]
   },
   {
     "name": "apps.manifest.export",
-    "description": "Export an app manifest from an existing app. When called with a manager app token, this method can only export apps that were created by that manager app.",
+    "description": "Export an app manifest from an existing app. When called with a manager app token, this method can only export apps the manager app manages.",
     "family": [
       "apps"
     ]
   },
   {
     "name": "apps.manifest.update",
-    "description": "Update an app from an app manifest. When called with a manager app token, this method can only update apps that were created by that manager app.",
+    "description": "Update an app from an app manifest. When called with a manager app token, this method can only update apps the manager app manages.",
     "family": [
       "apps"
     ]

@@ -1,0 +1,89 @@
+{
+  "desc": "Connect an existing app to the calling manager app so the manager app can configure it. The calling user must be an owner of the app being connected.",
+  "http_method": "POST",
+  "scope": {
+    "user": [
+      "app_configurations:write"
+    ]
+  },
+  "rate_limits": "t1",
+  "json_input_supported": true,
+  "args": {
+    "type": "object",
+    "required": [
+      "token",
+      "app_id"
+    ],
+    "properties": {
+      "token": {
+        "type": "string",
+        "subtype": "auth",
+        "desc": "A manager app user token. The user it belongs to must be an owner of the app named by app_id. The token must be on the manager app's own org (or, for a manager app developed on a standalone workspace, that workspace). Within it, a token on an org, or on a workspace that belongs to an org, can connect any app developed in that org; a token on a standalone workspace can only connect apps developed on that workspace.",
+        "example": "xxxx-xxxxxxxxx-xxxx"
+      },
+      "app_id": {
+        "schema": "app_id",
+        "desc": "The ID of the app to connect to the calling manager app.",
+        "type": "string"
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "signing_secret": {
+        "type": "string",
+        "desc": "The connected app's signing secret. Returned only to manager apps approved to read it, and only in their own org; absent for every other caller."
+      }
+    }
+  },
+  "errors": {
+    "invalid_app_id": {
+      "desc": "The provided app_id is not valid."
+    },
+    "app_not_found": {
+      "desc": "The specified app was not found, has been deleted, is not reachable from the calling token, or the calling user is not an owner of it. These cases are deliberately indistinguishable."
+    },
+    "app_not_eligible": {
+      "desc": "The specified app cannot be managed by a manager app. Refer to [eligibility](/reference/methods/apps.connectManager#eligibility) for which apps qualify."
+    },
+    "app_already_managed": {
+      "desc": "The specified app is already managed by the calling manager app."
+    },
+    "app_managed_by_other_manager_app": {
+      "desc": "The specified app was created by, or is currently managed by, a different manager app. An app can only be connected to the manager app it already belongs to."
+    },
+    "manager_app_not_found": {
+      "desc": "The calling token does not belong to an app."
+    },
+    "invalid_manager_app": {
+      "desc": "The calling app is not a valid manager app."
+    },
+    "manager_app_outside_org": {
+      "desc": "The calling token is for an org other than the manager app's own. A manager app can only connect apps in the org it was developed in."
+    },
+    "managed_app_limit_reached": {
+      "desc": "The calling manager app already manages the maximum number of apps allowed in this org."
+    },
+    "no_permission": {
+      "desc": "The calling user may not connect this app. Guests cannot connect apps to a manager app."
+    }
+  },
+  "examples": {
+    "success": {
+      "url": "/api/apps.connectManager",
+      "description": "Typical success response",
+      "example": {
+        "ok": true
+      }
+    },
+    "error": {
+      "url": "/api/apps.connectManager",
+      "description": "Typical error response if a different manager app created or manages the app",
+      "example": {
+        "ok": false,
+        "error": "app_managed_by_other_manager_app"
+      }
+    }
+  }
+}

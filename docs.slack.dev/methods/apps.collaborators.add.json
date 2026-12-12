@@ -1,0 +1,75 @@
+{
+  "desc": "Add a collaborator to a managed app",
+  "http_method": "POST",
+  "scope": {
+    "configuration": [
+      "app_configurations:write"
+    ],
+    "user": [
+      "app_configurations:write"
+    ]
+  },
+  "rate_limits": "t2",
+  "args": {
+    "type": "object",
+    "required": [
+      "token",
+      "app_id",
+      "user_id"
+    ],
+    "properties": {
+      "token": {
+        "type": "string",
+        "subtype": "auth",
+        "example": "xxxx-xxxxxxxxx-xxxx",
+        "desc": "A user token issued to the manager app, or a configuration token. With a manager app's token, this method only works on apps the manager app manages. A configuration token skips that check and works on any app its user can manage."
+      },
+      "app_id": {
+        "type": "string",
+        "desc": "The ID of the app to add the collaborator to."
+      },
+      "user_id": {
+        "type": "string",
+        "desc": "The ID of the user to add as a collaborator."
+      }
+    }
+  },
+  "output": null,
+  "errors": {
+    "app_edit_disabled": {
+      "desc": "The app cannot be edited."
+    },
+    "app_not_found": {
+      "desc": "The given app cannot be found."
+    },
+    "app_not_owned_by_manager_app": {
+      "desc": "The specified app is not managed by the calling manager app."
+    },
+    "user_not_found": {
+      "desc": "The given user cannot be found."
+    },
+    "user_already_collaborator": {
+      "desc": "The user is already a collaborator for this app."
+    },
+    "cannot_add_collaborator": {
+      "desc": "Unable to add the given user as a collaborator for this app."
+    }
+  },
+  "examples": {
+    "success": {
+      "url": "/api/apps.collaborators.add",
+      "description": "Typical success response",
+      "example": {
+        "ok": true
+      }
+    },
+    "error": {
+      "url": "/api/apps.collaborators.add",
+      "description": "Typical error response if the user is already a collaborator",
+      "example": {
+        "ok": false,
+        "error": "user_already_collaborator"
+      }
+    }
+  }
+}

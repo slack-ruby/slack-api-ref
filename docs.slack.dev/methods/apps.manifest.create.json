@@ -4,6 +4,9 @@
   "scope": {
     "configuration": [
       "app_configurations:write"
+    ],
+    "user": [
+      "app_configurations:write"
     ]
   },
   "json_input_supported": true,
@@ -29,6 +32,11 @@
         "schema": "workspace_id",
         "type": "string",
         "desc": "When called with an org token, which specific team to create app on"
+      },
+      "generate_app_token": {
+        "type": "boolean",
+        "default": false,
+        "desc": "Set to `true` to also return an app-level token for the new app in `app_token`, so you can receive its events and interactions over Socket Mode. The manifest must set `settings.socket_mode_enabled` to `true`, or the call returns `socket_mode_not_enabled`."
       }
     }
   },
@@ -71,7 +79,8 @@
         "desc": "The team domain where the app was created on"
       },
       "app_token": {
-        "type": "string"
+        "type": "string",
+        "desc": "An app-level token (`xapp-`) with the `connections:write` and `authorizations:read` scopes. Returned only when `generate_app_token` is `true`."
       }
     }
   },
@@ -116,7 +125,7 @@
       "desc": "Too many calls in succession to create endpoint during a short period of time."
     },
     "socket_mode_not_enabled": {
-      "desc": "Socket mode is not enabled in manifest."
+      "desc": "`generate_app_token` is `true`, but the manifest doesn't set `settings.socket_mode_enabled` to `true`."
     },
     "enterprise_is_restricted": {
       "desc": "Org-level tokens are not allowed."

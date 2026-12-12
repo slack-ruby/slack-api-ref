@@ -1,0 +1,93 @@
+{
+  "desc": "Remove a collaborator from a managed app",
+  "http_method": "POST",
+  "scope": {
+    "configuration": [
+      "app_configurations:write"
+    ],
+    "user": [
+      "app_configurations:write"
+    ]
+  },
+  "rate_limits": "t1",
+  "args": {
+    "type": "object",
+    "required": [
+      "token",
+      "app_id",
+      "user_id"
+    ],
+    "properties": {
+      "token": {
+        "type": "string",
+        "subtype": "auth",
+        "example": "xxxx-xxxxxxxxx-xxxx",
+        "desc": "A user token issued to the manager app, or a configuration token. With a manager app's token, this method only works on apps the manager app manages. A configuration token skips that check and works on any app its user can manage."
+      },
+      "app_id": {
+        "type": "string",
+        "desc": "The ID of the app the user is a collaborator on."
+      },
+      "user_id": {
+        "type": "string",
+        "subtype": "user",
+        "schema": "user_id",
+        "desc": "The ID of the user to remove as a collaborator."
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "warnings": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "errors": {
+    "app_not_found": {
+      "desc": "The given app cannot be found."
+    },
+    "app_not_owned_by_manager_app": {
+      "desc": "The specified app is not managed by the calling manager app."
+    },
+    "user_not_found": {
+      "desc": "The given user cannot be found."
+    },
+    "cannot_remove_owner": {
+      "desc": "Unable to remove the given user."
+    },
+    "cannot_remove_manager_app_bot": {
+      "desc": "While the app is managed, only the manager app can remove its own bot user. This error is returned to any other caller, such as a configuration token."
+    },
+    "cannot_abandon_app": {
+      "desc": "The last collaborator cannot be removed."
+    },
+    "cannot_remove_collaborator": {
+      "desc": "User is unable to remove collaborator."
+    }
+  },
+  "examples": {
+    "success": {
+      "url": "/api/apps.collaborators.remove",
+      "description": "Typical success response",
+      "example": {
+        "ok": true,
+        "warnings": [
+          "Remember to rotate any secrets including app-level tokens that the removed app collaborator may have had access to"
+        ]
+      }
+    },
+    "error": {
+      "url": "/api/apps.collaborators.remove",
+      "description": "Typical error response if you try to remove the last owner",
+      "example": {
+        "ok": false,
+        "error": "cannot_abandon_app"
+      }
+    }
+  }
+}

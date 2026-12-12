@@ -1,0 +1,115 @@
+{
+  "desc": "List collaborators for a managed app",
+  "http_method": "POST",
+  "scope": {
+    "configuration": [
+      "app_configurations:read"
+    ],
+    "user": [
+      "app_configurations:read"
+    ]
+  },
+  "rate_limits": "t2",
+  "args": {
+    "type": "object",
+    "required": [
+      "token",
+      "app_id"
+    ],
+    "properties": {
+      "token": {
+        "type": "string",
+        "subtype": "auth",
+        "example": "xxxx-xxxxxxxxx-xxxx",
+        "desc": "A user token issued to the manager app, or a configuration token. With a manager app's token, this method only works on apps the manager app manages. A configuration token skips that check and works on any app its user can manage."
+      },
+      "app_id": {
+        "type": "string",
+        "desc": "The ID of the app to list collaborators for."
+      },
+      "limit": {
+        "type": "integer",
+        "desc": "The maximum number of items to return. Must be between 1 - 1000 both inclusive.",
+        "default": 100,
+        "minimum": 1,
+        "maximum": 1000
+      },
+      "cursor": {
+        "type": "string",
+        "desc": "Set `cursor` to `next_cursor` returned by the previous call to list items in the next page"
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "ok": {
+        "type": "boolean"
+      },
+      "collaborators": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "user_id": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "response_metadata": {
+        "type": "object",
+        "required": [
+          "next_cursor"
+        ],
+        "properties": {
+          "next_cursor": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "errors": {
+    "app_not_found": {
+      "desc": "The given app cannot be found."
+    },
+    "app_not_owned_by_manager_app": {
+      "desc": "The specified app is not managed by the calling manager app."
+    },
+    "cannot_list_collaborators": {
+      "desc": "Unable to list collaborators for this app."
+    },
+    "invalid_cursor": {
+      "desc": "Value passed for `cursor` was not valid or is no longer valid."
+    }
+  },
+  "examples": {
+    "success": {
+      "url": "/api/apps.collaborators.list",
+      "description": "Typical success response",
+      "example": {
+        "ok": true,
+        "collaborators": [
+          {
+            "user_id": "U12345678"
+          },
+          {
+            "user_id": "U87654321"
+          }
+        ],
+        "response_metadata": {
+          "next_cursor": ""
+        }
+      }
+    },
+    "error": {
+      "url": "/api/apps.collaborators.list",
+      "description": "Typical error response if the app is managed by a different manager app",
+      "example": {
+        "ok": false,
+        "error": "app_not_owned_by_manager_app"
+      }
+    }
+  }
+}

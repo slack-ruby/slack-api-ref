@@ -1,0 +1,250 @@
+{
+  "desc": "Install a managed app on behalf of a manager app",
+  "http_method": "POST",
+  "scope": {
+    "bot": [
+      "managed_apps:install"
+    ],
+    "user": [
+      "managed_apps:install"
+    ]
+  },
+  "rate_limits": "t2",
+  "json_input_supported": true,
+  "args": {
+    "type": "object",
+    "required": [
+      "token",
+      "app_id"
+    ],
+    "properties": {
+      "token": {
+        "type": "string",
+        "subtype": "auth",
+        "example": "xxxx-xxxxxxxxx-xxxx",
+        "desc": "A user token or bot token issued to the manager app. A bot token can only reinstall a managed app that's already installed."
+      },
+      "app_id": {
+        "schema": "app_id",
+        "type": "string"
+      },
+      "team_id": {
+        "schema": "team_id",
+        "desc": "When called with an org token, one can specify a single workspace within that org to create a grant on, or provide the enterprise ID to grant to all workspaces. Mutually exclusive with `team_ids`. This field will be ignored if the API call is sent using a workspace-level token.",
+        "type": "string"
+      },
+      "team_ids": {
+        "type": "array",
+        "desc": "When called with an org token, the workspaces within that org to create grants on. Workspace IDs only: unlike `team_id`, an enterprise ID is rejected, so this argument can never fan the install out to the whole org and never marks the app for future workspaces. Mutually exclusive with `team_id`. Ignored if the API call is sent using a workspace-level token.",
+        "example": "['T00000001', 'T00000002']",
+        "minItems": 1,
+        "maxItems": 100,
+        "items": {
+          "schema": "workspace_id"
+        }
+      },
+      "exclude_future_workspaces": {
+        "type": "boolean",
+        "default": false,
+        "desc": "Only applies when the install grants the app to every workspace in the org (an org token with no `team_id`, or the enterprise ID passed as `team_id`). By default such an install also marks the app to be granted automatically on workspaces created later. Set to `true` to grant only the workspaces that exist now, leaving later ones to a subsequent `apps.managedInstall` call. Ignored when `team_id` names a single workspace or when `team_ids` is used, neither of which grants future workspaces."
+      },
+      "bot_scopes": {
+        "type": "array",
+        "desc": "List of bot scopes to request for the managed app. Must be a subset of the app's configured bot scopes. Defaults to all configured bot scopes if omitted.",
+        "items": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "maxItems": 255
+      },
+      "user_scopes": {
+        "type": "array",
+        "desc": "List of user scopes to request for the managed app, for a user token issued to the calling user. Must be a subset of the app's configured user scopes. Defaults to all configured user scopes if omitted. Only for manager apps enabled for user scopes, and only with a user token: rejected with `user_scopes_not_allowed_for_bot_token` on a bot token.",
+        "items": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "maxItems": 255
+      },
+      "request_approval": {
+        "type": "boolean",
+        "default": false,
+        "desc": "Set to `true` to file an admin approval request for the calling user when the install would return `app_approval_request_eligible`; returns `app_approval_request_pending` with `request_id` instead. Scope and app errors are checked first. User tokens only."
+      },
+      "approval_request_reason": {
+        "type": "string",
+        "maxLength": 1000,
+        "desc": "Reason shown to admins on the request filed by `request_approval`. Plain text: `<` and `>` are rejected. Defaults to one naming the manager app and the user."
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "required": [
+      "app_id",
+      "team_id"
+    ],
+    "properties": {
+      "api_access_tokens": {
+        "type": "object",
+        "desc": "Set of corresponding tokens for the managed app.",
+        "properties": {
+          "app_level_token": {
+            "type": "string",
+            "desc": "App level token with connections:write if socket mode is enabled."
+          },
+          "bot_access_token": {
+            "type": "string",
+            "desc": "Bot API access token if bot scopes are requested."
+          },
+          "bot_refresh_token": {
+            "type": "string",
+            "desc": "Bot refresh token if token rotation is enabled."
+          },
+          "bot_token_expires_in": {
+            "type": "integer",
+            "desc": "Number of seconds when the bot token expires."
+          },
+          "user_access_token": {
+            "type": "string",
+            "desc": "User API access token for the calling user, if user scopes are requested. Never returned on a bot-token call."
+          },
+          "user_refresh_token": {
+            "type": "string",
+            "desc": "User refresh token if token rotation is enabled."
+          },
+          "user_token_expires_in": {
+            "type": "integer",
+            "desc": "Number of seconds when the user token expires."
+          }
+        }
+      },
+      "app_id": {
+        "schema": "app_id"
+      },
+      "signing_secret": {
+        "type": "string",
+        "desc": "The managed app's signing secret. Returned only to manager apps approved to read it, and only in their own org; absent for every other caller."
+      },
+      "team_id": {
+        "schema": "team_id"
+      },
+      "team_ids": {
+        "type": "array",
+        "desc": "The workspaces this call granted the app on, resolved from the `team_ids` argument or from a `team_id` naming a single workspace. Every workspace listed has a grant, because a refused grant returns `installation_failed` instead. Absent when the call named no workspace, including the org-wide install, whose grant covers every workspace in the org and is described by `team_id`. A workspace that already had a grant is still listed, and its existing grant is left untouched.",
+        "items": {
+          "schema": "workspace_id"
+        }
+      }
+    }
+  },
+  "errors": {
+    "feature_not_available": {
+      "desc": "The partner install feature is not available for this team"
+    },
+    "invalid_app_id": {
+      "desc": "App ID provided is not valid for team and user"
+    },
+    "app_not_supported": {
+      "desc": "Hosted apps are not supported for managed install"
+    },
+    "invalid_app": {
+      "desc": "Invalid app for team"
+    },
+    "unknown_method": {
+      "desc": "Unknown method or method not enabled"
+    },
+    "service_limits_exceeded": {
+      "desc": "Team has exceeded number of apps/integrations that can be installed"
+    },
+    "scopes_exceed_app_config": {
+      "desc": "Scopes requested exceed app configuration"
+    },
+    "installation_failed": {
+      "desc": "Installation failed, or the app installed but a requested workspace grant was refused. Safe to retry: the install is idempotent and grants are additive and deduplicated."
+    },
+    "workspace_denied_app": {
+      "desc": "The app is denied for a workspace it would be granted to, by that workspace or by the org, so it can't be added there. Checked before installing, so normally nothing is installed."
+    },
+    "user_email_unverified": {
+      "desc": "This actor must verify their email address before installing an app that can invite people to Slack"
+    },
+    "installation_denied": {
+      "desc": "This actor does not have access to install this app"
+    },
+    "admin_approval_required": {
+      "desc": "Admin Approved Apps is enabled and the app cannot be auto-installed, but there is no approval request to act on (for example, the app is approved and no matching automation rule exists). Includes `oauth_authorize_url`, an OAuth authorize link scoped to the token's workspace that the user can open to install the app manually."
+    },
+    "app_approval_request_eligible": {
+      "desc": "This actor can request Admin approval for installation. Also returned on an org with Admin Approved Apps off when a non-admin's install would grant every workspace with no approval or matching rule. Includes `oauth_authorize_url`, an OAuth authorize link pinned to the team that refused: the token's own workspace or org when its check refuses, otherwise the org for an install granting every workspace, or the named workspace that refused."
+    },
+    "app_approval_request_pending": {
+      "desc": "This actor's admin approval request is in pending state. Includes `request_id` when this call filed it with `request_approval`. Includes `oauth_authorize_url`, an OAuth authorize link pinned to the team that refused: the token's own workspace or org when its check refuses, otherwise the org for an install granting every workspace, or the named workspace that refused."
+    },
+    "app_approval_request_denied": {
+      "desc": "This actor's admin approval request is denied, the org has denied the app, or the workspace does not allow approval requests. Except when the org has denied the app, includes `oauth_authorize_url`, an OAuth authorize link pinned to the team that refused: the token's own workspace or org when its check refuses, otherwise the org for an install granting every workspace, or the named workspace that refused."
+    },
+    "user_cannot_manage_app": {
+      "desc": "This actor does not have permission to manage the app installation"
+    },
+    "team_access_not_granted": {
+      "desc": "The requested team isnt accessible"
+    },
+    "specify_team_id_or_team_ids": {
+      "desc": "Both `team_id` and `team_ids` were provided. Pass at most one of them."
+    },
+    "invalid_arguments": {
+      "desc": "An argument failed schema validation, for example `team_ids` is empty, has more than 100 entries, or includes an ID that isn't a workspace ID."
+    },
+    "manager_app_not_eligible": {
+      "desc": "The manager app is not eligible for child app auto-install"
+    },
+    "user_scopes_not_permitted": {
+      "desc": "The manager app is not enabled to install managed apps with user token scopes. Remove user scopes from the app manifest and use only bot scopes, or have the user install the app manually. Includes `oauth_authorize_url`, an OAuth authorize link scoped to the token's workspace."
+    },
+    "user_scopes_not_allowed_for_bot_token": {
+      "desc": "`user_scopes` was passed with a bot token. Bot-token calls never create or change user tokens; call with a user token to request user scopes."
+    },
+    "scopes_not_allowed_on_managed_app": {
+      "desc": "The managed app has a scope a managed app can't hold: `app_configurations:read`, `app_configurations:write`, or `managed_apps:install`."
+    },
+    "restricted_scopes": {
+      "desc": "At least one of the requested scopes is restricted for this actor, for example an admin or audit user scope, or a Slack Connect bot scope, that the caller can't grant."
+    },
+    "bot_can_only_reinstall": {
+      "desc": "Bot tokens can only reinstall a managed app that is already installed on the team. The first install must be performed with a user token. Includes `oauth_authorize_url`, an OAuth authorize link scoped to the token's workspace."
+    },
+    "invalid_approval_request_reason": {
+      "desc": "`approval_request_reason` contains `<` or `>`. Send plain text: these characters would let it carry links or mentions into the admin's request message."
+    },
+    "request_approval_not_allowed_for_bot_token": {
+      "desc": "`request_approval` requires a user token."
+    },
+    "restricted_action": {
+      "desc": "The calling actor is not a member of the workspace given by team_id, or is a guest who can't install this app. Guests can install only a managed app that an admin has approved on every workspace the install lands on, by approving the app or with an automation rule that approves it. For bot tokens, the manager app must be granted access to that workspace."
+    }
+  },
+  "examples": {
+    "success": {
+      "url": "/api/apps.managedInstall",
+      "description": "Typical success response",
+      "example": {
+        "ok": true,
+        "app_id": "A12345678",
+        "team_id": "T09QDJ16458",
+        "api_access_tokens": {
+          "bot_access_token": "xoxb-..."
+        }
+      }
+    },
+    "error": {
+      "url": "/api/apps.managedInstall",
+      "description": "Typical error response if the install needs admin approval",
+      "example": {
+        "ok": false,
+        "error": "app_approval_request_eligible",
+        "oauth_authorize_url": "https://slack.com/oauth/v2/authorize?client_id=...&scope=chat:write&user_scope=&team=T09QDJ16458"
+      }
+    }
+  }
+}

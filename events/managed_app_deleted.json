@@ -1,0 +1,8 @@
+{
+  "name": "managed_app_deleted",
+  "desc": "A managed app was deleted.",
+  "scopes": [],
+  "APIs": [
+    "Events"
+  ]
+}

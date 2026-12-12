@@ -4,6 +4,9 @@
   "scope": {
     "user": [
       "app_configurations:write"
+    ],
+    "bot": [
+      "app_configurations:write"
     ]
   },
   "rate_limits": "t2",
@@ -16,7 +19,7 @@
     ],
     "properties": {
       "token": {
-        "desc": "Authentication token bearing required scopes. Tokens should be passed as an HTTP Authorization header or alternatively, as a POST parameter. When called with a manager app token, this method can only set icons for apps that were created by that manager app.",
+        "desc": "Authentication token bearing required scopes. Tokens should be passed as an HTTP Authorization header or alternatively, as a POST parameter. With a manager app's bot token, this method can only set icons for apps the manager app manages. With a manager app's user token, it can set the icon on any app the user owns.",
         "type": "string",
         "subtype": "auth",
         "example": "xxxx-xxxxxxxxx-xxxx"
@@ -40,7 +43,7 @@
   "output": null,
   "errors": {
     "app_not_owned_by_manager_app": {
-      "desc": "The specified app is not managed by the calling manager app. A manager app can only set icons for apps that it originally created via apps.manifest.create."
+      "desc": "The call used a manager app's bot token, and the specified app is not managed by that manager app. A bot token can only set icons for apps the manager app manages, whether it created them with apps.manifest.create or adopted them with apps.connectManager."
     },
     "error_bad_format": {
       "desc": "Icon must be a valid image file."
@@ -76,7 +79,7 @@
       "desc": "The app cannot be edited."
     },
     "restricted_action": {
-      "desc": "The calling user can't use this method (for example, a guest)."
+      "desc": "Guests can't call this method with a manager app's user token. Use the guest's own session token or the Slack CLI instead."
     }
   },
   "examples": {

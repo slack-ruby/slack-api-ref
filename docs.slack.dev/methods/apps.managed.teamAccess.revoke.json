@@ -1,0 +1,103 @@
+{
+  "desc": "Revoke a managed app's access to workspaces in an org. The app stays installed on the org, and only the workspace grants named in `team_ids` are removed.",
+  "http_method": "POST",
+  "scope": {
+    "bot": [
+      "managed_apps:install"
+    ],
+    "user": [
+      "managed_apps:install"
+    ]
+  },
+  "rate_limits": "t2",
+  "json_input_supported": true,
+  "args": {
+    "type": "object",
+    "required": [
+      "token",
+      "app_id",
+      "team_ids"
+    ],
+    "properties": {
+      "token": {
+        "type": "string",
+        "subtype": "auth",
+        "example": "xxxx-xxxxxxxxx-xxxx",
+        "desc": "An org-level user token or bot token issued to the manager app."
+      },
+      "app_id": {
+        "schema": "app_id",
+        "desc": "Encoded ID of the managed app to revoke workspace access from. Must be an app the calling manager app manages.",
+        "type": "string"
+      },
+      "team_ids": {
+        "type": "array",
+        "desc": "The workspaces to revoke the app's access on. Workspace IDs only: an enterprise ID is rejected, so this method can never revoke the app across the whole org, and it never clears the org-wide install or the setting that grants workspaces created later. A workspace the app has no grant on is accepted and ignored, so the same request can safely be sent again.",
+        "example": "['T00000001', 'T00000002']",
+        "minItems": 1,
+        "maxItems": 100,
+        "items": {
+          "schema": "workspace_id"
+        }
+      },
+      "exclude_future_workspaces": {
+        "type": "boolean",
+        "default": false,
+        "desc": "Set to `true` to also stop the app being granted automatically on workspaces created later. An org-wide `apps.managedInstall` marks the app for that, and revoking workspaces does not undo it, so an app revoked everywhere otherwise comes back on the next workspace the org creates. Applied before any grant is removed, so a failed request leaves the app's current grants untouched and is safe to retry."
+      }
+    }
+  },
+  "output": null,
+  "errors": {
+    "invalid_app_id": {
+      "desc": "The `app_id` provided is not a valid app."
+    },
+    "app_not_owned_by_manager_app": {
+      "desc": "The app is not managed by the calling manager app. A manager app can only revoke workspace access on apps it manages."
+    },
+    "manager_app_not_eligible": {
+      "desc": "The manager app is not eligible to manage app installations."
+    },
+    "manager_app_outside_org": {
+      "desc": "The calling token is for an org other than the manager app's own. Unless it's an Add to Slack partner, a manager app can only revoke workspace access in the org it was developed in."
+    },
+    "app_not_org_aware": {
+      "desc": "The app is not org-ready, so it has no per-workspace grants to revoke."
+    },
+    "app_not_org_installed": {
+      "desc": "The app is not installed on the org, so it has no per-workspace grants to revoke."
+    },
+    "revoke_failed": {
+      "desc": "The workspace grants could not be revoked. Safe to retry: revocation is idempotent, and a workspace with no grant is ignored."
+    },
+    "internal_error": {
+      "desc": "The app's org installation could not be read, so it is unknown whether there are grants to revoke. Safe to retry."
+    },
+    "team_not_found": {
+      "desc": "A workspace given in `team_ids` does not exist, or has been deleted."
+    },
+    "restricted_action": {
+      "desc": "A workspace given in `team_ids` is not in the token's org."
+    },
+    "invalid_arguments": {
+      "desc": "An argument failed validation. Most often, an entry in `team_ids` is not a workspace ID, `team_ids` is empty, or it has more than 100 entries."
+    }
+  },
+  "examples": {
+    "success": {
+      "url": "/api/apps.managed.teamAccess.revoke",
+      "description": "Typical success response",
+      "example": {
+        "ok": true
+      }
+    },
+    "error": {
+      "url": "/api/apps.managed.teamAccess.revoke",
+      "description": "Typical error response if the app is managed by a different manager app",
+      "example": {
+        "ok": false,
+        "error": "app_not_owned_by_manager_app"
+      }
+    }
+  }
+}

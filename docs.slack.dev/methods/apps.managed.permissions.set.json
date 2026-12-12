@@ -1,8 +1,11 @@
 {
-  "desc": "Set who can interact with a managed app. Lets the builder who created a managed app on a partner platform configure the app's permissions, using a user token or bot token from the manager app. Permissions can only be set before the app is installed: if the app is already installed, this method makes no change and returns the app's current permissions.",
+  "desc": "Set who can interact with a managed app. Lets a manager app configure the permissions of an app it manages, using its user token or bot token. Permissions can only be set before the app is installed: if the app is already installed, this method makes no change and returns the app's current permissions.",
   "http_method": "POST",
   "scope": {
-    "configuration": [
+    "user": [
+      "app_configurations:write"
+    ],
+    "bot": [
       "app_configurations:write"
     ]
   },
@@ -18,7 +21,7 @@
     "properties": {
       "token": {
         "type": "string",
-        "desc": "A user token or bot token issued to the manager app. Either way, this method can only set permissions for apps that were created by that manager app.",
+        "desc": "A user token or bot token issued to the manager app. Either way, this method can only set permissions for apps the manager app manages.",
         "subtype": "auth",
         "example": "xxxx-xxxxxxxxx-xxxx"
       },
@@ -27,13 +30,32 @@
         "desc": "Encoded ID of the managed app to configure"
       },
       "permissions": {
-        "desc": "Who can interact with the app. Use everyone to allow all members, or app_owner to restrict access to the app's owner.",
+        "desc": "Who can interact with the app. Use everyone to allow all members, app_owner to restrict access to the app's owner, or specific_users to allow only the members and user groups you list in user_ids and usergroup_ids.",
         "type": "string",
         "example": "everyone",
         "enum": [
           "everyone",
-          "app_owner"
+          "app_owner",
+          "specific_users"
         ]
+      },
+      "user_ids": {
+        "desc": "The members who may interact with the app. With specific_users, pass user_ids, usergroup_ids, or both; neither is allowed with any other value. The lists don't include the app's owner unless you list them. user_ids and usergroup_ids together may hold at most 200 entries.",
+        "example": "[\"U00000001\", \"U00000002\"]",
+        "type": "array",
+        "maxItems": 200,
+        "items": {
+          "type": "string"
+        }
+      },
+      "usergroup_ids": {
+        "desc": "The user groups whose members may interact with the app. Each must be an org-level or IdP-synced user group in the app's organization. Allowed only with specific_users, alongside or instead of user_ids, and only in Enterprise orgs.",
+        "example": "[\"S00000001\", \"S00000002\"]",
+        "type": "array",
+        "maxItems": 200,
+        "items": {
+          "type": "string"
+        }
       }
     }
   },
@@ -51,7 +73,7 @@
       "desc": "The manager app the token was issued to is not eligible to configure app permissions, for example because it no longer has `app_configurations:write` in its configuration."
     },
     "feature_not_enabled": {
-      "desc": "This method is not enabled for the manager app's organization, or bot tokens are not enabled for it."
+      "desc": "This method is not enabled for the manager app's organization, bot tokens are not enabled for it, or permissions is specific_users and the organization doesn't support it yet."
     },
     "app_not_found": {
       "desc": "This app does not exist."
@@ -60,7 +82,34 @@
       "desc": "The specified app is not currently managed by any manager app."
     },
     "app_not_owned_by_manager_app": {
-      "desc": "The specified app is not managed by the calling manager app. A manager app can only set permissions for apps that it originally created and currently manages."
+      "desc": "The specified app is not managed by the calling manager app. A manager app can only set permissions for apps it currently manages, whether it created them or connected them with apps.connectManager."
+    },
+    "named_entities_required": {
+      "desc": "permissions is specific_users, but neither user_ids nor usergroup_ids holds any entries."
+    },
+    "named_entities_not_allowed": {
+      "desc": "user_ids or usergroup_ids were passed, but permissions is not specific_users, or usergroup_ids were passed for an app outside an Enterprise org. Only specific_users accepts lists of users and user groups, and only Enterprise orgs accept user groups."
+    },
+    "user_not_found": {
+      "desc": "One or more of the user_ids is not an active member the caller can see in the app's organization. Members of any workspace in the organization can be listed, not only members of the workspace the token was issued for. A retry is checked the same way, so a retry that lists a user who has been deactivated since the first call returns this error rather than ok."
+    },
+    "usergroup_not_found": {
+      "desc": "One or more of the usergroup_ids is not an active org-level or IdP-synced user group in the app's organization. A retry is checked the same way, so a retry that lists a user group that has been deleted since the first call returns this error rather than ok."
+    },
+    "too_many_named_entities": {
+      "desc": "user_ids and usergroup_ids together hold more than 200 entries."
+    },
+    "acl_already_set": {
+      "desc": "The app already has different permissions, for example ones an admin set. This method doesn't change existing permissions, so no change was applied. A call that would set exactly the stored permissions returns ok."
+    },
+    "named_entities_read_untrustworthy": {
+      "desc": "The app's current member list couldn't be read reliably, so no change was applied. Retry the request."
+    },
+    "readback_failed": {
+      "desc": "The permissions were saved, but reading them back failed. Call the method again to see the current permissions."
+    },
+    "app_acl_write_failed": {
+      "desc": "A temporary database error prevented the permission change from being saved. No change was applied. Retry the request."
     },
     "app_owner_not_found": {
       "desc": "The app's owner could not be resolved, so app_owner cannot be applied."

@@ -1,0 +1,72 @@
+{
+  "desc": "Disconnect the manager app from a managed app so it is no longer managed. The managed app's developer regains full control.",
+  "http_method": "POST",
+  "scope": {
+    "user": [
+      "app_configurations:write"
+    ],
+    "bot": [
+      "app_configurations:write"
+    ]
+  },
+  "rate_limits": "t1",
+  "json_input_supported": true,
+  "args": {
+    "type": "object",
+    "required": [
+      "token",
+      "app_id"
+    ],
+    "properties": {
+      "token": {
+        "type": "string",
+        "subtype": "auth",
+        "desc": "A manager app token, either its user token or its bot token. This method can only disconnect apps that are currently managed by the calling manager app and that are reachable from this token: a token on an org, or on a workspace that belongs to an org, reaches apps developed in that org; a token on a standalone workspace reaches only apps developed on that workspace.",
+        "example": "xxxx-xxxxxxxxx-xxxx"
+      },
+      "app_id": {
+        "schema": "app_id",
+        "desc": "The ID of the managed app to disconnect from its manager.",
+        "type": "string"
+      }
+    }
+  },
+  "output": null,
+  "errors": {
+    "invalid_app_id": {
+      "desc": "The provided app_id is not valid."
+    },
+    "app_not_found": {
+      "desc": "The specified app was not found, has been deleted, or is not reachable from the calling token. These cases are deliberately indistinguishable."
+    },
+    "app_not_managed": {
+      "desc": "The specified app is not currently managed by any manager app."
+    },
+    "app_not_owned_by_manager_app": {
+      "desc": "The specified app is not managed by the calling manager app. A manager app can only disconnect apps that it currently manages."
+    },
+    "manager_app_not_found": {
+      "desc": "The calling token does not belong to a valid manager app."
+    },
+    "feature_not_enabled": {
+      "desc": "A bot token was used, but the bot token path is not enabled for the manager app's home team. Call this method with the manager app's user token instead."
+    }
+  },
+  "examples": {
+    "success": {
+      "url": "/api/apps.disconnectManager",
+      "description": "Typical success response",
+      "example": {
+        "ok": true
+      }
+    },
+    "error": {
+      "url": "/api/apps.disconnectManager",
+      "description": "Typical error response if the app is not managed",
+      "example": {
+        "ok": false,
+        "error": "app_not_managed"
+      }
+    }
+  }
+}

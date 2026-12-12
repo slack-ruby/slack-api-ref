@@ -659,6 +659,15 @@
     ]
   },
   {
+    "name": "managed_app_deleted",
+    "description": "A managed app was deleted",
+    "app_event": true,
+    "scopes": [],
+    "APIs": [
+      "Events"
+    ]
+  },
+  {
     "name": "manual_presence_change",
     "description": "You manually updated your presence",
     "scopes": [],
