@@ -39,7 +39,7 @@
         "type": "string"
       },
       "is_visible": {
-        "desc": "Configure whether or not this usergroup should be visible in the client.",
+        "desc": "Configure whether or not this usergroup should be visible in the client. On an Enterprise+ workspace usergroups are always visible, so `false` is rejected with `restricted_action`.",
         "example": "true",
         "type": "boolean"
       }
@@ -68,10 +68,10 @@
       "desc": "The workspace specified is not part of this organization."
     },
     "restricted_action": {
-      "desc": "The calling user cannot modify the specified usergroup, or the usergroup is managed by an identity provider (IdP) and its name cannot be changed through this API."
+      "desc": "The calling user cannot modify the specified usergroup; the usergroup is managed by an identity provider (IdP), so its name cannot be changed through this API; the request tried to rename @admins or @owners; or the request tried to hide a usergroup on an Enterprise+ workspace."
     },
     "not_an_enterprise": {
-      "desc": "The token passed in does not belong to an Enterprise organization."
+      "desc": "The workspace is not an Enterprise organization, or an Enterprise+ workspace with Admin API access."
     },
     "invalid_usergroup": {
       "desc": "A usergroup with the specified ID does not exist."
@@ -114,6 +114,12 @@
     },
     "cannot_modify_pref_after_creation": {
       "desc": "This preference can only be set when the group is created and cannot be changed afterward."
+    },
+    "not_an_admin": {
+      "desc": "This method is only accessible by admins and owners of an Enterprise+ workspace."
+    },
+    "two_factor_setup_required": {
+      "desc": "Two factor authentication needs to be set up."
     }
   },
   "examples": {

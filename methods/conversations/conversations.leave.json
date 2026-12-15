@@ -22,6 +22,7 @@
     "accesslimited": "Access to this method is limited on the current network.",
     "account_inactive": "Authentication token is for a deleted user or workspace when using a bot token.",
     "cant_leave_general": "Authenticated user cannot leave the general channel",
+    "cant_leave_permission_denied": "An admin setting doesn't let the authenticated user leave this conversation. An org or workspace admin can change who can leave channels.",
     "channel_not_found": "Value passed for `channel` was invalid.",
     "deprecated_endpoint": "The endpoint has been deprecated.",
     "ekm_access_denied": "Administrators have suspended the ability to post a message.",

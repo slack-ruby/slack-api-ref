@@ -36,7 +36,7 @@
     "account_inactive": "Authentication token is for a deleted user or workspace when using a bot token.",
     "acl_already_set": "The app already has different permissions, for example ones an admin set. This method doesn't change existing permissions, so no change was applied. A call that would set exactly the stored permissions returns ok.",
     "app_acl_write_failed": "A temporary database error prevented the permission change from being saved. No change was applied. Retry the request.",
-    "app_not_found": "This app does not exist.",
+    "app_not_found": "This app does not exist, was deleted, or is not in the token's organization.",
     "app_not_managed": "The specified app is not currently managed by any manager app.",
     "app_not_owned_by_manager_app": "The specified app is not managed by the calling manager app. A manager app can only set permissions for apps it currently manages, whether it created them or connected them with apps.connectManager.",
     "app_owner_not_found": "The app's owner could not be resolved, so app_owner cannot be applied.",

@@ -78,7 +78,7 @@
       "desc": "The app id passed is invalid."
     },
     "invalid_manifest": {
-      "desc": "The provided manifest file does not validate against schema."
+      "desc": "The provided manifest file does not validate against schema. For an app with an `a2a` section, it's also returned when Slack can't read or use the agent card the manifest points to; the `errors` entry's `message` says why."
     },
     "no_permission": {
       "desc": "User does not have permission to update app"
@@ -96,22 +96,22 @@
       "desc": "Too many calls in succession to update endpoint during a short period of time."
     },
     "dynamic_client_registration_failed": {
-      "desc": "Dynamic client registration failed for an MCP server that requires OAuth authentication."
+      "desc": "Dynamic Client Registration failed for an MCP server or A2A agent that requires OAuth authentication."
     },
     "oauth_metadata_not_found": {
-      "desc": "Could not discover OAuth metadata for the MCP server. Ensure the server exposes a .well-known/oauth-authorization-server or .well-known/openid-configuration endpoint."
+      "desc": "Could not discover OAuth metadata for the MCP server or A2A agent. Ensure the server exposes a .well-known/oauth-authorization-server or .well-known/openid-configuration endpoint."
     },
     "dynamic_client_registration_not_supported": {
-      "desc": "The MCP server's OAuth metadata does not include a registration endpoint. The server may not support Dynamic Client Registration."
+      "desc": "The OAuth metadata of the MCP server or A2A agent does not include a registration endpoint. The server may not support Dynamic Client Registration. For an A2A agent, set `a2a.auth_type` to `manual_auth` and name the provider users sign in with in `a2a.auth_provider_key`."
     },
     "dynamic_client_registration_missing_oauth_endpoints": {
-      "desc": "The MCP server's OAuth metadata is missing a required authorization or token endpoint."
+      "desc": "The OAuth metadata of the MCP server or A2A agent is missing a required authorization or token endpoint."
     },
     "dynamic_client_registration_rejected": {
-      "desc": "The MCP server rejected the Dynamic Client Registration request."
+      "desc": "The MCP server or A2A agent rejected the Dynamic Client Registration request."
     },
     "dynamic_client_registration_invalid_response": {
-      "desc": "The MCP server returned an invalid response during Dynamic Client Registration."
+      "desc": "The MCP server or A2A agent returned an invalid response during Dynamic Client Registration."
     },
     "app_edit_disabled": {
       "desc": "The app cannot be edited."

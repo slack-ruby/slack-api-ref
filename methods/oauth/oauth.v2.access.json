@@ -68,6 +68,7 @@
     "bad_client_secret": "Value passed for `client_secret` was invalid.",
     "bad_redirect_uri": "Value passed for `redirect_uri` did not match the `redirect_uri` in the original request.",
     "cannot_install_an_org_installed_app": "Returned when the the org-installed app cannot be installed on a workspace.",
+    "code_expired": "Value passed for `code` has expired. Codes are valid for 10 minutes after the user approves the install; start the OAuth flow again to get a new one.",
     "deprecated_endpoint": "The endpoint has been deprecated.",
     "ekm_access_denied": "Administrators have suspended the ability to post a message.",
     "enterprise_is_restricted": "The method cannot be called from an Enterprise.",

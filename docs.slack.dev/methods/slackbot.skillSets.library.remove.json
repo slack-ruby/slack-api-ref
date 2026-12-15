@@ -42,6 +42,9 @@
     },
     "internal_error": {
       "desc": "The library couldn't be updated. Retry the request."
+    },
+    "cant_remove_org_skill_set": {
+      "desc": "The set isn't in the caller's library, and an org admin auto-enabled it for them."
     }
   },
   "examples": {

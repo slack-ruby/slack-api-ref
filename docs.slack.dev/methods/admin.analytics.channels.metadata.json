@@ -162,5 +162,6 @@
         "error": "private_channel_analytics_not_permitted"
       }
     }
-  }
+  },
+  "json_input_supported": true
 }

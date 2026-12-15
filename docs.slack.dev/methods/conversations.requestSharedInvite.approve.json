@@ -106,6 +106,15 @@
     },
     "message_too_long": {
       "desc": "If the passed in approve message is greater than 560 characters."
+    },
+    "cant_invite": {
+      "desc": "User cannot be invited to this channel."
+    },
+    "feature_not_enabled": {
+      "desc": "The team's plan doesn't include admin approval of Slack Connect invitations."
+    },
+    "two_factor_setup_required": {
+      "desc": "The calling user must set up two-factor authentication before using this method."
     }
   },
   "examples": {

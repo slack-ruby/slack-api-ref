@@ -1,5 +1,5 @@
 {
-  "desc": "Create a new organizational usergroup. This method is only available to Enterprise Grid organizations.",
+  "desc": "Create a new organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.",
   "http_method": "POST",
   "scope": {
     "user": [
@@ -34,7 +34,7 @@
         "type": "string"
       },
       "is_visible": {
-        "desc": "Configure whether or not this usergroup should be visible in the client",
+        "desc": "Configure whether or not this usergroup should be visible in the client. On an Enterprise+ workspace usergroups are always visible, so `false` is rejected with `restricted_action`.",
         "example": "true",
         "type": "boolean"
       }
@@ -60,10 +60,10 @@
       "desc": "The workspace specified is not part of this organization."
     },
     "restricted_action": {
-      "desc": "The calling user is not allowed to create usergroups."
+      "desc": "The calling user is not allowed to create usergroups, or tried to create a hidden usergroup on an Enterprise+ workspace."
     },
     "not_an_enterprise": {
-      "desc": "The token passed in does not belong to an Enterprise organization."
+      "desc": "The workspace is not an Enterprise organization, or an Enterprise+ workspace with Admin API access."
     },
     "name_already_exists": {
       "desc": "The name specified is used by another usergroup and cannot be created."
@@ -94,6 +94,12 @@
     },
     "description_too_long": {
       "desc": "The purpose specified is longer than 140 characters."
+    },
+    "not_an_admin": {
+      "desc": "This method is only accessible by admins and owners of an Enterprise+ workspace."
+    },
+    "two_factor_setup_required": {
+      "desc": "Two factor authentication needs to be set up."
     }
   },
   "examples": {

@@ -50,10 +50,16 @@
       "desc": "The calling user is not allowed to view the specified usergroup."
     },
     "not_an_enterprise": {
-      "desc": "The token passed in does not belong to an Enterprise organization."
+      "desc": "The workspace is not an Enterprise organization, or an Enterprise+ workspace with Admin API access."
     },
     "invalid_usergroup": {
       "desc": "A usergroup with the specified ID does not exist."
+    },
+    "not_an_admin": {
+      "desc": "This method is only accessible by admins and owners of an Enterprise+ workspace."
+    },
+    "two_factor_setup_required": {
+      "desc": "Two factor authentication needs to be set up."
     }
   },
   "examples": {

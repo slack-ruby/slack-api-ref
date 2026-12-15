@@ -76,7 +76,7 @@
       "desc": "This method is not enabled for the manager app's organization, bot tokens are not enabled for it, or permissions is specific_users and the organization doesn't support it yet."
     },
     "app_not_found": {
-      "desc": "This app does not exist."
+      "desc": "This app does not exist, was deleted, or is not in the token's organization."
     },
     "app_not_managed": {
       "desc": "The specified app is not currently managed by any manager app."

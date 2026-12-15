@@ -78,6 +78,7 @@
     "file_not_found": "Could not find the file from the upload ticket.",
     "file_type_not_allowed": "The file type is not permitted based on the team's allowed_file_upload_types preference.",
     "file_update_failed": "Failure occurred when attempting to update the file.",
+    "file_upload_quota_exceeded": "The user has exceeded their monthly file upload quota.",
     "file_uploads_except_images_disabled": "Only image file uploads are permitted for this team.",
     "invalid_arg_name": "The method was passed an argument whose name falls outside the bounds of accepted or expected values. This includes very long names and names with non-alphanumeric characters other than _. If you get this error, it is typically an indication that you have made a very malformed API call.",
     "invalid_array_arg": "The method was passed an array as an argument. Please only input valid strings.",

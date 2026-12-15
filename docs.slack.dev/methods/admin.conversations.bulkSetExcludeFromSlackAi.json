@@ -100,9 +100,6 @@
     "disallowed_action": {
       "desc": "This property cannot be set on DMs or MPDMs."
     },
-    "toggle_check_failed": {
-      "desc": "Excluding channels from Slack AI is not available for this team."
-    },
     "restricted_plan_level": {
       "desc": "Excluding channels from Slack AI is only available to Enterprise+ customers."
     },

@@ -152,6 +152,13 @@
         "desc": "Pass true if duplicate message is attempted to be sent.",
         "example": "true",
         "type": "boolean"
+      },
+      "split_message_timestamps": {
+        "desc": "Timestamps of all messages posted when the message was split into multiple messages due to length, in send order. Omitted when the message was not split.",
+        "type": "array",
+        "items": {
+          "schema": "ts"
+        }
       }
     },
     "type": "object"

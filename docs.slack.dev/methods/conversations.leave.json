@@ -68,6 +68,9 @@
     },
     "user_is_restricted": {
       "desc": "Restricted and guest users cannot leave channel"
+    },
+    "cant_leave_permission_denied": {
+      "desc": "An admin setting doesn't let the authenticated user leave this conversation. An org or workspace admin can change who can leave channels."
     }
   },
   "examples": {

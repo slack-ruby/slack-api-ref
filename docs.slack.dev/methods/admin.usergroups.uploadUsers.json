@@ -1,5 +1,5 @@
 {
-  "desc": "Add members to an existing organizational usergroup in bulk via CSV upload. This method is only available to Enterprise Grid organizations.",
+  "desc": "Add members to an existing organizational usergroup in bulk via CSV upload. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.",
   "http_method": "POST",
   "scope": {
     "user": [
@@ -84,10 +84,10 @@
       "desc": "The workspace specified is not part of this organization."
     },
     "restricted_action": {
-      "desc": "The calling user cannot modify the specified usergroup, or the usergroup's membership is managed by an identity provider (IdP) and can only be changed through SCIM."
+      "desc": "The calling user cannot modify the specified usergroup; the usergroup's membership is managed by an identity provider (IdP) and can only be changed through SCIM; or the usergroup is @admins or @owners, whose members follow workspace roles."
     },
     "not_an_enterprise": {
-      "desc": "The token passed in does not belong to an Enterprise organization."
+      "desc": "The workspace is not an Enterprise organization, or an Enterprise+ workspace with Admin API access."
     },
     "invalid_usergroup": {
       "desc": "A usergroup with the specified ID does not exist."
@@ -106,6 +106,12 @@
     },
     "subteam_limit_exceeded": {
       "desc": "A csv upload can only contain at most 15k users."
+    },
+    "not_an_admin": {
+      "desc": "This method is only accessible by admins and owners of an Enterprise+ workspace."
+    },
+    "two_factor_setup_required": {
+      "desc": "Two factor authentication needs to be set up."
     }
   },
   "examples": {

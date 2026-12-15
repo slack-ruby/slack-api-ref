@@ -213,6 +213,9 @@
     },
     "msg_too_long": {
       "desc": "The initial comment or blocks are too long to store with the file."
+    },
+    "file_upload_quota_exceeded": {
+      "desc": "The user has exceeded their monthly file upload quota."
     }
   },
   "examples": {
