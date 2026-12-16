@@ -1,5 +1,11 @@
 {
   "desc": "Save an item for later. Formerly known as adding a star.",
+  "deprecated": {
+    "since": "March 2023",
+    "note": "Stars can still be added, but end users can no longer view or interact with them, and the [`star_added`](/reference/events/star_added) event is no longer emitted. End users can use the [Later view](https://slack.com/help/articles/13453851074067-Save-it-for-Later), and apps can work with a user's saved items through the [to-dos API methods](/changelog/2026/12/07/todos-api). There's no replacement for saving files, file comments, or channels.",
+    "replacement": "[`todos.create`](/reference/methods/todos.create) with `channel_id` and `message_ts` to save a message for later",
+    "changelog": "/changelog/2023-07-its-later-already-for-stars-and-reminders"
+  },
   "http_method": "POST",
   "scope": {
     "user": [

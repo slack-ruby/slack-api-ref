@@ -1,5 +1,11 @@
 {
   "desc": "Marked a user as active. Deprecated and non-functional.",
+  "deprecated": {
+    "since": "January 2018",
+    "note": "This method no longer performs any operation and was scheduled to stop functioning on May 8, 2018.",
+    "replacement": "[`users.setPresence`](/reference/methods/users.setPresence)",
+    "changelog": "/changelog/2018-01-presence-present-and-future"
+  },
   "http_method": "POST",
   "scope": {
     "bot": [

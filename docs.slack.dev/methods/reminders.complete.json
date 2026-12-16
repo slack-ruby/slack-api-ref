@@ -1,5 +1,10 @@
 {
   "desc": "Marks a reminder as complete.",
+  "deprecated": {
+    "since": "March 2023",
+    "note": "Reminder methods are degraded or non-functional.",
+    "changelog": "/changelog/2023-07-its-later-already-for-stars-and-reminders"
+  },
   "http_method": "POST",
   "scope": {
     "user": [

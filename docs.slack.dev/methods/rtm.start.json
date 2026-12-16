@@ -1,5 +1,11 @@
 {
   "desc": "Deprecated: Starts a Real Time Messaging session. Use rtm.connect instead.",
+  "deprecated": {
+    "since": "October 2021",
+    "note": "Since September 27, 2022, calls to `rtm.start` get the response from `rtm.connect`.",
+    "replacement": "[`rtm.connect`](/reference/methods/rtm.connect)",
+    "changelog": "/changelog/2021-10-rtm-start-to-stop"
+  },
   "http_method": "GET",
   "scope": {},
   "rate_limits": "t1",

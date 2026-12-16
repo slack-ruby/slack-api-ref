@@ -1,5 +1,11 @@
 {
   "desc": "Uploads or creates a file.",
+  "deprecated": {
+    "since": "April 2024",
+    "note": "It was scheduled to be sunset on November 12, 2025. See [Uploading files](/messaging/working-with-files#upload) for the current process.",
+    "replacement": "[`files.getUploadURLExternal`](/reference/methods/files.getUploadURLExternal) and [`files.completeUploadExternal`](/reference/methods/files.completeUploadExternal)",
+    "changelog": "/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay"
+  },
   "http_method": "POST",
   "scope": {
     "bot": [

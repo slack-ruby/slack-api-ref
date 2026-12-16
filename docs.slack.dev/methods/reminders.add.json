@@ -1,5 +1,11 @@
 {
   "desc": "Creates a reminder.",
+  "deprecated": {
+    "since": "March 2023",
+    "note": "Reminder methods are degraded or non-functional.",
+    "replacement": "[scheduled triggers](/tools/deno-slack-sdk/guides/creating-scheduled-triggers) in an app built with the [Deno Slack SDK](/tools/deno-slack-sdk/)",
+    "changelog": "/changelog/2023-07-its-later-already-for-stars-and-reminders"
+  },
   "http_method": "POST",
   "scope": {
     "user": [

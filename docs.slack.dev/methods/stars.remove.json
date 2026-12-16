@@ -1,5 +1,11 @@
 {
   "desc": "Removes a saved item (star) from an item.",
+  "deprecated": {
+    "since": "March 2023",
+    "note": "Stars can still be removed, but end users can no longer view or interact with them. End users can use the [Later view](https://slack.com/help/articles/13453851074067-Save-it-for-Later), and apps can work with saved messages and files through the [to-dos API methods](/changelog/2026/12/07/todos-api). There's no method to remove a saved item.",
+    "replacement": "[`todos.update`](/reference/methods/todos.update) with the to-do's `id` from [`todos.list`](/reference/methods/todos.list) as `todo_id` and `status` set to `completed`",
+    "changelog": "/changelog/2023-07-its-later-already-for-stars-and-reminders"
+  },
   "http_method": "POST",
   "scope": {
     "user": [

@@ -1,5 +1,11 @@
 {
   "desc": "Listed a user's saved items, formerly known as stars.",
+  "deprecated": {
+    "since": "March 2023",
+    "note": "Stars can still be listed, but end users can no longer view or interact with them, and the list no longer reflects anything new that users save. End users can use the [Later view](https://slack.com/help/articles/13453851074067-Save-it-for-Later), and apps can work with saved messages and files through the [to-dos API methods](/changelog/2026/12/07/todos-api).",
+    "replacement": "[`todos.list`](/reference/methods/todos.list) with `status` set to `all` (filter on each to-do's `source_type` for saved messages and files)",
+    "changelog": "/changelog/2023-07-its-later-already-for-stars-and-reminders"
+  },
   "http_method": "GET",
   "scope": {
     "user": [
@@ -7,7 +13,6 @@
     ]
   },
   "rate_limits": "t3",
-  "deprecated": true,
   "slack_connect_workspaces_allowed": true,
   "args": {
     "type": "object",

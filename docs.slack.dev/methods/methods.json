@@ -1901,7 +1901,8 @@
     "description": "Uploads or creates a file.",
     "family": [
       "files"
-    ]
+    ],
+    "deprecated": true
   },
   {
     "name": "functions.completeError",
@@ -2160,35 +2161,40 @@
     "description": "Creates a reminder.",
     "family": [
       "reminders"
-    ]
+    ],
+    "deprecated": true
   },
   {
     "name": "reminders.complete",
     "description": "Marks a reminder as complete.",
     "family": [
       "reminders"
-    ]
+    ],
+    "deprecated": true
   },
   {
     "name": "reminders.delete",
     "description": "Deletes a reminder.",
     "family": [
       "reminders"
-    ]
+    ],
+    "deprecated": true
   },
   {
     "name": "reminders.info",
     "description": "Gets information about a reminder.",
     "family": [
       "reminders"
-    ]
+    ],
+    "deprecated": true
   },
   {
     "name": "reminders.list",
     "description": "Lists all reminders created by or for a given user.",
     "family": [
       "reminders"
-    ]
+    ],
+    "deprecated": true
   },
   {
     "name": "rtm.connect",
@@ -2202,7 +2208,8 @@
     "description": "Deprecated: Starts a Real Time Messaging session. Use rtm.connect instead.",
     "family": [
       "rtm"
-    ]
+    ],
+    "deprecated": true
   },
   {
     "name": "search.all",
@@ -2356,21 +2363,24 @@
     "description": "Save an item for later. Formerly known as adding a star.",
     "family": [
       "stars"
-    ]
+    ],
+    "deprecated": true
   },
   {
     "name": "stars.list",
     "description": "Listed a user's saved items, formerly known as stars.",
     "family": [
       "stars"
-    ]
+    ],
+    "deprecated": true
   },
   {
     "name": "stars.remove",
     "description": "Removes a saved item (star) from an item.",
     "family": [
       "stars"
-    ]
+    ],
+    "deprecated": true
   },
   {
     "name": "team.accessLogs",
@@ -2587,7 +2597,8 @@
     "description": "Marked a user as active. Deprecated and non-functional.",
     "family": [
       "users"
-    ]
+    ],
+    "deprecated": true
   },
   {
     "name": "users.setPhoto",
