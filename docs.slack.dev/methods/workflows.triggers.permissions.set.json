@@ -141,7 +141,7 @@
     },
     "error": {
       "url": "/api/workflows.triggers.permissions.set?token=INVALID_TOKEN",
-      "description": "Typical error response when `permission_type` is set to named_entities` but no entities are provided",
+      "description": "Typical error response when `permission_type` is set to `named_entities` but no entities are provided",
       "example": {
         "ok": false,
         "error": "named_entities_cannot_be_empty"

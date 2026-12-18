@@ -3,7 +3,7 @@
   "http_method": "GET",
   "scope": {
     "user": [
-      "identity:read"
+      "identity.basic"
     ]
   },
   "user_scope_only": true,

@@ -71,7 +71,7 @@
     "description": "Subscribe to only the message events that mention your app or bot",
     "app_event": true,
     "scopes": [
-      "app_mentions.read"
+      "app_mentions:read"
     ],
     "APIs": [
       "Events"
@@ -969,20 +969,6 @@
           "mpim:history"
         ],
         "description": "A message was deleted",
-        "APIs": [
-          "Events",
-          "RTM"
-        ]
-      },
-      {
-        "name": "message_locked",
-        "scopes": [
-          "channels:history",
-          "groups:history",
-          "im:history",
-          "mpim:history"
-        ],
-        "description": "A message thread was locked",
         "APIs": [
           "Events",
           "RTM"

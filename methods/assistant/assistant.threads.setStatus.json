@@ -21,7 +21,7 @@
     },
     "loading_messages": {
       "required": false,
-      "desc": "The list of messages to rotate through as a loading indicator. Maximum of 10 messages.",
+      "desc": "The list of messages to rotate through as a loading indicator. Maximum of 10 messages, each 1 to 50 characters long.",
       "type": "array"
     },
     "icon_emoji": {

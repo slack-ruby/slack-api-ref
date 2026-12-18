@@ -71,7 +71,7 @@
       "desc": "This method wasn't called by an admin."
     },
     "team_not_found": {
-      "desc": "`team_id was not found."
+      "desc": "`team_id` was not found."
     },
     "too_many_channels": {
       "desc": "The user was requested to be added to more channels than is allowed."
