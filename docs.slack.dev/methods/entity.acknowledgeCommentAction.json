@@ -54,9 +54,6 @@
     "missing_comment_data": {
       "desc": "Required comment fields are missing for the given action type"
     },
-    "not_allowed": {
-      "desc": "User is not enrolled in comment syncing"
-    },
     "invalid_sender_schema": {
       "desc": "The sender field could not be transformed to a valid user schema"
     }

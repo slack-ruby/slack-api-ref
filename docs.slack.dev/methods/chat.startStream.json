@@ -226,6 +226,9 @@
     },
     "cannot_reply_to_message": {
       "desc": "This message type cannot have thread replies."
+    },
+    "app_access_restricted": {
+      "desc": "The user does not have permission to use this app."
     }
   },
   "examples": {

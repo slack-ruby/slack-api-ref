@@ -59,6 +59,9 @@
     },
     "user_not_found": {
       "desc": "The user was not found."
+    },
+    "two_factor_recovery_frozen": {
+      "desc": "The caller recently recovered their account without two-factor authentication and can't remove members yet. It's also returned if the recovery status can't be checked. Try again later."
     }
   },
   "examples": {

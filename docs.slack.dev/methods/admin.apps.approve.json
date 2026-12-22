@@ -117,6 +117,9 @@
     },
     "invalid_approved_acl": {
       "desc": "The `approved_acl` passed is invalid, or can't be applied to this request. The app was not approved."
+    },
+    "seamless_app_scopes_not_approved": {
+      "desc": "The app is a Slack app with Seamless Authentication, and approving it installs it. This approval doesn't cover all of the bot scopes the app asks for: the app changed after its request was filed, or the call passed `app_id` without `bot_scopes` and the app has no open request. Nothing was installed, and any request stays open. Approve the app's newest request, or retry with `bot_scopes` that cover the app. If the app changed while the approval was being saved, the approval may already be recorded; either step finishes the install."
     }
   },
   "warnings": {

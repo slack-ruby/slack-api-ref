@@ -68,6 +68,9 @@
     },
     "two_factor_setup_required": {
       "desc": "Two factor authentication needs to be set up."
+    },
+    "two_factor_recovery_frozen": {
+      "desc": "The caller recently recovered their account without two-factor authentication and can't remove usergroup members yet. It's also returned if the recovery status can't be checked. Try again later."
     }
   },
   "examples": {

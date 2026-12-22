@@ -524,6 +524,11 @@
         "type": "boolean",
         "desc": "True when this is the last page that can be fetched but more results exist past it. `next_cursor` is then an empty string even though results were cut off; narrow the query to see the rest. Present only when true; see the `search_page_limit_reached` warning.",
         "example": true
+      },
+      "search_request_id": {
+        "type": "string",
+        "desc": "Opaque identifier for this search response. Reserved for future use; don't parse it or rely on its format.",
+        "example": "srq_AQEwODQ5Mjk0..."
       }
     }
   },

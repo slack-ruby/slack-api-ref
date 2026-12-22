@@ -83,6 +83,9 @@
     },
     "record_not_found": {
       "desc": "Value passed for `record_id` is invalid."
+    },
+    "cannot_convert_default_org_wide_channel": {
+      "desc": "The channel cannot be converted because it is a default org-wide channel."
     }
   }
 }

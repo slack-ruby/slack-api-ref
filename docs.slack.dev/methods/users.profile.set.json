@@ -117,6 +117,9 @@
     },
     "frontline_member_username_change_not_allowed": {
       "desc": "Frontline members cannot change their own username. Only an admin can change it."
+    },
+    "two_factor_recovery_frozen": {
+      "desc": "The caller can't change their own email address right now. Try again later."
     }
   },
   "examples": {

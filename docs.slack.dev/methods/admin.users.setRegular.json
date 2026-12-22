@@ -49,7 +49,7 @@
       "desc": "Changing a user to a regular member failed."
     },
     "failed_to_set_regular_on_workspaces": {
-      "desc": "The user was set to a regular member of the org, but removing their Workspace Owner role failed on one or more workspaces. Call the method again to retry."
+      "desc": "The user was set to a regular member of the org, but removing their workspace owner role failed on one or more workspaces. Call the method again to retry."
     },
     "feature_not_enabled": {
       "desc": "The Admin APIs feature is not enabled for this team."
@@ -68,6 +68,9 @@
     },
     "inviter_email_not_verified": {
       "desc": "The target is an invited user, and the user whose token is calling this method has not verified the email address on their own account. They must verify it before changing an invited user's account type."
+    },
+    "not_permitted": {
+      "desc": "The calling user's role doesn't outrank the target user's role. Only a user with a higher role can change another admin's or owner's account type."
     }
   },
   "examples": {

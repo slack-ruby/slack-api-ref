@@ -84,6 +84,7 @@
     "request_id_or_app_id_is_required": "Must include a `request_id` or `app_id`.",
     "request_id_required_for_custom_integrations": "A `request_id` is required for custom integrations.",
     "request_timeout": "The method was called via a POST request, but the POST data was either missing or truncated.",
+    "seamless_app_scopes_not_approved": "The app is a Slack app with Seamless Authentication, and approving it installs it. This approval doesn't cover all of the bot scopes the app asks for: the app changed after its request was filed, or the call passed `app_id` without `bot_scopes` and the app has no open request. Nothing was installed, and any request stays open. Approve the app's newest request, or retry with `bot_scopes` that cover the app. If the app changed while the approval was being saved, the approval may already be recorded; either step finishes the install.",
     "service_unavailable": "The service is temporarily unavailable.",
     "team_added_to_org": "The workspace associated with your request is currently undergoing migration to an Enterprise Organization. Web API and other platform operations will be intermittently unavailable until the transition is complete.",
     "team_not_found": "Returned when team id is not found.",

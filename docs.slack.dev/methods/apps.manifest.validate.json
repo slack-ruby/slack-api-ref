@@ -29,7 +29,7 @@
       },
       "manifest": {
         "type": "string",
-        "desc": "The manifest to be validated. Will be validated against the [app manifest schema - read our guide](/app-manifests/configuring-apps-with-app-manifests#fields)."
+        "desc": "The manifest to be validated. Will be validated against the [app manifest schema - read our guide](/reference/app-manifest)."
       },
       "app_id": {
         "desc": "The ID of the app whose configuration you want to validate.",

@@ -136,16 +136,16 @@
       "desc": "The provided `sort_dir` argument wasn't valid."
     },
     "not_allowed": {
-      "desc": "The authenticated user does not have the permission to call this method."
+      "desc": "The authenticated user can't manage channels or act as an admin on the team the search is scoped to: the token's team, or the organization for an org-level token. This applies to `total_count_only` requests too. Returning channel data also needs channel management there; without it only `total_count_only` is allowed."
     },
     "not_an_admin": {
       "desc": "The token provided is not associated with an Org Admin or Owner."
     },
     "not_an_enterprise": {
-      "desc": "This endpoint can only be called by an Enterprise organization."
+      "desc": "`team_ids` can only be passed with an org-level token for an Enterprise organization, or by an Enterprise+ workspace with Admin API access."
     },
     "team_not_found": {
-      "desc": "One of the workspaces provided in the list wasn't found."
+      "desc": "One of the workspaces in `team_ids` wasn't found. On an Enterprise+ workspace that isn't part of an Enterprise organization, `team_ids` can only contain the calling workspace. The IDs from `team_ids` that weren't found are listed in `invalid_team_ids`."
     },
     "target_team_not_on_org": {
       "desc": "The specified target_team is not part of the organization."

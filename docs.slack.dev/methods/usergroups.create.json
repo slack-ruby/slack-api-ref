@@ -135,6 +135,9 @@
     },
     "target_team_must_be_specified_in_org_context": {
       "desc": "No target team was specified but the team in context is an org"
+    },
+    "too_many_linked_channels": {
+      "desc": "This request exceeds the number of channels we support linking to a single User Group."
     }
   },
   "examples": {

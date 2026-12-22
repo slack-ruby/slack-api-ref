@@ -53,6 +53,7 @@
     "team_not_found": "`team_id` was not found.",
     "token_expired": "Authentication token has expired.",
     "token_revoked": "Authentication token is for a deleted user or workspace or the app has been removed when using a user token.",
+    "two_factor_recovery_frozen": "The caller recently recovered their account without two-factor authentication and can't remove members yet. It's also returned if the recovery status can't be checked. Try again later.",
     "two_factor_setup_required": "Two factor setup is required.",
     "unknown_method": "This method is currently not available.",
     "user_already_deleted": "The requested user has already been marked as deleted.",
