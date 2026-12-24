@@ -60,12 +60,14 @@ jobs:
         env:
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_PAT }}
       - name: Build commit message
+        env:
+          RESPONSE_FILE: ${{ steps.ai.outputs.response-file }}
         id: message
         run: |
           title=""
           summary=""
           if [ "${{ steps.changes.outputs.changed }}" = "true" ]; then
-            response="$(grep -v '^```' "${{ steps.ai.outputs.response-file }}" 2>/dev/null)"
+            response="$(grep -v '^```' "$RESPONSE_FILE" 2>/dev/null)"
             title="$(echo "$response" | jq -r '.title // empty' 2>/dev/null)"
             summary="$(echo "$response" | jq -r '.summary // empty' 2>/dev/null)"
           fi
